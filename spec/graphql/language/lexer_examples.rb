@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+require "timeout"
+
 module TokenMethods
   refine Array do
     def name
@@ -139,6 +141,21 @@ module LexerExamples
         it "handles escaped backslashes before escaped quotes" do
           tokens = subject.tokenize('text: "b\\\\", otherText: "a"')
           assert_equal ['text', ':', 'b\\', 'otherText', ':', 'a',], tokens.map(&:value)
+        end
+
+        it "rejects a string that isn't closed" do
+          err = assert_raises(GraphQL::ParseError) { subject.tokenize("{\n  a(b: \"c)\n}") }
+          assert_equal "Expected string or block string, but it was malformed", err.message
+          assert_equal [2, 8], [err.line, err.col]
+        end
+
+        it "stops at an unclosed string without rescanning from each escaped quote" do
+          str = "{ a(b: \"" + ("\\\"" * 20_000) + " }"
+          err = assert_raises(GraphQL::ParseError) do
+            Timeout.timeout(1) { subject.tokenize(str) }
+          end
+          assert_equal "Expected string or block string, but it was malformed", err.message
+          assert_equal [1, 8], [err.line, err.col]
         end
 
         describe "block strings" do
