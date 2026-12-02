@@ -715,7 +715,9 @@ module GraphQL
       def spec_mutually_exclusive?(field1, field2)
         owner_type1 = field1.owner_type
         owner_type2 = field2.owner_type
-        !owner_type1.equal?(owner_type2) && owner_type1.kind.object? && owner_type2.kind.object?
+        return false if owner_type1.equal?(owner_type2)
+        return false unless owner_type1.kind.object?
+        owner_type2.kind.object?
       end
 
       # Previous versions compared the lists of type conditions above each field, position by position,
