@@ -144,7 +144,9 @@ module GraphQL
           end
         end
 
-        alias :unwrap :itself
+        def unwrap
+          self
+        end
 
         # Creates the default name for a schema member.
         # The default name is the Ruby constant name,
