@@ -496,17 +496,25 @@ describe GraphQL::Analysis do
       end
 
       class Query < GraphQL::Schema::Object
-        field :forbidden, Integer
-        field :expensive, Integer, complexity: 100
+        field :forbidden, Integer, resolve_static: true
+        field :expensive, Integer, complexity: 100, resolve_static: true
 
-        def forbidden
+        def self.forbidden(context)
           context[:resolved] = true
           1
         end
 
-        def expensive
+        def self.expensive(context)
           context[:resolved] = true
           2
+        end
+
+        def forbidden
+          self.class.forbidden(context)
+        end
+
+        def expensive
+          self.class.expensive(context)
         end
       end
 

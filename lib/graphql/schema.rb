@@ -2099,7 +2099,7 @@ module GraphQL
           {}
         end
         # Since we're running one query, don't run a multiplex-level complexity analyzer
-        all_results = multiplex([kwargs], max_complexity: nil, context: multiplex_context)
+        all_results = GraphQL::Execution::Interpreter.run_all(self, [kwargs], max_complexity: nil, context: multiplex_context)
         all_results[0]
       end
 
