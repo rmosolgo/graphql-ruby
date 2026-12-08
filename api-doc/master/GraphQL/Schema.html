@@ -5313,7 +5313,7 @@
           <div class="method-source-code" id="multiplex-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema.rb, line 2144</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">multiplex</span>(<span class="ruby-identifier">queries</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>)
-  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@default_execution_next</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">default_execution_next</span>
     <span class="ruby-identifier">multiplex_next</span>(<span class="ruby-identifier">queries</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>)
   <span class="ruby-keyword">else</span>
     <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span>.<span class="ruby-identifier">run_all</span>(<span class="ruby-keyword">self</span>, <span class="ruby-identifier">queries</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>)
