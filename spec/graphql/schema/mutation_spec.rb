@@ -303,7 +303,7 @@ describe GraphQL::Schema::Mutation do
       end
 
       class ReadyCounter < GraphQL::Schema::Mutation
-        field :id, ID
+        field :id, ID, hash_key: :id
         argument :counter_id, ID
 
         def ready?(counter_id:)

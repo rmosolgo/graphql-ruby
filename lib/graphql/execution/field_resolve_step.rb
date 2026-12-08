@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Execution
@@ -764,7 +765,7 @@ module GraphQL
                   @runner.authorizes?(@static_type, @selections_step.query.context) :
                   (
                     (runtime_type, _ignored_new_value = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
-                    (@runner.runtime_type_at[graphql_result] = runtime_type) &&
+                    runtime_type &&
                     @runner.authorizes?(runtime_type, @selections_step.query.context)
                   ))
           obj_step = PrepareObjectStep.new(

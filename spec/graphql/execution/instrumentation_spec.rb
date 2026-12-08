@@ -178,6 +178,8 @@ describe GraphQL::Schema do
         refute multiplex_ctx[:second_instrumenter_did_end]
         # No query instrumentation was run at all
         expected_ctx_size = GraphQL::Schema.use_visibility_profile? ? 1 : 0
+        # Exec-next also flags each query with `:__graphql_execute_next`
+        expected_ctx_size += if_exec_next(1, 0)
         assert_equal expected_ctx_size, query_1_ctx.size
         assert_equal expected_ctx_size, query_2_ctx.size
       end

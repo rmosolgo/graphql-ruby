@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 require "graphql/execution/prepare_object_step"
 require "graphql/execution/input_values"
@@ -85,6 +86,7 @@ module GraphQL
       end
 
       def self.run_all(schema, query_options, context: {}, max_complexity: schema.max_complexity)
+        return GraphQL::EmptyObjects::EMPTY_ARRAY if query_options.empty?
         queries = query_options.map do |opts|
           query = case opts
           when Hash

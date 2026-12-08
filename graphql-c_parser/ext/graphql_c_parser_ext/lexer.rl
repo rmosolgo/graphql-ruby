@@ -2,7 +2,7 @@
   machine graphql_c_lexer;
 
   IDENTIFIER =    [_A-Za-z][_0-9A-Za-z]*;
-  NEWLINE =       [\c\r\n];
+  NEWLINE =       '\r\n' | [\c\r\n];
   BLANK   =       [, \t]+;
   BOM     =       0xEF 0xBB 0xBF;
   COMMENT =       '#' [^\n\r]*;
@@ -98,12 +98,7 @@
       meta->preceeded_by_number = 0;
     };
 
-    BLANK   => {
-      meta->col += te - ts;
-      meta->preceeded_by_number = 0;
-    };
-
-    BOM     => {
+    BLANK | BOM => {
       meta->col += te - ts;
       meta->preceeded_by_number = 0;
     };
@@ -337,6 +332,17 @@ void emit(GraphQLTokenType tt, char *ts, char *te, Meta *meta) {
     case UNKNOWN_CHAR:
       if (ts[0] == '\0') {
         return;
+      } else if (ts[0] == '"') {
+        VALUE mGraphQL = rb_const_get_at(rb_cObject, rb_intern("GraphQL"));
+        VALUE cParseError = rb_const_get_at(mGraphQL, rb_intern("ParseError"));
+        VALUE exception = rb_funcall(
+          cParseError, rb_intern("new"), 4,
+          rb_str_new_cstr("Expected string or block string, but it was malformed"),
+          LONG2NUM(meta->line),
+          LONG2NUM(meta->col),
+          rb_str_new_cstr(meta->query_cstr)
+        );
+        rb_exc_raise(exception);
       } else {
         token_content = rb_utf8_str_new(ts, te - ts);
         token_sym = ID2SYM(rb_intern("UNKNOWN_CHAR"));

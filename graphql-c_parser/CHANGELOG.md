@@ -1,5 +1,9 @@
 # GraphQL::CParser
 
+## 1.2.1
+
+- Security: address quadratic time for certain input strings (GHSA-3r32-mxf7-5p83)
+
 ## 1.2.0
 
 - Support Windows #5877

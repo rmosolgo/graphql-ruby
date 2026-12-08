@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Language
@@ -33,6 +34,7 @@ module GraphQL
 
       def advance
         @scanner.skip(IGNORE_REGEXP)
+        # A failed skip clears matched_size, which debug_token_value relies on for UNKNOWN_CHAR.
         while @scanner.skip("#")
           @scanner.skip(COMMENT_BODY_REGEXP)
           @tokens_count += 1
@@ -48,10 +50,10 @@ module GraphQL
           return false
         end
         @tokens_count += 1
+        @pos = @scanner.pos
         if @tokens_count > @max_tokens
           raise_parse_error("This query is too large to execute.")
         end
-        @pos = @scanner.pos
         next_byte = @string.getbyte(@pos)
         next_byte_is_for = FIRST_BYTES[next_byte]
         case next_byte_is_for
@@ -151,7 +153,9 @@ module GraphQL
         "\\t" => "\t",
       }
       UTF_8 = /\\u(?:([\da-f]{4})|\{([\da-f]+)\})(?:\\u([\da-f]{4}))?/i
-      VALID_STRING = /\A(?:[^\\]|#{ESCAPES}|#{UTF_8})*\z/o
+      # Surrogate pairs are combined by `UTF_8` during replacement; validating each escape alone keeps this unambiguous, so it can't backtrack exponentially.
+      VALID_UTF_8 = /\\u(?:[\da-f]{4}|\{[\da-f]+\})/i
+      VALID_STRING = /\A(?:[^\\]|#{ESCAPES}|#{VALID_UTF_8})*\z/o
       ESCAPED = /(?:#{ESCAPES}|#{UTF_8})/o
 
       def string_value
@@ -309,12 +313,11 @@ module GraphQL
       ESCAPED_QUOTE = /\\"/;
       STRING_CHAR = /#{ESCAPED_QUOTE}|[^"\\\n\r]|#{UNICODE_ESCAPE}|#{STRING_ESCAPE}/
       QUOTED_STRING_REGEXP = %r{#{QUOTE} (?:#{STRING_CHAR})* #{QUOTE}}x
+      # Keep repeated alternatives disjoint to avoid exponential backtracking on older Rubies.
       BLOCK_STRING_REGEXP = %r{
         #{BLOCK_QUOTE}
-        (?: [^"\\]               |  # Any characters that aren't a quote or slash
-           (?<!") ["]{1,2} (?!") |  # Any quotes that don't have quotes next to them
-           \\"{0,3}(?!")         |  # A slash followed by <= 3 quotes that aren't followed by a quote
-           \\                    |  # A slash
+        (?: [^"]                |  # Any character that isn't a quote
+           (?<=\\) "{3} (?!")    |  # Escaped triple quotes
            "{1,2}(?!")              # 1 or 2 " followed by something that isn't a quote
         )*
         (?:"")?
