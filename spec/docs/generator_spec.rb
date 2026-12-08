@@ -5,6 +5,11 @@ require_relative "../spec_helper"
 require_relative "../../tool/docs/generator"
 
 describe RDoc::Generator::GraphQLRuby do
+  GUIDE_SOURCES = [
+    "authorization/authorization", "authorization/overview", "changesets/overview",
+    "dataloader/overview", "defer/overview", "javascript_client/overview",
+  ].to_h { |name| ["#{name}.html", "guides/#{name}.md"] }.freeze
+
   it "uses distinct paths for GraphQL and Graphql on case-insensitive filesystems" do
     graphql = RDoc::NormalModule.new("GraphQL")
     graphql_rails = RDoc::NormalModule.new("Graphql")
@@ -78,32 +83,32 @@ describe RDoc::Generator::GraphQLRuby do
   it "makes root-relative image paths local-file friendly" do
     Dir.mktmpdir("graphql-docs") do |directory|
       output = Pathname.new(directory)
-      path = output.join("guides/object_cache/overview_md.html")
+      path = output.join("object_cache/overview.html")
       path.dirname.mkpath
       File.write(path, '<p><img src="/object_cache/query-without-cache.png"></p>')
 
       generator = RDoc::Generator::GraphQLRuby.allocate
       generator.send(:normalize_root_relative_image_paths, path, output)
 
-      _(File.read(path)).must_include('<img src="../../object_cache/query-without-cache.png">')
+      _(File.read(path)).must_include('<img src="../object_cache/query-without-cache.png">')
     end
   end
 
   it "nests guide directories in the sidebar" do
     Dir.mktmpdir("graphql-docs") do |directory|
       output = Pathname.new(directory)
-      authorization = output.join("guides/authorization/overview_md.html")
-      dataloader = output.join("guides/dataloader/overview_md.html")
-      javascript = output.join("guides/javascript_client/overview_md.html")
+      authorization = output.join("authorization/overview.html")
+      dataloader = output.join("dataloader/overview.html")
+      javascript = output.join("javascript_client/overview.html")
       authorization.dirname.mkpath
       dataloader.dirname.mkpath
       javascript.dirname.mkpath
       sidebar = <<~HTML
         <nav>
-          <a href="../../docs/maintenance_md.html">
+          <a href="../docs/maintenance_md.html">
             maintenance
           </a>
-          <a href="../../readme_md.html">
+          <a href="../readme_md.html">
             readme
           </a>
           <li>
@@ -111,22 +116,22 @@ describe RDoc::Generator::GraphQLRuby do
               <summary>guides</summary>
               <ul class="link-list">
                 <li>
-                  <a href="../../guides/authorization/authorization_md.html">
+                  <a href="../authorization/authorization.html">
                     authorization
                   </a>
                 </li>
                 <li>
-                  <a href="../../guides/authorization/overview_md.html">
+                  <a href="../authorization/overview.html">
                     overview
                   </a>
                 </li>
                 <li>
-                  <a href="../../guides/dataloader/overview_md.html">
+                  <a href="../dataloader/overview.html">
                     overview
                   </a>
                 </li>
                 <li>
-                  <a href="../../guides/javascript_client/overview_md.html">
+                  <a href="../javascript_client/overview.html">
                     overview
                   </a>
                 </li>
@@ -138,11 +143,12 @@ describe RDoc::Generator::GraphQLRuby do
       File.write(authorization, sidebar)
 
       generator = RDoc::Generator::GraphQLRuby.allocate
+      generator.instance_variable_set(:@guide_sources, GUIDE_SOURCES)
       page_titles = {
-        "guides/authorization/authorization_md.html" => "Authorization",
-        "guides/authorization/overview_md.html" => "Authorization Overview",
-        "guides/dataloader/overview_md.html" => "Dataloader Overview",
-        "guides/javascript_client/overview_md.html" => "JavaScript Client Overview",
+        "authorization/authorization.html" => "Authorization",
+        "authorization/overview.html" => "Authorization Overview",
+        "dataloader/overview.html" => "Dataloader Overview",
+        "javascript_client/overview.html" => "JavaScript Client Overview",
         "docs/maintenance_md.html" => "Documentation maintenance",
         "readme_md.html" => "README",
       }
@@ -156,19 +162,19 @@ describe RDoc::Generator::GraphQLRuby do
       _(html).must_include('<summary>Guides</summary>')
       _(html).must_match(/<details open>\s*<summary>Authorization<\/summary>/)
       _(html).must_include("Authorization Overview")
-      _(html.index("authorization/overview_md.html")).must_be :<, html.index("authorization/authorization_md.html")
+      _(html.index("authorization/overview.html")).must_be :<, html.index("authorization/authorization.html")
       _(html).must_include("Dataloader Overview")
       _(html).must_include("Documentation maintenance")
       _(html).must_match(/>\s*README\s*</)
-      _(html).must_include('href="../../guides/authorization/overview_md.html"')
-      _(html).must_include('href="../../guides/dataloader/overview_md.html"')
+      _(html).must_include('href="../authorization/overview.html"')
+      _(html).must_include('href="../dataloader/overview.html"')
     end
   end
 
   it "uses guide headings for browser and social titles" do
     Dir.mktmpdir("graphql-docs") do |directory|
       output = Pathname.new(directory)
-      path = output.join("guides/changesets/overview_md.html")
+      path = output.join("changesets/overview.html")
       path.dirname.mkpath
       File.write(path, <<~HTML)
         <title>overview - GraphQL Ruby API Documentation</title>
@@ -177,9 +183,10 @@ describe RDoc::Generator::GraphQLRuby do
       HTML
 
       generator = RDoc::Generator::GraphQLRuby.allocate
+      generator.instance_variable_set(:@guide_sources, GUIDE_SOURCES)
       generator.instance_variable_set(:@options, Struct.new(:title).new("GraphQL Ruby API Documentation"))
       generator.send(:normalize_guide_page_title, path, output, {
-        "guides/changesets/overview_md.html" => "API Versioning for GraphQL-Ruby",
+        "changesets/overview.html" => "API Versioning for GraphQL-Ruby",
       })
 
       html = File.read(path)
@@ -226,15 +233,16 @@ describe RDoc::Generator::GraphQLRuby do
   it "adds GraphQL-Pro and GraphQL-Enterprise guide callouts" do
     Dir.mktmpdir("graphql-docs") do |directory|
       output = Pathname.new(directory)
-      pro = output.join("guides/defer/overview_md.html")
-      enterprise = output.join("guides/changesets/overview_md.html")
-      oss = output.join("guides/authorization/overview_md.html")
+      pro = output.join("defer/overview.html")
+      enterprise = output.join("changesets/overview.html")
+      oss = output.join("authorization/overview.html")
       [pro, enterprise, oss].each do |path|
         path.dirname.mkpath
         File.write(path, '<main role="main"><h1>Overview</h1></main>')
       end
 
       generator = RDoc::Generator::GraphQLRuby.allocate
+      generator.instance_variable_set(:@guide_sources, GUIDE_SOURCES)
       generator.send(:inject_product_callout, pro, output)
       generator.send(:inject_product_callout, enterprise, output)
       generator.send(:inject_product_callout, oss, output)

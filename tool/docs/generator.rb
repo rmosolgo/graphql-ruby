@@ -6,6 +6,7 @@ require "cgi"
 require "fileutils"
 require "pathname"
 require "yaml"
+require_relative "page_paths"
 
 module RDoc
   module Generator
@@ -21,6 +22,7 @@ module RDoc
       def generate
         setup
         disambiguate_case_insensitive_paths
+        publish_guides_at_legacy_paths
         super
         install_graphql_assets
       end
@@ -55,6 +57,26 @@ module RDoc
         arguments = ::RDoc::VERSION.to_i >= 8 ? [150] : [@options, 150]
         html = ::RDoc::Markup::ToHtmlSnippet.new(*arguments).convert(document)
         CGI.unescapeHTML(html.gsub(/<[^>]+>/, " ")).gsub(/\s+/, " ").strip
+      end
+
+      # Publish guides where Jekyll did (`queries/executing_queries.html`), so
+      # links from before the RDoc migration keep working. See GraphQLDocs::PagePaths.
+      def publish_guides_at_legacy_paths
+        @guide_sources = {}
+        @files.each do |file|
+          next unless file.text?
+
+          url = ::GraphQLDocs::PagePaths.guide_url(file.full_name)
+          next unless url
+
+          file.define_singleton_method(:http_url) { url }
+          @guide_sources[file.path] = file.full_name
+        end
+      end
+
+      # @return [String, nil] the guide name (eg `"queries/executing_queries"`) published at `relative_path`
+      def guide_name(relative_path)
+        @guide_sources&.[](relative_path)&.[](::GraphQLDocs::PagePaths::GUIDE_SOURCE, 1)
       end
 
       def deduplicate_search_entries(entries)
@@ -163,19 +185,23 @@ module RDoc
       # `authorization/overview` and `dataloader/overview` remain distinct.
       def nest_guide_pages_in_sidebar(path, output, page_titles)
         html = File.read(path)
-        current_directory = path.relative_path_from(output).to_s[%r{\Aguides/([^/]+)/}, 1]
+        current_directory = guide_name(path.relative_path_from(output).to_s)&.[](%r{\A([^/]+)/}, 1)
         cleaned = html.gsub(%r{(<nav\b.*?</nav>)}m) do |nav|
           nav.gsub(%r{(<li>\s*<details[^>]*>\s*<summary>(?:(?!</summary>).)*?\bguides\b(?:(?!</summary>).)*?</summary>\s*)<ul class="link-list">\s*(.*?)\s*</ul>\s*</details>\s*</li>}m) do
             section_match = Regexp.last_match
             prefix = section_match[1].sub(/\bguides\b/, "Guides")
             links = section_match[2]
-            guide_links = links.scan(%r{<li>\s*<a href="([^"]*guides/(?:([^/]+)/)?([^/]+_md\.html))">\s*([^<]*?)\s*</a>\s*</li>}m).map do |href, directory, page, _label|
-              page_path = ["guides", directory, page].compact.join("/")
+            guide_links = links.scan(%r{<li>\s*<a href="([^"]+\.html)">\s*[^<]*?\s*</a>\s*</li>}m).filter_map do |(href)|
+              page_path = (path.dirname + href).cleanpath.relative_path_from(output).to_s
+              name = guide_name(page_path)
+              next unless name
+
+              directory, _slash, page = name.rpartition("/")
               {
                 href: href,
-                directory: directory,
-                name: page.sub(/_md\.html\z/, ""),
-                page: page_titles[page_path] || page.sub(/_md\.html\z/, ""),
+                directory: directory.empty? ? nil : directory,
+                name: page,
+                page: page_titles[page_path] || page,
               }
             end
             next Regexp.last_match(0) if guide_links.empty?
@@ -224,7 +250,7 @@ module RDoc
       end
 
       def inject_product_callout(path, output)
-        guide = path.relative_path_from(output).to_s[%r{\Aguides/(.+)_md\.html\z}, 1]
+        guide = guide_name(path.relative_path_from(output).to_s)
         return unless guide
 
         product = GUIDE_METADATA.fetch("products").find do |_name, patterns|
@@ -268,7 +294,7 @@ module RDoc
 
       def normalize_guide_page_title(path, output, page_titles)
         relative_path = path.relative_path_from(output).to_s
-        return unless relative_path.start_with?("guides/") && (title = page_titles[relative_path])
+        return unless guide_name(relative_path) && (title = page_titles[relative_path])
 
         full_title = "#{title} - #{CGI.escapeHTML(@options.title)}"
         html = File.read(path)
@@ -307,7 +333,7 @@ module RDoc
 
       def guide_search_entries
         @files.filter_map do |file|
-          next unless file.text? && (file.path.start_with?("guides/") || file.path.start_with?("docs/"))
+          next unless file.text? && file.full_name.start_with?("guides/", "docs/")
           next unless file.display?
 
           title = page_title(file)
@@ -326,7 +352,7 @@ module RDoc
       def page_titles
         @files.filter_map do |file|
           next unless file.text? && file.display?
-          next unless file.path.start_with?("guides/") || file.path.start_with?("docs/") || file.full_name == @options.main_page
+          next unless file.full_name.start_with?("guides/", "docs/") || file.full_name == @options.main_page
 
           [file.path, CGI.escapeHTML(page_title(file))]
         end.to_h

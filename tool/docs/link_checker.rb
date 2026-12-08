@@ -87,8 +87,10 @@ module GraphQLDocs
       else
         File.expand_path(target, File.dirname(source))
       end
-      path = File.join(path, "index.html") if File.directory?(path)
-      path
+      # Like GitHub Pages, serve `/a/b` from `a/b.html` or `a/b/index.html`
+      return path if File.file?(path)
+
+      [File.join(path, "index.html"), "#{path}.html"].find { |candidate| File.file?(candidate) } || path
     end
 
     def resolve_root_link(target)
