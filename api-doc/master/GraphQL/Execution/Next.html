@@ -506,6 +506,7 @@
           <div class="method-source-code" id="run_all-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/next.rb, line 88</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">run_all</span>(<span class="ruby-identifier">schema</span>, <span class="ruby-identifier">query_options</span>, <span class="ruby-value">context:</span> {}, <span class="ruby-value">max_complexity:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">max_complexity</span>)
+  <span class="ruby-keyword">return</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_ARRAY</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">query_options</span>.<span class="ruby-identifier">empty?</span>
   <span class="ruby-identifier">queries</span> = <span class="ruby-identifier">query_options</span>.<span class="ruby-identifier">map</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">opts</span><span class="ruby-operator">|</span>
     <span class="ruby-identifier">query</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">opts</span>
     <span class="ruby-keyword">when</span> <span class="ruby-constant">Hash</span>
