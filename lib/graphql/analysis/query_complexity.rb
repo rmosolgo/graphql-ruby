@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Analysis
@@ -160,6 +161,8 @@ module GraphQL
           possible_scope_types.delete(possible_scope_type)
         end
 
+        complexities_by_selections = {}
+
         # Aggregate the lexical selections that may apply to each possible type,
         # and then return the maximum cost among possible typed selections.
         possible_scope_types.each_key.reduce(0) do |max, possible_scope_type|
@@ -171,13 +174,16 @@ module GraphQL
           end
 
           # Find the maximum complexity for the scope type among possible lexical branches.
-          complexity = case mode
-          when :legacy
-            legacy_merged_max_complexity(query, all_inner_selections)
-          when :future
-            merged_max_complexity(query, all_inner_selections)
-          else
-            raise ArgumentError, "Expected :legacy or :future, not: #{mode.inspect}"
+          selections_key = all_inner_selections.map(&:object_id)
+          complexity = complexities_by_selections[selections_key] ||= begin
+            case mode
+            when :legacy
+              legacy_merged_max_complexity(query, all_inner_selections)
+            when :future
+              merged_max_complexity(query, all_inner_selections)
+            else
+              raise ArgumentError, "Expected :legacy or :future, not: #{mode.inspect}"
+            end
           end
           complexity > max ? complexity : max
         end
@@ -308,7 +314,8 @@ module GraphQL
             field_complexity(composite_scopes.last, max_complexity: field_cost, child_complexity: child_complexity)
           end
 
-          total + field_cost
+          # Like `merged_max_complexity`, a field never reduces the cost of its siblings.
+          field_cost > 0 ? total + field_cost : total
         end
       end
     end

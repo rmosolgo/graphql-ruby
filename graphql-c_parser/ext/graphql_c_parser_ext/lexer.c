@@ -1,6 +1,6 @@
 #line 1 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 
-#line 113 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 108 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 
 
 
@@ -684,7 +684,7 @@ static const int graphql_c_lexer_error = -1;
 static const int graphql_c_lexer_en_main = 19;
 
 
-#line 115 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 110 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 
 
 #include <ruby.h>
@@ -909,6 +909,17 @@ void emit(GraphQLTokenType tt, char *ts, char *te, Meta *meta) {
 		case UNKNOWN_CHAR:
 		if (ts[0] == '\0') {
 			return;
+		} else if (ts[0] == '"') {
+			VALUE mGraphQL = rb_const_get_at(rb_cObject, rb_intern("GraphQL"));
+			VALUE cParseError = rb_const_get_at(mGraphQL, rb_intern("ParseError"));
+			VALUE exception = rb_funcall(
+			cParseError, rb_intern("new"), 4,
+			rb_str_new_cstr("Expected string or block string, but it was malformed"),
+			LONG2NUM(meta->line),
+			LONG2NUM(meta->col),
+			rb_str_new_cstr(meta->query_cstr)
+			);
+			rb_exc_raise(exception);
 		} else {
 			token_content = rb_utf8_str_new(ts, te - ts);
 			token_sym = ID2SYM(rb_intern("UNKNOWN_CHAR"));
@@ -943,7 +954,7 @@ void emit(GraphQLTokenType tt, char *ts, char *te, Meta *meta) {
 		);
 		rb_exc_raise(exception);
 	}
-
+	
 	if (token_sym != Qnil) {
 		if (tt == BLOCK_STRING || tt == QUOTED_STRING) {
 			VALUE mGraphQL = rb_const_get_at(rb_cObject, rb_intern("GraphQL"));
@@ -1004,7 +1015,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 	Meta *meta = &meta_s;
 	
 	
-#line 1008 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1019 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 	{
 		cs = (int)graphql_c_lexer_start;
 		ts = 0;
@@ -1012,10 +1023,10 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 		act = 0;
 	}
 	
-#line 433 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 439 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 	
 	
-#line 1019 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1030 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 	{
 		unsigned int _trans = 0;
 		const char * _keys;
@@ -1030,7 +1041,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 					{ts = p;}}
 				
-#line 1034 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1045 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 				
 				
 				break; 
@@ -1068,7 +1079,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1072 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1083 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1081,7 +1092,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(RCURLY, ts, te, meta); }
 						}}
 					
-#line 1085 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1096 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1094,7 +1105,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(LCURLY, ts, te, meta); }
 						}}
 					
-#line 1098 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1109 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1107,7 +1118,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(RPAREN, ts, te, meta); }
 						}}
 					
-#line 1111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1122 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1120,7 +1131,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(LPAREN, ts, te, meta); }
 						}}
 					
-#line 1124 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1135 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1133,7 +1144,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(RBRACKET, ts, te, meta); }
 						}}
 					
-#line 1137 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1148 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1146,7 +1157,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(LBRACKET, ts, te, meta); }
 						}}
 					
-#line 1150 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1161 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1159,7 +1170,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(COLON, ts, te, meta); }
 						}}
 					
-#line 1163 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1174 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1172,7 +1183,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(BLOCK_STRING, ts, te, meta); }
 						}}
 					
-#line 1176 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1187 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1185,7 +1196,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(QUOTED_STRING, ts, te, meta); }
 						}}
 					
-#line 1189 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1200 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1198,7 +1209,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(VAR_SIGN, ts, te, meta); }
 						}}
 					
-#line 1202 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1213 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1211,7 +1222,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(DIR_SIGN, ts, te, meta); }
 						}}
 					
-#line 1215 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1226 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1224,7 +1235,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(ELLIPSIS, ts, te, meta); }
 						}}
 					
-#line 1228 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1239 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1237,7 +1248,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(EQUALS, ts, te, meta); }
 						}}
 					
-#line 1241 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1252 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1250,7 +1261,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(BANG, ts, te, meta); }
 						}}
 					
-#line 1254 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1265 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1263,7 +1274,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(PIPE, ts, te, meta); }
 						}}
 					
-#line 1267 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1278 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1276,7 +1287,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(AMP, ts, te, meta); }
 						}}
 					
-#line 1280 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1291 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1293,36 +1304,36 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 							}
 						}}
 					
-#line 1297 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1308 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
 				}
 				case 2:  {
 					{
-#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 101 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{te = p+1;{
-#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 101 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 								
 								meta->col += te - ts;
 								meta->preceeded_by_number = 0;
 							}
 						}}
 					
-#line 1313 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
-
+#line 1324 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+					
 					
 					break; 
 				}
 				case 11:  {
 					{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{te = p+1;{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 								emit(UNKNOWN_CHAR, ts, te, meta); }
 						}}
 					
-#line 1326 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1337 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1335,7 +1346,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(INT_LITERAL, ts, te, meta); }
 						}}
 					
-#line 1339 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1350 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1348,7 +1359,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(FLOAT_LITERAL, ts, te, meta); }
 						}}
 					
-#line 1352 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1363 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1361,7 +1372,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(BLOCK_STRING, ts, te, meta); }
 						}}
 					
-#line 1365 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1376 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1374,7 +1385,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(QUOTED_STRING, ts, te, meta); }
 						}}
 					
-#line 1378 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1389 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1387,7 +1398,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(IDENTIFIER, ts, te, meta); }
 						}}
 					
-#line 1391 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1402 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1400,24 +1411,24 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(COMMENT, ts, te, meta); }
 						}}
 					
-#line 1404 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
-
-
-					break;
+#line 1415 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+					
+					
+					break; 
 				}
 				case 31:  {
 					{
 #line 95 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{te = p;p = p - 1;{
 #line 95 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
-
+								
 								meta->line += 1;
 								meta->col = 1;
 								meta->preceeded_by_number = 0;
 							}
 						}}
-
-#line 1421 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+					
+#line 1432 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1433,20 +1444,20 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 							}
 						}}
 					
-#line 1437 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1448 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
 				}
 				case 29:  {
 					{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{te = p;p = p - 1;{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 								emit(UNKNOWN_CHAR, ts, te, meta); }
 						}}
 					
-#line 1450 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1461 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1460,21 +1471,21 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 								emit(INT_LITERAL, ts, te, meta); }
 						}}
 					
-#line 1464 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1475 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
 				}
 				case 1:  {
 					{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{p = ((te))-1;
 							{
-#line 111 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 106 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 								emit(UNKNOWN_CHAR, ts, te, meta); }
 						}}
 					
-#line 1478 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1489 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1654,7 +1665,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 							}}
 					}
 					
-#line 1658 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1669 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1664,13 +1675,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1668 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1679 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 56 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 1;}}
 					
-#line 1674 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1685 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1680,13 +1691,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1684 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1695 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 57 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 2;}}
 					
-#line 1690 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1701 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1696,13 +1707,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1700 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1711 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 58 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 3;}}
 					
-#line 1706 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1717 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1712,13 +1723,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1716 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1727 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 59 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 4;}}
 					
-#line 1722 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1733 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1728,13 +1739,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1732 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1743 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 60 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 5;}}
 					
-#line 1738 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1749 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1744,13 +1755,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1748 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1759 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 61 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 6;}}
 					
-#line 1754 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1765 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1760,13 +1771,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1764 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1775 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 62 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 7;}}
 					
-#line 1770 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1781 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1776,13 +1787,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1780 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1791 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 63 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 8;}}
 					
-#line 1786 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1797 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1792,13 +1803,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1796 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1807 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 64 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 9;}}
 					
-#line 1802 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1813 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1808,13 +1819,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1812 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1823 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 65 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 10;}}
 					
-#line 1818 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1829 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1824,13 +1835,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1828 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1839 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 66 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 11;}}
 					
-#line 1834 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1845 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1840,13 +1851,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1844 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1855 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 67 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 12;}}
 					
-#line 1850 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1861 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1856,13 +1867,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1860 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1871 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 68 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 13;}}
 					
-#line 1866 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1877 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1872,13 +1883,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1876 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1887 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 69 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 14;}}
 					
-#line 1882 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1893 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1888,13 +1899,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1892 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1903 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 70 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 15;}}
 					
-#line 1898 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1909 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1904,13 +1915,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1908 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1919 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 71 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 16;}}
 					
-#line 1914 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1925 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1920,13 +1931,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1924 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1935 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 72 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 17;}}
 					
-#line 1930 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1941 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1936,13 +1947,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1940 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1951 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 73 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 18;}}
 					
-#line 1946 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1957 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1952,13 +1963,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1956 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1967 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 74 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 19;}}
 					
-#line 1962 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1973 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1968,13 +1979,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1972 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1983 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 75 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 20;}}
 					
-#line 1978 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1989 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -1984,13 +1995,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 1988 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 1999 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 76 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 21;}}
 					
-#line 1994 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2005 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -2000,13 +2011,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 2004 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2015 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 84 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 29;}}
 					
-#line 2010 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2021 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -2016,13 +2027,13 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 2020 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2031 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 85 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 30;}}
 					
-#line 2026 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2037 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -2032,16 +2043,16 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{te = p+1;}}
 					
-#line 2036 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2047 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					{
 #line 93 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 						{act = 38;}}
 					
-#line 2042 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
-
-
-					break;
+#line 2053 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+					
+					
+					break; 
 				}
 			}
 			
@@ -2058,7 +2069,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 #line 1 "NONE"
 						{ts = 0;}}
 					
-#line 2062 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
+#line 2073 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.c"
 					
 					
 					break; 
@@ -2071,7 +2082,7 @@ VALUE tokenize(VALUE query_rbstr, int fstring_identifiers, int reject_numbers_fo
 		_out: {}
 	}
 	
-#line 434 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
+#line 440 "graphql-c_parser/ext/graphql_c_parser_ext/lexer.rl"
 	
 	
 	return tokens;

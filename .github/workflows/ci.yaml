@@ -14,7 +14,7 @@ jobs:
       BUNDLE_GEMFILE: gemfiles/sorbet.gemfile
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: 3.4
         bundler-cache: true
@@ -33,7 +33,7 @@ jobs:
         working-directory: spec/integration/sorbet_consumer
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: 3.4
         bundler-cache: true
@@ -47,7 +47,7 @@ jobs:
         redis-version: "7.x"
     - run: redis-cli ping
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: 3.4
         bundler-cache: true
@@ -102,11 +102,13 @@ jobs:
     - run: redis-cli ping
       if: ${{ !!matrix.redis }}
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: ${{ matrix.ruby }}
         bundler-cache: true
+    # graphql-c_parser requires Ruby 3.0+ (it uses rb_enc_interned_str), so don't build it on 2.7
     - run: bundle exec rake compile
+      if: ${{ matrix.ruby != '2.7' }}
     - run: bundle exec rake test
   javascript_test:
     runs-on: ubuntu-latest
@@ -152,7 +154,7 @@ jobs:
     - run: echo ISOLATION_LEVEL_FIBER=1 > "$GITHUB_ENV"
       if: ${{ !!matrix.isolation_level_fiber }}
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: "3.3"
         bundler-cache: true
@@ -173,7 +175,7 @@ jobs:
     steps:
     - run: echo BUNDLE_GEMFILE=${{ matrix.gemfile }} > "$GITHUB_ENV"
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+    - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: 3.4
         bundler-cache: true

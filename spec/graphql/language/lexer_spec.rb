@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require "spec_helper"
+require "timeout"
 require_relative "./lexer_examples"
 describe GraphQL::Language::Lexer do
   subject { GraphQL::Language::Lexer }
@@ -16,6 +17,14 @@ describe GraphQL::Language::Lexer do
     assert_bad_unicode('"\\u{FFFFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFFFF}"')
   end
 
+  it "rejects unterminated block strings without backtracking" do
+    ["\\", '\\"', '"a'].each do |fragment|
+      assert_raises(GraphQL::ParseError) do
+        Timeout.timeout(1) { subject.tokenize('"""' + fragment * 1_000) }
+      end
+    end
+  end
+
   it "reports positions correctly after multibyte input" do
     err = assert_raises(GraphQL::ParseError) do
       subject.tokenize("{\n  # 日本語\n  field(arg: -foo)\n}")
@@ -23,6 +32,22 @@ describe GraphQL::Language::Lexer do
 
     assert_equal 3, err.line
     assert_equal 14, err.col
+  end
+
+  [
+    ["{ __typename }", 0, 1, 1],
+    ["# comment\n# comment\n  { __typename }", 2, 3, 3],
+    ["{\n  __typename\n}", 1, 2, 3],
+  ].each do |query, max_tokens, line, col|
+    it "reports the token exceeding max_tokens=#{max_tokens} at #{line}:#{col}" do
+      lexer = subject.new(query, max_tokens: max_tokens)
+      err = assert_raises(GraphQL::ParseError) do
+        lexer.advance until lexer.finished?
+      end
+
+      assert_equal "This query is too large to execute.", err.message
+      assert_equal [line, col], [err.line, err.col]
+    end
   end
 
   it "reports column one after a newline" do
