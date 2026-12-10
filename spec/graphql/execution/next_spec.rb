@@ -581,6 +581,53 @@ describe "Next Execution" do
     assert_equal({ "data" => { "__typename" => "Query" } }, result.to_h)
   end
 
+  class NextPathlessErrorSchema < GraphQL::Schema
+    class Query < GraphQL::Schema::Object
+      field :greeting, String, resolve_static: true
+
+      def self.greeting(context)
+        context.add_error(GraphQL::ExecutionError.new("added"))
+        "hello"
+      end
+
+      def greeting
+        self.class.greeting(context)
+      end
+
+      field :legacy_greeting, String, resolve_legacy_instance_method: true
+
+      def legacy_greeting
+        context.add_error(GraphQL::ExecutionError.new("added"))
+        "hello"
+      end
+    end
+
+    query(Query)
+    use GraphQL::Execution::Next
+  end
+
+  it "returns errors without a path that were added to the context" do
+    legacy_result = NextPathlessErrorSchema.execute("{ greeting }").to_h
+    next_result = NextPathlessErrorSchema.execute_next("{ greeting }").to_h
+
+    expected_result = {
+      "errors" => [{ "message" => "added" }],
+      "data" => { "greeting" => "hello" },
+    }
+    assert_equal expected_result, legacy_result
+    assert_equal expected_result, next_result
+
+    legacy_result = NextPathlessErrorSchema.execute("{ legacyGreeting }").to_h
+    next_result = NextPathlessErrorSchema.execute_next("{ legacyGreeting }").to_h
+
+    expected_result = {
+      "errors" => [{ "message" => "added" }],
+      "data" => { "legacyGreeting" => "hello" },
+    }
+    assert_equal expected_result, legacy_result
+    assert_equal expected_result, next_result
+  end
+
   class NextEnumerableListSchema < GraphQL::Schema
     class Item < GraphQL::Schema::Object
       field :n, Int, hash_key: :n
