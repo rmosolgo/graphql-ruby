@@ -994,7 +994,10 @@ module GraphQL
                   @current_trace.end_execute_field(field, owner_object, arguments, query, sync_result)
                 end
               end
-              yield(inner_obj, runtime_state)
+              continued = yield(inner_obj, runtime_state)
+              # Any Lazy that the continuation returns is already queued.
+              # Returning it would make `Lazy#value` wait for it in this fiber.
+              eager || !continued.is_a?(GraphQL::Execution::Lazy) ? continued : nil
             end
 
             if eager
