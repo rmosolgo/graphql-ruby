@@ -249,7 +249,22 @@ module GraphQL
         def coerce_result(value, ctx)
           types = ctx.types
           all_values = types ? types.enum_values(self) : values.each_value
-          enum_value = all_values.find { |val| val.value == value }
+          enum_value = nil #: GraphQL::Schema::EnumValue?
+          if all_values.is_a?(Array)
+            # This runs for each enum value in a response, so use a loop instead of `find` with a block.
+            i = 0
+            len = all_values.size
+            while i < len
+              val = all_values[i]
+              if val.value == value
+                enum_value = val
+                break
+              end
+              i += 1
+            end
+          else
+            enum_value = all_values.find { |val| val.value == value }
+          end
           if enum_value && (was_authed = enum_value.authorized?(ctx))
             enum_value.graphql_name
           else

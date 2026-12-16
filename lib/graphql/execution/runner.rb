@@ -30,6 +30,9 @@ module GraphQL
         end
 
         @lazy_cache = resolves_lazies ? {}.compare_by_identity : nil
+        @reauthorize_scoped_objects = Hash.new do |h, type|
+          h[type] = type.reauthorize_scoped_objects
+        end.compare_by_identity
         @authorizes_cache = Hash.new do |h, query_context|
           h[query_context] = {}.compare_by_identity
         end.compare_by_identity
@@ -45,6 +48,11 @@ module GraphQL
         else
           auth_res
         end
+      end
+
+      # Reading this inherited setting walks the type's ancestors.
+      def reauthorize_scoped_objects?(type)
+        @reauthorize_scoped_objects[type]
       end
 
       def add_step(step)
