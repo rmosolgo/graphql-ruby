@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Analysis
@@ -156,7 +157,8 @@ module GraphQL
         if fragment_cache.key?(fragment) && attach_fragment_scope(current_scope, fragment_cache[fragment])
           contexts << nil
           return SKIP_FRAGMENT_SPREAD_CHILDREN
-        elsif current_scope.empty?
+        elsif current_scope.empty? && fragment.selections.all? { |selection| selection.is_a?(Language::Nodes::Field) }
+          # Same-level spreads must still be inlined by the visitor for deduplication with siblings.
           fragment_scope = ScopedTypeComplexity.new(nil, nil, query, visitor.response_path)
           scopes_stack << fragment_scope
           contexts << [fragment, fragment_scope]
@@ -241,14 +243,6 @@ module GraphQL
         scope.freeze
       end
 
-      def merged_complexity_cache(query, mode, inner_selections)
-        return unless cache_fragment_spreads?
-
-        query_cache = @merged_complexity_caches_by_query[query] ||= {}
-        cache_key = [mode, *inner_selections.map(&:object_id)]
-        [query_cache, cache_key]
-      end
-
       # **Parameters**
       #
       # - `query` (`GraphQL::Query`) — Used for `query.possible_types`
@@ -279,6 +273,13 @@ module GraphQL
           possible_scope_types.delete(possible_scope_type)
         end
 
+        complexities_by_selections = if @fragment_caches_by_query[query]&.any?
+          query_cache = @merged_complexity_caches_by_query[query] ||= {}
+          query_cache[mode] ||= {}
+        else
+          {}
+        end
+
         # Aggregate the lexical selections that may apply to each possible type,
         # and then return the maximum cost among possible typed selections.
         possible_scope_types.each_key.reduce(0) do |max, possible_scope_type|
@@ -290,13 +291,16 @@ module GraphQL
           end
 
           # Find the maximum complexity for the scope type among possible lexical branches.
-          complexity = case mode
-          when :legacy
-            legacy_merged_max_complexity(query, all_inner_selections)
-          when :future
-            merged_max_complexity(query, all_inner_selections)
-          else
-            raise ArgumentError, "Expected :legacy or :future, not: #{mode.inspect}"
+          selections_key = all_inner_selections.map(&:object_id)
+          complexity = complexities_by_selections[selections_key] ||= begin
+            case mode
+            when :legacy
+              legacy_merged_max_complexity(query, all_inner_selections)
+            when :future
+              merged_max_complexity(query, all_inner_selections)
+            else
+              raise ArgumentError, "Expected :legacy or :future, not: #{mode.inspect}"
+            end
           end
           complexity > max ? complexity : max
         end
@@ -347,9 +351,6 @@ module GraphQL
       # :call-seq:
       #   merged_max_complexity(query, Array[Hash[String, ScopedTypeComplexity]] inner_selections) -> Integer
       def merged_max_complexity(query, inner_selections)
-        cache, cache_key = merged_complexity_cache(query, :future, inner_selections)
-        return cache[cache_key] if cache && cache.key?(cache_key)
-
         child_scopes_by_key = {}
         inner_selections.each do |inner_selection|
           inner_selection.each do |k, v|
@@ -390,14 +391,10 @@ module GraphQL
           total += maximum_cost
         end
 
-        cache[cache_key] = total if cache
         total
       end
 
       def legacy_merged_max_complexity(query, inner_selections)
-        cache, cache_key = merged_complexity_cache(query, :legacy, inner_selections)
-        return cache[cache_key] if cache && cache.key?(cache_key)
-
         # Aggregate a set of all unique field selection keys across all scopes.
         # Use a hash, but ignore the values; it's just a fast way to work with the keys.
         unique_field_keys = inner_selections.each_with_object({}) do |inner_selection, memo|
@@ -405,7 +402,7 @@ module GraphQL
         end
 
         # Add up the total cost for each unique field name's coalesced selections
-        total = unique_field_keys.each_key.reduce(0) do |total, field_key|
+        unique_field_keys.each_key.reduce(0) do |total, field_key|
           composite_scopes = nil #: Array[untyped]?
           field_cost = 0 #: Integer
 
@@ -434,10 +431,9 @@ module GraphQL
             field_complexity(composite_scopes.last, max_complexity: field_cost, child_complexity: child_complexity)
           end
 
-          total + field_cost
+          # Like `merged_max_complexity`, a field never reduces the cost of its siblings.
+          field_cost > 0 ? total + field_cost : total
         end
-        cache[cache_key] = total if cache
-        total
       end
     end
   end

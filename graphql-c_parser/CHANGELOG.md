@@ -1,5 +1,18 @@
 # GraphQL::CParser
 
+## 1.2.2
+
+- Position: Treat CRLF as a single newline #5888
+- Position: Fix column position after multiline block strings #5889
+
+## 1.2.1
+
+- Security: address quadratic time for certain input strings (GHSA-3r32-mxf7-5p83)
+
+## 1.2.0
+
+- Support Windows #5877
+
 ## 1.1.4
 
 - Set `YYSTACK_USE_ALLOCA 1` to avoid use-after-free (GHSA-52mm-32rv-3rpg)

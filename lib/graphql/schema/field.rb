@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 require "graphql/schema/field/connection_extension"
 require "graphql/schema/field/scope_extension"
@@ -982,11 +983,14 @@ module GraphQL
               max_possible_page_size = arguments[:last]
             end
           elsif arguments.is_a?(GraphQL::ExecutionError) || arguments.is_a?(GraphQL::UnauthorizedError)
-            raise arguments
+            return child_complexity
           end
 
           if max_possible_page_size.nil?
             max_possible_page_size = default_page_size || query.schema.default_page_size || max_page_size || query.schema.default_max_page_size
+          elsif max_possible_page_size < 0
+            # Pagination returns no items for a negative `first:` or `last:`, so it mustn't subtract from the total.
+            max_possible_page_size = 0
           end
 
           if max_possible_page_size.nil?

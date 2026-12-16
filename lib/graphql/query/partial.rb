@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   class Query
@@ -102,6 +103,10 @@ module GraphQL
         @query.variables
       end
 
+      def input_values
+        @query.input_values
+      end
+
       def fragments
         @query.fragments
       end
@@ -179,8 +184,7 @@ module GraphQL
                   next_selections << sel
                 end
               else
-                raise "Unexpected selection in partial path: #{sel.class}, #{sel.inspect}"
-                sel #: absurd
+                raise "Unexpected selection in partial path: #{sel.class}, #{sel.inspect}" #: absurd(sel)
               end
             end
           end

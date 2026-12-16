@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Language
@@ -32,17 +33,16 @@ module GraphQL
       attr_reader :pos, :tokens_count
 
       def advance
-        loop do
-          @scanner.skip(IGNORE_REGEXP)
-          if @scanner.skip(COMMENT_REGEXP)
-            @tokens_count += 1
-            if @tokens_count > @max_tokens
-              @pos = @scanner.pos
-              raise_parse_error("This query is too large to execute.")
-            end
-            next
+        @scanner.skip(IGNORE_REGEXP)
+        # A failed skip clears matched_size, which debug_token_value relies on for UNKNOWN_CHAR.
+        while @scanner.skip("#")
+          @scanner.skip(COMMENT_BODY_REGEXP)
+          @tokens_count += 1
+          if @tokens_count > @max_tokens
+            @pos = @scanner.pos
+            raise_parse_error("This query is too large to execute.")
           end
-          break
+          @scanner.skip(IGNORE_REGEXP)
         end
 
         if @scanner.eos?
@@ -50,10 +50,10 @@ module GraphQL
           return false
         end
         @tokens_count += 1
+        @pos = @scanner.pos
         if @tokens_count > @max_tokens
           raise_parse_error("This query is too large to execute.")
         end
-        @pos = @scanner.pos
         next_byte = @string.getbyte(@pos)
         next_byte_is_for = FIRST_BYTES[next_byte]
         case next_byte_is_for
@@ -82,11 +82,12 @@ module GraphQL
           @scanner.skip(IDENTIFIER_REGEXP)
           :IDENTIFIER
         when ByteFor::NUMBER
-          if len = @scanner.skip(NUMERIC_REGEXP)
-
-            if GraphQL.reject_numbers_followed_by_names
-              new_pos = @scanner.pos
-              peek_byte = @string.getbyte(new_pos)
+          if @scanner.skip(NUMERIC_REGEXP)
+            peek_byte = @string.getbyte(@scanner.pos)
+            if peek_byte == 46 || (peek_byte && peek_byte >= 48 && peek_byte <= 57)
+              raise_parse_error("Invalid number: unexpected character #{peek_byte.chr.inspect}")
+            end
+            if peek_byte && GraphQL.reject_numbers_followed_by_names
               next_first_byte = FIRST_BYTES[peek_byte]
               if next_first_byte == ByteFor::NAME || next_first_byte == ByteFor::IDENTIFIER
                 number_part = token_value
@@ -152,7 +153,9 @@ module GraphQL
         "\\t" => "\t",
       }
       UTF_8 = /\\u(?:([\da-f]{4})|\{([\da-f]+)\})(?:\\u([\da-f]{4}))?/i
-      VALID_STRING = /\A(?:[^\\]|#{ESCAPES}|#{UTF_8})*\z/o
+      # Surrogate pairs are combined by `UTF_8` during replacement; validating each escape alone keeps this unambiguous, so it can't backtrack exponentially.
+      VALID_UTF_8 = /\\u(?:[\da-f]{4}|\{[\da-f]+\})/i
+      VALID_STRING = /\A(?:[^\\]|#{ESCAPES}|#{VALID_UTF_8})*\z/o
       ESCAPED = /(?:#{ESCAPES}|#{UTF_8})/o
 
       def string_value
@@ -183,13 +186,20 @@ module GraphQL
       end
 
       def line_number
-        @scanner.string.byteslice(0, @pos).b.count("\n".b) + 1
+        line_prefix = @scanner.string.byteslice(0, @pos).b
+        line_number = line_prefix.count("\r") + line_prefix.count("\n") + 1
+        offset = 0 #: Integer?
+        while (offset = line_prefix.index("\r\n", offset))
+          line_number -= 1
+          offset += 2
+        end
+        line_number
       end
 
       def column_number
         line_prefix = @scanner.string.byteslice(0, @pos)
         line_prefix = line_prefix.b unless line_prefix.valid_encoding?
-        newline_index = line_prefix.rindex("\n")
+        newline_index = line_prefix.rindex(/[\r\n]/)
         newline_index ? line_prefix.length - newline_index : line_prefix.length + 1
       end
 
@@ -197,13 +207,12 @@ module GraphQL
         raise GraphQL::ParseError.new(message, line, col, @string, filename: @filename)
       end
 
-      IGNORE_REGEXP = /[, \c\r\n\t]+/
-      COMMENT_REGEXP = /\#[^\n]*/
+      IGNORE_REGEXP = /[, \r\n\t\uFEFF]+/
+      COMMENT_BODY_REGEXP = /[^\n\r]*/
       IDENTIFIER_REGEXP = /[_A-Za-z][_0-9A-Za-z]*/
       INT_REGEXP =        /-?(?:[0]|[1-9][0-9]*)/
       FLOAT_DECIMAL_REGEXP = /[.][0-9]+/
       FLOAT_EXP_REGEXP =     /[eE][+-]?[0-9]+/
-      # TODO: FLOAT_EXP_REGEXP should not be allowed to follow INT_REGEXP, integers are not allowed to have exponent parts.
       NUMERIC_REGEXP =  /#{INT_REGEXP}(#{FLOAT_DECIMAL_REGEXP}#{FLOAT_EXP_REGEXP}|#{FLOAT_DECIMAL_REGEXP}|#{FLOAT_EXP_REGEXP})?/
 
       KEYWORDS = [
@@ -304,12 +313,11 @@ module GraphQL
       ESCAPED_QUOTE = /\\"/;
       STRING_CHAR = /#{ESCAPED_QUOTE}|[^"\\\n\r]|#{UNICODE_ESCAPE}|#{STRING_ESCAPE}/
       QUOTED_STRING_REGEXP = %r{#{QUOTE} (?:#{STRING_CHAR})* #{QUOTE}}x
+      # Keep repeated alternatives disjoint to avoid exponential backtracking on older Rubies.
       BLOCK_STRING_REGEXP = %r{
         #{BLOCK_QUOTE}
-        (?: [^"\\]               |  # Any characters that aren't a quote or slash
-           (?<!") ["]{1,2} (?!") |  # Any quotes that don't have quotes next to them
-           \\"{0,3}(?!")         |  # A slash followed by <= 3 quotes that aren't followed by a quote
-           \\                    |  # A slash
+        (?: [^"]                |  # Any character that isn't a quote
+           (?<=\\) "{3} (?!")    |  # Escaped triple quotes
            "{1,2}(?!")              # 1 or 2 " followed by something that isn't a quote
         )*
         (?:"")?

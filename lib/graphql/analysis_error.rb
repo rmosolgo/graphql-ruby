@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# typed: true
+#--
+# typed: strict
 module GraphQL
   class AnalysisError < GraphQL::ExecutionError
   end
