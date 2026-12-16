@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# typed: true
+#--
+# typed: strict
 
 module GraphQL
   class Schema
@@ -7,6 +8,7 @@ module GraphQL
       class ConnectionExtension < GraphQL::Schema::FieldExtension
         extras [:lookahead]
 
+        #: -> void
         def apply
           field.argument :after, "String", "Returns the elements in the list that come after the specified cursor.", required: false
           field.argument :before, "String", "Returns the elements in the list that come before the specified cursor.", required: false
@@ -15,7 +17,8 @@ module GraphQL
         end
 
         # Remove pagination args before passing it to a user method
-        def resolve(object: nil, objects: nil, arguments:, context:)
+        #: (arguments: Hash[Symbol, untyped], context: GraphQL::Query::Context, ?object: untyped, ?objects: untyped) { (untyped, Hash[Symbol, untyped], Hash[Symbol, untyped]) -> untyped } -> untyped
+        def resolve(arguments:, context:, object: nil, objects: nil, &block)
           next_args = arguments.dup
           next_args.delete(:first)
           next_args.delete(:last)
@@ -26,12 +29,13 @@ module GraphQL
           yield(object || objects, next_args, original_arguments)
         end
 
+        #: (value: untyped, object: untyped, arguments: Hash[Symbol, untyped], context: GraphQL::Query::Context, memo: untyped) -> untyped
         def after_resolve(value:, object:, arguments:, context:, memo:)
           original_arguments = memo
           lookahead = arguments[:lookahead]
           context.query.after_lazy(value) do |resolved_value|
             connection = context.schema.connections.populate_connection(field, object.object, resolved_value, original_arguments, context)
-            connection.lookahead ||= lookahead if connection
+            connection.lookahead ||= lookahead if connection.is_a?(GraphQL::Pagination::Connection)
             connection
           end
         end
