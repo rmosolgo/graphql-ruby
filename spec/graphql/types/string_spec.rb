@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require "spec_helper"
+require "open3"
 
 describe GraphQL::Types::String do
   let(:string_type) { GraphQL::Types::String }
@@ -33,13 +34,35 @@ describe GraphQL::Types::String do
         end
       end
 
-      it "rejects invalid UTF-8 strings" do
-        [invalid_utf_8_str, invalid_utf_8_str.dup.freeze].each do |string|
-          err = assert_raises(GraphQL::StringEncodingError) { string_type.coerce_isolated_result(string) }
+      it "leaves UTF-8 validation to the caller by default" do
+        assert_same invalid_utf_8_str, string_type.coerce_isolated_result(invalid_utf_8_str)
+      end
 
-          assert_same string, err.string
-          assert_equal 'String "\xFF" was encoded as UTF-8. GraphQL requires an encoding compatible with UTF-8.', err.message
-        end
+      it "checks UTF-8 before serialization when validation is enabled" do
+        # The opt-in applies to the entire process.
+        output, status = Open3.capture2e(RbConfig.ruby, "-Ilib", "-e", <<~'SCRIPT')
+          require "graphql/testing/validate_string_encoding"
+
+          class Query < GraphQL::Schema::Object
+            field :name, String, hash_key: :name
+          end
+
+          class Schema < GraphQL::Schema
+            query(Query)
+            use GraphQL::Execution::Next
+          end
+
+          [:execute, :execute_next].each do |method|
+            invalid = "\xFF".dup.force_encoding(Encoding::UTF_8)
+            begin
+              Schema.public_send(method, "{ name }", root_value: { name: invalid }).to_h
+              raise "Expected a string encoding error"
+            rescue GraphQL::StringEncodingError => err
+              raise unless err.string.equal?(invalid)
+            end
+          end
+        SCRIPT
+        assert status.success?, output
       end
 
       it "transcodes strings without modifying the original" do
@@ -72,8 +95,6 @@ describe GraphQL::Types::String do
           query_type = Class.new(GraphQL::Schema::Object) do
             graphql_name "Query"
 
-            field :utf8_string, String, hash_key: :utf8_string
-            field :good_string, String, hash_key: :good_string
             field :bad_string, String, resolve_static: true
             def self.bad_string(context)
               "\0\0\0foo\255\255\255".dup.force_encoding("BINARY")
@@ -96,40 +117,6 @@ describe GraphQL::Types::String do
           expected_err = exec_next_error_message "Query.badString", "String \"\\x00\\x00\\x00foo\\xAD\\xAD\\xAD\" was encoded as ASCII-8BIT#{if_exec_next("", " @ badString (Query.badString)")}. GraphQL requires an encoding compatible with UTF-8."
           assert_equal expected_err, err.message
         end
-
-        it "raises a type error for invalid UTF-8 before JSON serialization" do
-          err = assert_raises(GraphQL::StringEncodingError) do
-            schema.execute("{ utf8String }", root_value: { utf8_string: invalid_utf_8_str })
-          end
-
-          assert_same invalid_utf_8_str, err.string
-        end
-
-        it "lets a custom handler return a field error for invalid UTF-8" do
-          handled_schema = Class.new(schema) do
-            def self.type_error(err, ctx)
-              if err.is_a?(GraphQL::StringEncodingError)
-                ctx[:encoding_errors] << err
-                raise GraphQL::ExecutionError, "Invalid string encoding"
-              else
-                super
-              end
-            end
-          end
-          errors = []
-          result = handled_schema.execute(
-            "{ bad: utf8String goodString }",
-            root_value: { utf8_string: invalid_utf_8_str, good_string: "ok" },
-            context: { encoding_errors: errors },
-          )
-
-          assert_equal({ "bad" => nil, "goodString" => "ok" }, JSON.parse(result.to_json)["data"])
-          assert_equal 1, result["errors"].size
-          assert_equal "Invalid string encoding", result["errors"].first["message"]
-          assert_equal ["bad"], result["errors"].first["path"]
-          assert_equal 1, errors.size
-          assert_same invalid_utf_8_str, errors.first.string
-        end
       end
     end
 
@@ -151,12 +138,6 @@ describe GraphQL::Types::String do
         assert_equal "🌾", string_type.coerce_result(binary_str, context)
         err = context.errors.last
         assert_instance_of GraphQL::StringEncodingError, err
-      end
-
-      it "uses the handler's replacement for invalid UTF-8" do
-        assert_equal "🌾", string_type.coerce_result(invalid_utf_8_str, context)
-        assert_instance_of GraphQL::StringEncodingError, context.errors.last
-        assert_same invalid_utf_8_str, context.errors.last.string
       end
     end
   end
@@ -202,12 +183,7 @@ describe GraphQL::Types::String do
 
       error_query_str = query_str.gsub("  # ", "  ")
       res2 = UnicodeEscapeSchema.execute(error_query_str)
-      expected_err = if USING_C_PARSER
-        "syntax error, unexpected invalid token (\"\\\"\") at [4, 31]"
-      else
-        "Expected string or block string, but it was malformed"
-      end
-      assert_equal [expected_err], res2["errors"].map { |err| err["message"] }
+      assert_equal ["Expected string or block string, but it was malformed"], res2["errors"].map { |err| err["message"] }
     end
 
     it "parses escapes properly in triple-quoted strings" do

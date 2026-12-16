@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: false
 require "logger"
 require "graphql/schema/addition"
@@ -1278,6 +1279,10 @@ module GraphQL
         end
       end
 
+      # Add documentation-only types to introspection results and printed SDL,
+      # even when the type's or schema's `visible?` hook returns `false`.
+      # Registering a type here does not make it available for use in queries.
+      #
       # **Parameters**
       #
       # - `new_extra_types` (`Module`) — Type definitions to include in printing and introspection, even though they aren't referenced in the schema
@@ -2098,7 +2103,7 @@ module GraphQL
           {}
         end
         # Since we're running one query, don't run a multiplex-level complexity analyzer
-        all_results = multiplex([kwargs], max_complexity: nil, context: multiplex_context)
+        all_results = GraphQL::Execution::Interpreter.run_all(self, [kwargs], max_complexity: nil, context: multiplex_context)
         all_results[0]
       end
 
@@ -2141,7 +2146,7 @@ module GraphQL
       # :call-seq:
       #   multiplex(Array[Hash] queries, **kwargs) -> Array[GraphQL::Query::Result]
       def multiplex(queries, **kwargs)
-        if @default_execution_next
+        if default_execution_next
           multiplex_next(queries, **kwargs)
         else
           GraphQL::Execution::Interpreter.run_all(self, queries, **kwargs)

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# typed: true
+#--
+# typed: strict
 module GraphQL
   class RuntimeError < Error
     include GraphQL::Execution::Finalizer
