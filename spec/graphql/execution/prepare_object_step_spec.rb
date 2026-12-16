@@ -212,12 +212,15 @@ describe GraphQL::Execution::PrepareObjectStep do
       directive(PostProcessorDirective)
       directive(FinalizerDirective)
       lazy_resolve(LazyResult, :value)
-      trace_with(Trace)
       use GraphQL::Execution::Next
 
       def self.resolve_type(_abstract_type, _object, _context)
         Item
       end
+    end
+
+    class TracedSchema < Schema
+      trace_with(Trace)
     end
 
     class SchemaWithoutLazyResolver < GraphQL::Schema
@@ -267,9 +270,9 @@ describe GraphQL::Execution::PrepareObjectStep do
   end
 
   it "preserves authorization traces when the schema has a lazy resolver" do
-    result, step_count, legacy_context, next_context = assert_matches_legacy("{ items { name } }")
+    result, step_count, legacy_context, next_context = assert_matches_legacy("{ items { name } }", schema: PrepareObjectStepSpec::TracedSchema)
 
-    assert_equal 0, step_count
+    assert_equal 2, step_count
     assert_equal ["One", "Two"], result["data"]["items"].map { |item| item["name"] }
     assert_equal [["Query", 1], ["Item", 2]], next_context[:object_batches]
     assert_equal legacy_context[:authorization_trace], next_context[:authorization_trace]
@@ -279,6 +282,19 @@ describe GraphQL::Execution::PrepareObjectStep do
       [:begin, "Item", "Two"],
       [:end, "Item", "Two", true],
     ], next_context[:authorization_trace]
+  end
+
+  it "keeps errors from authorization traces on the affected list item" do
+    trace = Module.new do
+      def begin_authorized(type, object, context)
+        raise GraphQL::ExecutionError, "trace failed" if type == PrepareObjectStepSpec::Item
+        super
+      end
+    end
+    schema = Class.new(PrepareObjectStepSpec::Schema) { trace_with(trace) }
+    result = schema.execute_next("{ invalidItems { name } }", context: test_context)
+    assert_equal [nil], result["data"]["invalidItems"]
+    assert_equal ["invalidItems", 0], result["errors"].first["path"]
   end
 
   it "does not add authorization traces when the schema has no lazy resolver" do
@@ -308,7 +324,7 @@ describe GraphQL::Execution::PrepareObjectStep do
   end
 
   it "keeps object preparation for custom authorization" do
-    _result, step_count, legacy_context, next_context = assert_matches_legacy("{ authorizedItems { name } }")
+    _result, step_count, legacy_context, next_context = assert_matches_legacy("{ authorizedItems { name } }", schema: PrepareObjectStepSpec::TracedSchema)
 
     assert_equal 2, step_count
     assert_equal legacy_context[:authorization_values], next_context[:authorization_values]
@@ -322,7 +338,7 @@ describe GraphQL::Execution::PrepareObjectStep do
   end
 
   it "keeps object preparation for abstract types" do
-    _result, step_count, legacy_context, next_context = assert_matches_legacy("{ node { name } }")
+    _result, step_count, legacy_context, next_context = assert_matches_legacy("{ node { name } }", schema: PrepareObjectStepSpec::TracedSchema)
 
     assert_equal 1, step_count
     assert_equal legacy_context[:resolve_type_trace], next_context[:resolve_type_trace]

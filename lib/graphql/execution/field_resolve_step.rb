@@ -826,11 +826,6 @@ module GraphQL
             i += 1
           end
         else
-          if @runner.resolves_lazies
-            query = @selections_step.query
-            query.current_trace.begin_authorized(@static_type, field_result, query.context)
-            query.current_trace.end_authorized(@static_type, field_result, query.context, true)
-          end
           next_result_h = {}.compare_by_identity
           @all_next_results << next_result_h
           @all_next_objects << field_result
@@ -846,6 +841,12 @@ module GraphQL
           @directive_finalizers.nil? &&
           @static_type.kind.object? &&
           !@runner.authorizes?(@static_type, @selections_step.query.context)
+
+        if @runner.resolves_lazies
+          trace = @selections_step.query.current_trace
+          return false if trace.method(:begin_authorized).owner != Tracing::Trace ||
+            trace.method(:end_authorized).owner != Tracing::Trace
+        end
 
         outer_type = return_type.non_null? ? return_type.of_type : return_type
         !outer_type.list? || !outer_type.of_type.list?
