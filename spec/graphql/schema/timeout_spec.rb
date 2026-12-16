@@ -35,7 +35,7 @@ describe GraphQL::Schema::Timeout do
       end
 
       def nested_sleep(seconds:)
-        sleep(seconds)
+        context[:elapsed_ms] += (seconds * 1000).round
         seconds
       end
     end
@@ -52,7 +52,7 @@ describe GraphQL::Schema::Timeout do
         if disable_timeout
           context[:disable_timeout] = true
         end
-        sleep(seconds)
+        context[:elapsed_ms] += (seconds * 1000).round
         seconds
       end
 
@@ -61,7 +61,7 @@ describe GraphQL::Schema::Timeout do
       end
 
       def nested_sleep(seconds:)
-        sleep(seconds)
+        context[:elapsed_ms] += (seconds * 1000).round
         seconds
       end
     end
@@ -74,7 +74,22 @@ describe GraphQL::Schema::Timeout do
     schema
   }
   let(:query_context) { {} }
-  let(:result) { timeout_schema.execute(query_string, context: query_context) }
+  let(:result) { execute_query }
+
+  def execute_query(**options)
+    query_context[:elapsed_ms] = 0
+    real_clock = Process.method(:clock_gettime)
+    clock = ->(clock_id, unit = :float_second) {
+      if clock_id == Process::CLOCK_MONOTONIC && unit == :millisecond
+        query_context[:elapsed_ms]
+      else
+        real_clock.call(clock_id, unit)
+      end
+    }
+    Process.stub(:clock_gettime, clock) do
+      timeout_schema.execute(query_string, context: query_context, **options)
+    end
+  end
 
   describe "timeout part-way through" do
     let(:query_string) {%|
@@ -295,7 +310,7 @@ describe GraphQL::Schema::Timeout do
 
       assert_graphql_equal expected_data, result["data"]
 
-      disabled_timeout_result = timeout_schema.execute(query_string, context: query_context, variables: { disable: true })
+      disabled_timeout_result = execute_query(variables: { disable: true })
       expected_disabled_data = {
         "a"=>0.08,
         "b"=>0.08,
