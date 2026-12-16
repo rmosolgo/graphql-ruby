@@ -4,6 +4,49 @@ require "spec_helper"
 describe GraphQL::Language::Parser do
   subject { GraphQL }
 
+  it "parses byte order marks between tokens without counting them towards max_tokens" do
+    query = "\uFEFF{\uFEFFfield\uFEFF}\uFEFF"
+    document = subject.parse(query, max_tokens: 3)
+    assert_equal "field", document.definitions.first.selections.first.name
+  end
+
+  ["#\r{ field }", "#a#b\n{ field }", "{ field }#", "{ field }#\r", "{ field }#a#b"].each do |query|
+    it "parses #{query.inspect} exactly at max_tokens including comments" do
+      document = subject.parse(query, max_tokens: 4)
+      assert_equal "field", document.definitions.first.selections.first.name
+    end
+
+    it "rejects #{query.inspect} one token over max_tokens including comments" do
+      error = assert_raises(GraphQL::ParseError) { subject.parse(query, max_tokens: 3) }
+      assert_equal "This query is too large to execute.", error.message
+    end
+  end
+
+  it "reports executable and type system definitions as expected at the top level" do
+    error = assert_raises(GraphQL::ParseError) { GraphQL::Language::Parser.parse("? { a }") }
+    expected_tokens = "QUERY, MUTATION, SUBSCRIPTION, FRAGMENT, LCURLY, EXTEND, STRING, SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, DIRECTIVE"
+
+    assert_includes error.message, "Expected one of #{expected_tokens}, actual:"
+  end
+
+  it "keeps expected definitions specific to descriptions and extensions" do
+    {
+      '"description" ?' => "SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, DIRECTIVE",
+      '"" ?' => "SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, DIRECTIVE",
+      "extend ?" => "SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE",
+    }.each do |query_string, expected_tokens|
+      error = assert_raises(GraphQL::ParseError) { GraphQL::Language::Parser.parse(query_string) }
+
+      assert_includes error.message, "Expected one of #{expected_tokens}, actual:"
+    end
+  end
+
+  it "parses a document after a CR-terminated comment" do
+    document = subject.parse("# c\r{ a }")
+
+    assert_equal ["a"], document.definitions.first.selections.map(&:name)
+  end
+
   it "returns an error on bad UTF-8" do
     err = assert_raises GraphQL::ParseError do
       subject.parse("{ foo(query: \"\xBF\") }")
@@ -17,6 +60,33 @@ describe GraphQL::Language::Parser do
   end
 
   describe "source locations" do
+    it "reports parse errors with CR, LF, and CRLF line terminators" do
+      ["\r", "\n", "\r\n"].each do |newline|
+        query_string = ["{", "  a", "  b( : )", "}"].join(newline)
+        error = assert_raises(GraphQL::ParseError) { subject.parse(query_string) }
+
+        assert_equal [3, 6], [error.line, error.col]
+      end
+    end
+
+    it "reports validation errors with CR, LF, and CRLF line terminators" do
+      ["\r", "\n", "\r\n"].each do |newline|
+        query_string = ["{", "  __typename", "  missing", "}"].join(newline)
+        document = GraphQL::Language::Parser.parse(query_string)
+        assert_equal [[2, 3], [3, 3]], document.definitions.first.selections.map(&:position)
+
+        query = GraphQL::Query.new(Dummy::Schema, document: document)
+        assert_equal [[{ "line" => 3, "column" => 3 }]], query.validation_errors.map { |error| error.to_h["locations"] }
+      end
+    end
+
+    it "reports positions with mixed line terminators and multibyte input" do
+      query_string = "{\r\n  __type(name: \"日本語😀\") { name }\r  __typename\n  missing\r}"
+      document = GraphQL::Language::Parser.parse(query_string)
+
+      assert_equal [[2, 3], [3, 3], [4, 3]], document.definitions.first.selections.map(&:position)
+    end
+
     it "reports validation errors after multibyte comments at their original position" do
       ["\n", "\r\n"].each do |newline|
         query_string = ["{", "  # 日本語を含むコメント", "  __typename", "  missing", "}"].join(newline)
@@ -48,9 +118,11 @@ describe GraphQL::Language::Parser do
     end
 
     it "reports positions after multibyte block strings" do
-      query_string = "{ __type(name: \"\"\"日本語\n続き\n\"\"\") { name } missing }"
-      document = GraphQL::Language::Parser.parse(query_string)
-      assert_equal [3, 15], document.definitions.first.selections.last.position
+      ["\r", "\n", "\r\n"].each do |newline|
+        query_string = "{ __type(name: \"\"\"日本語#{newline}続き#{newline}\"\"\") { name } missing }"
+        document = subject.parse(query_string)
+        assert_equal [3, 15], document.definitions.first.selections.last.position
+      end
     end
 
     it "reports definition positions after multibyte descriptions" do
@@ -131,6 +203,42 @@ createRecord(data: {
     end
   end
 
+  it "preserves newlines after strings ending in escaped backslashes" do
+    [2, 4].each do |count|
+      ["\n", "\r", "\r\n"].each do |newline|
+        query_string = %({ field(arg: "x#{"\\" * count}")#{newline}})
+        escaped = GraphQL::Language.escape_single_quoted_newlines(query_string)
+
+        assert_same query_string, escaped
+        assert GraphQL.parse(escaped)
+      end
+    end
+  end
+
+  it "escapes newlines inside strings with escaped backslashes and quotes" do
+    [1, 2, 3, 4].each do |count|
+      { "\n" => '\\n', "\r" => '\\r', "\r\n" => '\\r\\n' }.each do |newline, escaped_newline|
+        content = "\\" * count + (count.odd? ? '"' : '')
+        ending = "\\" * 2
+        query_string = %({ field(arg: "x#{content}#{newline}y#{ending}")#{newline}})
+        expected = %({ field(arg: "x#{content}#{escaped_newline}y#{ending}")#{newline}})
+        escaped = GraphQL::Language.escape_single_quoted_newlines(query_string)
+
+        assert_equal expected, escaped
+        assert GraphQL.parse(escaped)
+      end
+    end
+  end
+
+  it "preserves escaped triple quotes after backslashes in block strings" do
+    query_string = %({ field(block: """a#{"\\" * 2}"""b"\nc""", arg: "a\nb")\n})
+    expected = %({ field(block: """a#{"\\" * 2}"""b"\nc""", arg: "a\\nb")\n})
+    escaped = GraphQL::Language.escape_single_quoted_newlines(query_string)
+
+    assert_equal expected, escaped
+    assert GraphQL.parse(escaped)
+  end
+
   it "can parse strings with null bytes" do
     assert GraphQL.parse("{ a(b: \"\\u0000\") }")
   end
@@ -170,6 +278,56 @@ createRecord(data: {
   it "parses directives on variable definitions" do
     ast = GraphQL.parse("query($var: Int = 1 @special) { do(something: $var) }")
     assert_equal ["special"], ast.definitions.first.variables.first.directives.map(&:name)
+  end
+
+  describe "default values" do
+    ["$other", "[$other]", "[1, [$other]]", "{nested: $other}", "[{nested: $other}]", "{nested: [1, {value: $other}]}"].each do |default_value|
+      it "rejects variables in #{default_value}" do
+        [
+          "query($a: Input = #{default_value}) { field(arg: $a) }",
+          "input Input { a: Input = #{default_value} }",
+          "type Query { field(arg: Input = #{default_value}): Int }",
+          "interface Interface { field(arg: Input = #{default_value}): Int }",
+          "directive @test(arg: Input = #{default_value}) on FIELD",
+          "extend input Input { a: Input = #{default_value} }",
+        ].each do |query_string|
+          error = assert_raises(GraphQL::ParseError, query_string) { subject.parse(query_string) }
+          assert_equal [1, query_string.index("$other") + 1], [error.line, error.col]
+          assert_equal query_string, error.query
+        end
+      end
+    end
+
+    it "parses nested constant lists and input objects" do
+      default_value = '{values: [null, 1, 1.5, "value", true, false, ENUM, [], {}]}'
+      query_ast = subject.parse("query($a: Input = #{default_value}) { field(arg: $a) }")
+      input_ast = subject.parse("input Input { a: Input = #{default_value} }")
+      expected_value = { "values" => [nil, 1, 1.5, "value", true, false, "ENUM", [], {}] }
+
+      assert_equal expected_value, query_ast.definitions.first.variables.first.default_value.to_h
+      assert_equal expected_value, input_ast.definitions.first.fields.first.default_value.to_h
+    end
+
+    it "still allows nested variables in field and executable directive arguments" do
+      ast = subject.parse("query($a: Int = 1) { field(arg: {values: [$a]}) @test(arg: [{value: $a}]) }")
+      field = ast.definitions.first.selections.first
+      field_variable = field.arguments.first.value.arguments.first.value.first
+      directive_variable = field.directives.first.arguments.first.value.first.arguments.first.value
+
+      [field_variable, directive_variable].each do |variable|
+        assert_instance_of GraphQL::Language::Nodes::VariableIdentifier, variable
+        assert_equal "a", variable.name
+      end
+    end
+
+    it "returns a parse error instead of executing a variable default as null" do
+      query = GraphQL::Query.new(Dummy::Schema, "query($a: Int = $b) { allDairy(executionErrorAtIndex: $a) { __typename } }")
+      result = query.result.to_h
+
+      assert_instance_of GraphQL::ParseError, query.static_errors.first
+      assert_equal [query.static_errors.first.to_h], result["errors"]
+      refute result.key?("data")
+    end
   end
 
   it "allows fragments, fields and arguments named null" do
@@ -300,6 +458,12 @@ createRecord(data: {
     assert_equal expected_msg, err.message
   end
 
+  ["01", "00", "-01", "01.2", "1.0.1"].each do |number|
+    it "rejects #{number.inspect} instead of splitting it into list values" do
+      assert_raises(GraphQL::ParseError) { GraphQL.parse("{ a(b: [#{number}]) }") }
+    end
+  end
+
   it "can reject name start at the end of numbers" do
     prev_reject_numers_followed_by_names = GraphQL.reject_numbers_followed_by_names
     GraphQL.reject_numbers_followed_by_names = false
@@ -319,6 +483,11 @@ createRecord(data: {
       GraphQL.parse("query($input: SomeInput = { i1: 12i2: 15}) { t }")
     end
     assert_equal "Name after number is not allowed (in `12i2`)", err2.message
+
+    err3 = assert_raises GraphQL::ParseError do
+      GraphQL.parse("{ a(b: [1.0e]) }")
+    end
+    assert_equal "Name after number is not allowed (in `1.0e`)", err3.message
   ensure
     GraphQL.reject_numbers_followed_by_names = prev_reject_numers_followed_by_names
   end
@@ -627,6 +796,18 @@ GRAPHQL
   end
 
   describe "parse errors" do
+    it "preserves the query when parsing exceeds the stack limit" do
+      query_string = "{ field }"
+      parser = GraphQL::Language::Parser.new(query_string, filename: "query.graphql")
+
+      err = parser.stub(:document, -> { raise SystemStackError }) do
+        assert_raises(GraphQL::ParseError) { parser.parse }
+      end
+
+      assert_equal query_string, err.query
+      assert_equal "This query is too large to execute. (query.graphql)", err.message
+    end
+
     it "raises parse errors for nil" do
       assert_raises(GraphQL::ParseError) {
         GraphQL.parse(nil)

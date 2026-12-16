@@ -635,6 +635,15 @@ interface WorldInterface {
       end
     end
 
+    it "raises a helpful error when a type implements something that isn't an interface" do
+      ["type Bar { a: Int }", "scalar Bar", "enum Bar { A }", "union Bar = Query", "input Bar { a: Int }"].each do |bar_defn|
+        err = assert_raises(RuntimeError, bar_defn) do
+          GraphQL::Schema.from_definition("type Query implements Bar { a: Int }\n#{bar_defn}")
+        end
+        assert_includes err.message, "cannot be implemented since it's not a GraphQL Interface", bar_defn
+      end
+    end
+
     it "supports interfaces that implement interfaces" do
       schema = <<-SCHEMA
 interface Named implements Node {
@@ -1819,6 +1828,8 @@ type ReachableType implements Node {
 
     it "Sends normal ruby values to schema coercion" do
       app = JsonTypeApplication.new
+      # Legacy execution coerces once during validation and again at runtime
+      expected_nils = TESTING_EXEC_NEXT ? [nil] : [nil, nil]
 
       res_1 = app.execute_query(<<~EOS, arg: [3, "abc", nil, 7])
         query WithArg($arg: JsonValue) {
@@ -1827,7 +1838,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal([3, "abc", nil, 7], res_1["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_1.context[:nils]
+      assert_equal expected_nils, res_1.context[:nils]
 
       res_2 = app.execute_query(<<~EOS)
         query {
@@ -1835,7 +1846,7 @@ type ReachableType implements Node {
         }
       EOS
       assert_equal([3, "abc", nil, 7], res_2["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_2.context[:nils]
+      assert_equal expected_nils, res_2.context[:nils]
 
       res_3 = app.execute_query(<<~EOS, arg: { "abc" => nil, "def" => 7 })
       query WithArg($arg: JsonValue) {
@@ -1844,7 +1855,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal({ "abc" => nil, "def" => 7 }, res_3["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_3.context[:nils]
+      assert_equal expected_nils, res_3.context[:nils]
 
       res_4 = app.execute_query(<<~EOS)
       query {
@@ -1853,7 +1864,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal({ "abc" => nil, "def" => 7, "ghi"=>{"jkl"=>nil} }, res_4["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_4.context[:nils]
+      assert_equal expected_nils, res_4.context[:nils]
     end
   end
 
@@ -1912,6 +1923,28 @@ type ReachableType implements Node {
       assert schema.get_type("D") <= MyScalar
       assert schema.get_type("E") <= MyEnum
       assert schema.get_type("F") <= MyInputObject
+    end
+
+    class MyField < GraphQL::Schema::Field; end
+
+    class MyObjectWithFieldClass < GraphQL::Schema::Object
+      field_class(MyField)
+    end
+
+    class MyObjectWithFieldMethod < GraphQL::Schema::Object
+      def self.field(*args, **kwargs, &block)
+        kwargs[:description] ||= "Added by .field"
+        super
+      end
+    end
+
+    it "uses custom field classes and field methods" do
+      sdl = "type Query { a: Int }"
+      schema = GraphQL::Schema.from_definition(sdl, base_types: { object: MyObjectWithFieldClass })
+      assert_instance_of MyField, schema.get_type("Query").get_field("a")
+
+      schema = GraphQL::Schema.from_definition(sdl, base_types: { object: MyObjectWithFieldMethod })
+      assert_equal "Added by .field", schema.get_type("Query").get_field("a").description
     end
   end
 

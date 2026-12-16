@@ -100,7 +100,7 @@ describe GraphQL::Query::Partial do
       field :things, [Thing, null: true], resolve_each: true
 
       def self.things(object, _context)
-        object[:error] ? GraphQL::ExecutionError.new("Boom!") : [object[:thing]]
+        object[:error] ? GraphQL::ExecutionError.new("Boom!") : [object[:thing], object[:thing]]
       end
 
       def things
@@ -600,13 +600,13 @@ describe GraphQL::Query::Partial do
     assert_equal [expected_error, expected_error], result["errors"].map { |error| error["message"] }
   end
 
-  it "handles an invalid abstract list after another parent returns an error" do
+  it "nulls each invalid abstract item after another parent returns an error" do
     exec_next_only("Execution::Next abstract field type validation")
 
     result = HandledInvalidTypeSchema.execute_next("{ thingLists { things { __typename } } }")
 
     assert_equal({
-      "data" => { "thingLists" => [{ "things" => nil }, { "things" => [nil] }] },
+      "data" => { "thingLists" => [{ "things" => nil }, { "things" => [nil, nil] }] },
       "errors" => [{
         "message" => "Boom!",
         "locations" => [{ "line" => 1, "column" => 16 }],

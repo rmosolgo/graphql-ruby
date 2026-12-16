@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   # Error raised when a value can't be resolved to one of the possible types

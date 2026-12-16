@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# typed: true
+#--
+# typed: strict
 module GraphQL
   module Types
     # This scalar takes `Date`s and transmits them as strings,
@@ -27,6 +28,7 @@ module GraphQL
       #
       # :call-seq:
       #   coerce_result(Date | Time | DateTime | String value, _ctx) -> String
+      #: (untyped value, GraphQL::Query::Context _ctx) -> ::String
       def self.coerce_result(value, _ctx)
         Date.parse(value.to_s).iso8601
       end
@@ -41,6 +43,7 @@ module GraphQL
       #
       # :call-seq:
       #   coerce_input(value, ctx) -> Date | nil
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_input(value, ctx)
         if value.is_a?(::Date)
           value

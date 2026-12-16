@@ -509,6 +509,66 @@ describe "Next Execution" do
     end
   end
 
+  describe "when an object with an abstract-typed field has an error" do
+    class NextAbstractChildSchema < GraphQL::Schema
+      class Record
+        def strict
+          raise GraphQL::ExecutionError, "strict failed"
+        end
+
+        def partner
+          Other.new
+        end
+      end
+
+      class Other
+        def listed
+          false
+        end
+      end
+
+      class OtherType < GraphQL::Schema::Object
+        field :listed, Boolean, null: false
+      end
+
+      class RecordType < GraphQL::Schema::Object
+        field :strict, String
+        field :partner, "NextAbstractChildSchema::Thing", null: false
+      end
+
+      class Thing < GraphQL::Schema::Union
+        possible_types RecordType, OtherType
+
+        def self.resolve_type(object, context)
+          object.is_a?(Record) ? RecordType : OtherType
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :thing, Thing, null: false
+      end
+
+      Root = Struct.new(:thing)
+
+      query(Query)
+      use GraphQL::Execution::Next
+    end
+
+    it "places the error with the object's own runtime type" do
+      query_str = "{ thing { ... on Record { strict partner { ... on Other { listed } } } } }"
+      root = NextAbstractChildSchema::Root.new(NextAbstractChildSchema::Record.new)
+      legacy_result = NextAbstractChildSchema.execute(query_str, root_value: root).to_h
+      next_result = NextAbstractChildSchema.execute_next(query_str, root_value: root).to_h
+
+      expected_result = {
+        "errors" => [{ "message" => "strict failed", "locations" => [{ "line" => 1, "column" => 27 }], "path" => ["thing", "strict"] }],
+        "data" => { "thing" => { "strict" => nil, "partner" => { "listed" => false } } },
+      }
+      assert_equal expected_result, legacy_result
+      assert_equal expected_result, next_result
+    end
+  end
+
   it "doesn't use the query trace return value as the result" do
     trace_class = Class.new(GraphQL::Tracing::Trace) do
       def execute_query(query:)

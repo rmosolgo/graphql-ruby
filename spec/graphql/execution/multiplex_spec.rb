@@ -90,7 +90,7 @@ describe GraphQL::Execution::Multiplex do
           nestedSum(value: 13) {
             value
           }
-          # This field will never get executed
+          # This field will never get executed (legacy runtime only)
           ns2: nestedSum(value: 13) {
             value
           }
@@ -119,6 +119,12 @@ describe GraphQL::Execution::Multiplex do
               "path"=>["invalidNestedNull", "nullableNestedSum", "nestedSum"],
               "locations"=>[{"line"=>5, "column"=>11}],
             },
+            # Exec-next runs fields breadth-first, so `ns2` is also executed
+            *if_exec_next([{
+              "message"=>"Cannot return null for non-nullable field LazySum.nestedSum",
+              "path"=>["invalidNestedNull", "nullableNestedSum", "ns2"],
+              "locations"=>[{"line"=>9, "column"=>11}],
+            }], []),
           ],
           "data"=>{"invalidNestedNull"=>{"value" => 2,"nullableNestedSum" => nil}},
         },

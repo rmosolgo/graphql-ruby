@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+require "timeout"
+
 module TokenMethods
   refine Array do
     def name
@@ -44,6 +46,61 @@ module LexerExamples
         |}
         let(:tokens) { subject.tokenize(query_string) }
 
+        # Ruby counts a BOM as one character; C counts its three UTF-8 bytes.
+        [
+          ["\uFEFF{ field }", [2, 4, 10], [4, 6, 12]],
+          ["{\uFEFFfield\uFEFF}", [1, 3, 9], [1, 5, 13]],
+          ["{ field }\uFEFF", [1, 3, 9], [1, 3, 9]],
+          ["\uFEFF\uFEFF, \r\n\t{\uFEFF field }\uFEFF", [2, 5, 11], [2, 7, 13]],
+          [" \t,\uFEFF \uFEFF\t{ \uFEFF,\tfield \uFEFF }", [8, 13, 21], [12, 19, 29]],
+        ].each do |query, ruby_columns, c_columns|
+          it "ignores byte order marks in #{query.inspect}" do
+            tokens = subject.tokenize(query)
+            assert_equal [:LCURLY, :IDENTIFIER, :RCURLY], tokens.map(&:name)
+            assert_equal ["{", "field", "}"], tokens.map(&:value)
+            expected_columns = subject == GraphQL::Language::Lexer ? ruby_columns : c_columns
+            assert_equal expected_columns, tokens.map(&:col)
+          end
+        end
+
+        it "keeps byte order marks inside quoted and block strings" do
+          tokens = subject.tokenize("\"a\uFEFFb\" \"\"\"c\uFEFFd\"\"\"")
+          assert_equal [:STRING, :STRING], tokens.map(&:name)
+          assert_equal ["a\uFEFFb", "c\uFEFFd"], tokens.map(&:value)
+        end
+
+        it "uses byte order marks to separate numbers from names" do
+          tokens = subject.tokenize("1\uFEFFfield")
+          assert_equal [:INT, :IDENTIFIER], tokens.map(&:name)
+          assert_equal ["1", "field"], tokens.map(&:value)
+        end
+
+        it "returns no tokens for byte order marks alone" do
+          assert_empty subject.tokenize("\uFEFF\uFEFF")
+        end
+
+        it "ends comments at CR, LF, and CRLF line terminators" do
+          ["\r", "\n", "\r\n"].each do |newline|
+            tokens = subject.tokenize("# leading#{newline}{ a # inline#{newline} b } # trailing")
+
+            assert_equal [:LCURLY, :IDENTIFIER, :IDENTIFIER, :RCURLY], tokens.map(&:name)
+            assert_equal ["{", "a", "b", "}"], tokens.map(&:value)
+            assert_equal [[2, 1], [2, 3], [3, 2], [3, 4]], tokens.map { |token| [token.line, token.col] }
+          end
+        end
+
+        it "reports positions after consecutive and mixed line terminators" do
+          tokens = subject.tokenize("{\r\n\r\n  a\r\r\n b\n  c\r}\r")
+
+          assert_equal [[1, 1], [3, 3], [5, 2], [6, 3], [7, 1]], tokens.map { |token| [token.line, token.col] }
+        end
+
+        ["#", "#\r", "#a#b"].each do |comment|
+          it "returns no tokens for #{comment.inspect}" do
+            assert_empty subject.tokenize(comment)
+          end
+        end
+
         it "force encodes to utf-8" do
           # string that will be invalid utf-8 once force encoded
           string = "vandflyver \xC5rhus".dup.force_encoding("ASCII-8BIT")
@@ -56,9 +113,30 @@ module LexerExamples
           assert_equal Encoding::UTF_8, tokens[2].value.encoding
         end
 
-        it "handles integers with a leading zero" do
-          tokens = subject.tokenize("{ a(id: 04) }")
-          assert_equal :INT, tokens[5].name
+        ["00", "01", "04", "-01", "01.2", "00e1", "1.", "1.e2", "1.0.1", "1e2.3", "1..."].each do |number|
+          it "rejects invalid numeric token boundaries in #{number.inspect}" do
+            assert_raises(GraphQL::ParseError) { subject.tokenize(number) }
+          end
+        end
+
+        it "preserves valid numeric token boundaries" do
+          tokens = subject.tokenize("0 -0 1-2 1.0-2.0 1e10 -1E-2 0.1e+2")
+          assert_equal [:INT, :INT, :INT, :INT, :FLOAT, :FLOAT, :FLOAT, :FLOAT, :FLOAT], tokens.map(&:name)
+          assert_equal ["0", "-0", "1", "-2", "1.0", "-2.0", "1e10", "-1E-2", "0.1e+2"], tokens.map(&:value)
+        end
+
+        it "allows ignored tokens to separate zero from another digit" do
+          [" ", ",", "\t", "\n", "\r\n", "\uFEFF", "# comment\n"].each do |separator|
+            tokens = subject.tokenize("0#{separator}1")
+            assert_equal [:INT, :INT], tokens.map(&:name)
+            assert_equal ["0", "1"], tokens.map(&:value)
+          end
+        end
+
+        it "reports the location of an invalid number" do
+          err = assert_raises(GraphQL::ParseError) { subject.tokenize("{\n  a(id: 01)\n}") }
+          assert_equal 2, err.line
+          assert_equal 9, err.col
         end
 
         it "allows escaped quotes in strings" do
@@ -72,12 +150,42 @@ module LexerExamples
           assert_equal ['text', ':', 'b\\', 'otherText', ':', 'a',], tokens.map(&:value)
         end
 
+        it "rejects a string that isn't closed" do
+          err = assert_raises(GraphQL::ParseError) { subject.tokenize("{\n  a(b: \"c)\n}") }
+          assert_equal "Expected string or block string, but it was malformed", err.message
+          assert_equal [2, 8], [err.line, err.col]
+        end
+
+        it "stops at an unclosed string without rescanning from each escaped quote" do
+          str = "{ a(b: \"" + ("\\\"" * 20_000) + " }"
+          err = assert_raises(GraphQL::ParseError) do
+            Timeout.timeout(1) { subject.tokenize(str) }
+          end
+          assert_equal "Expected string or block string, but it was malformed", err.message
+          assert_equal [1, 8], [err.line, err.col]
+        end
+
         describe "block strings" do
           let(:query_string) { %|{ a(b: """\nc\n \\""" d\n""" """""e""""")}|}
 
           it "tokenizes them" do
             assert_equal "c\n \\\"\"\" d", tokens[5].value
             assert_equal "\"\"e\"\"", tokens[6].value
+          end
+
+          [
+            ['  """a""" next', [[1, 3], [1, 11]]],
+            ["  \"\"\"first\nb\"\"\" next", [[1, 3], [2, 6]]],
+            ["  \"\"\"first\rb\"\"\" next", [[1, 3], [2, 6]]],
+            ["  \"\"\"first\r\nb\"\"\" next", [[1, 3], [2, 6]]],
+            ["\"\"\"first\n\n  second  \r\n  \"\"\" next", [[1, 1], [4, 7]]],
+            ["\"\"\"first\nb\"\"\" \"\"\"c\nd\"\"\" next", [[1, 1], [2, 6], [3, 6]]],
+          ].each do |query, positions|
+            it "reports block string positions in #{query.inspect}" do
+              tokens = subject.tokenize(query)
+
+              assert_equal positions, tokens.map { |token| [token.line, token.col] }
+            end
           end
 
           it "tokenizes 10 quote edge case correctly" do
@@ -138,6 +246,27 @@ GRAPHQL
 
         it "rejects bad unicode, even when there's good unicode in the string" do
           assert_bad_unicode('"\\u0XXF \\u0009"', "Bad unicode escape in \"\\\\u0XXF \\\\u0009\"")
+        end
+
+        it "rejects bad unicode after many valid escapes without backtracking" do
+          escapes = "\\u0041" * 2_000
+          # Regexp.timeout was added in Ruby 3.2
+          has_regexp_timeout = Regexp.respond_to?(:timeout=)
+          if has_regexp_timeout
+            previous_timeout = Regexp.timeout
+            Regexp.timeout = 1.0
+          end
+          begin
+            assert_bad_unicode("\"#{escapes}\\uZZZZ\"", "Bad unicode escape in \"#{escapes.gsub("\\", "\\\\\\\\")}\\\\uZZZZ\"")
+          ensure
+            if has_regexp_timeout
+              Regexp.timeout = previous_timeout
+            end
+          end
+        end
+
+        it "unescapes surrogate pairs after many escapes" do
+          assert_equal "A" * 100 + "😀", subject.tokenize("\"#{"\\u0041" * 100}\\uD83D\\uDE00\"").first.to_s
         end
 
         it "rejects truly invalid UTF-8 bytes" do
@@ -261,12 +390,12 @@ string with \\"""
           result4 = parent_schema.execute(query_str2)
           assert_equal({ "__typename" => "Query" }, result4["data"])
 
-          # Leading comments alone exceed the limit before any real tokens are seen.
-          # Previously the count check was skipped for comments, so the lexer would
-          # return false (EOF) instead of raising a ParseError.
-          query_str3 = "#{5001.times.map { |n| "# comment #{n}\n" }.join}{ __typename }"
-          result5 = child_schema.execute(query_str3)
-          assert_equal ["This query is too large to execute."], result5["errors"].map { |e| e["message"] }
+          # Leading comments count toward the limit, including when they exactly exhaust it.
+          [4999, 5000, 5001].each do |comment_count|
+            query_str3 = "# comment\n" * comment_count + "{ __typename }"
+            result5 = child_schema.execute(query_str3)
+            assert_equal ["This query is too large to execute."], result5["errors"].map { |e| e["message"] }
+          end
         end
       end
     end
