@@ -55,6 +55,32 @@ describe GraphQL::Query do
   )}
   let(:result) { query.result }
 
+  describe "#logger" do
+    it "looks up the logger once, on first use, with the original context" do
+      calls = []
+      logger = Logger.new(IO::NULL)
+      context = { logger: logger }
+      schema = Class.new(Dummy::Schema)
+      schema.define_singleton_method(:logger_for) do |ctx|
+        calls << ctx
+        super(ctx)
+      end
+
+      query = GraphQL::Query.new(schema, "{ __typename }", context: context)
+      assert query.result["data"]
+      assert_equal 0, calls.size
+      assert_same logger, query.context.logger
+      assert_same logger, query.logger
+      assert_equal 1, calls.size
+      assert_same context, calls.first
+    end
+
+    it "silences the logger when context[:logger] is false" do
+      query = GraphQL::Query.new(schema, "{ __typename }", context: { logger: false })
+      assert_silent { query.logger.error("Nobody sees this") }
+    end
+  end
+
   it "applies the max validation errors config" do
     limited_schema = Class.new(schema) { validate_max_errors(2) }
     res = limited_schema.execute("{ a b c d }")
