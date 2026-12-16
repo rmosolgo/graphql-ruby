@@ -21,7 +21,7 @@ describe GraphQL::Subscriptions::Serialize do
     GraphQL::Subscriptions::Serialize.load(v)
   end
 
-  describe ".dump_recursive" do
+  describe ".dump_topic" do
     it "distinguishes values and container boundaries in topics" do
       pairs = [
         [{ "roomId" => "7", "threadId" => "3" }, { "roomId" => "7:threadId:3" }],
@@ -41,21 +41,21 @@ describe GraphQL::Subscriptions::Serialize do
       ]
 
       pairs.each do |left, right|
-        refute_equal GraphQL::Subscriptions::Serialize.dump_recursive(left), GraphQL::Subscriptions::Serialize.dump_recursive(right), "#{left.inspect} and #{right.inspect} must have distinct topics"
+        refute_equal GraphQL::Subscriptions::Serialize.dump_topic(left), GraphQL::Subscriptions::Serialize.dump_topic(right), "#{left.inspect} and #{right.inspect} must have distinct topics"
       end
     end
 
     it "preserves scalar identifiers and escapes special characters" do
       value = "7:\"thread\\3\n"
-      assert_equal value, JSON.parse(GraphQL::Subscriptions::Serialize.dump_recursive(value))
-      assert_equal GraphQL::Subscriptions::Serialize.dump_recursive(7), GraphQL::Subscriptions::Serialize.dump_recursive("7")
-      assert_equal GraphQL::Subscriptions::Serialize.dump_recursive(:room), GraphQL::Subscriptions::Serialize.dump_recursive("room")
+      assert_equal value, JSON.parse(GraphQL::Subscriptions::Serialize.dump_topic(value))
+      assert_equal GraphQL::Subscriptions::Serialize.dump_topic(7), GraphQL::Subscriptions::Serialize.dump_topic("7")
+      assert_equal GraphQL::Subscriptions::Serialize.dump_topic(:room), GraphQL::Subscriptions::Serialize.dump_topic("room")
 
       object = Object.new
       object.define_singleton_method(:to_param) { value }
-      assert_equal GraphQL::Subscriptions::Serialize.dump_recursive(value), GraphQL::Subscriptions::Serialize.dump_recursive(object)
+      assert_equal GraphQL::Subscriptions::Serialize.dump_topic(value), GraphQL::Subscriptions::Serialize.dump_topic(object)
       object.define_singleton_method(:to_gid_param) { "gid:#{value}" }
-      assert_equal GraphQL::Subscriptions::Serialize.dump_recursive("gid:#{value}"), GraphQL::Subscriptions::Serialize.dump_recursive(object)
+      assert_equal GraphQL::Subscriptions::Serialize.dump_topic("gid:#{value}"), GraphQL::Subscriptions::Serialize.dump_topic(object)
     end
   end
 
@@ -155,7 +155,7 @@ describe GraphQL::Subscriptions::Serialize do
       end
 
       time_utc = klass.new(Time.at(1), ActiveSupport::TimeZone["UTC"])
-      time_est = klass.new(Time.at(1), ActiveSupport::TimeZone["EST"])
+      time_est = klass.new(Time.at(1), ActiveSupport::TimeZone["America/New_York"])
 
       serialized_utc = serialize_dump(time_utc)
       reloaded_utc = serialize_load(serialized_utc)
@@ -167,7 +167,7 @@ describe GraphQL::Subscriptions::Serialize do
       assert_equal time_est, reloaded_est, "#{time_est.inspect} is serialized to #{serialized_est.inspect} and reloaded"
 
       assert_equal "UTC", time_utc.time_zone.name, "#{time_utc.inspect} is parsed within the UTC time zone"
-      assert_equal "EST", time_est.time_zone.name, "#{time_est.inspect} is parsed within the EST time zone"
+      assert_equal "America/New_York", time_est.time_zone.name, "#{time_est.inspect} is parsed within the America/New_York time zone"
     end
   end
 

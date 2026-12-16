@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 require "date"
 require "set"
@@ -61,24 +62,42 @@ module GraphQL
       def self.dump_recursive(obj)
         case
         when obj.is_a?(Array)
-          "[#{obj.map { |i| dump_recursive(i) }.join(',')}]"
+          obj.map { |i| dump_recursive(i) }.join(':')
         when obj.is_a?(Hash)
-          "{#{obj.map { |k, v| "#{dump_recursive(k)}:#{dump_recursive(v)}" }.join(',')}}"
+          obj.map { |k, v| "#{dump_recursive(k)}:#{dump_recursive(v)}" }.join(":")
         when obj.is_a?(GraphQL::Schema::InputObject)
           dump_recursive(obj.to_h)
-        when obj.nil?
-          "null"
         when obj.respond_to?(:to_gid_param)
-          JSON.generate(obj.to_gid_param.to_s)
+          obj.to_gid_param
         when obj.respond_to?(:to_param)
-          JSON.generate(obj.to_param.to_s)
+          obj.to_param
         else
-          JSON.generate(obj.to_s)
+          obj.to_s
         end
+      end
+
+      # Preserve container boundaries in topics while keeping scalar ID normalization.
+      def self.dump_topic(obj)
+        JSON.generate(topic_value(obj))
       end
 
       class << self
         private
+
+        def topic_value(obj)
+          case obj
+          when Array
+            obj.map { |item| topic_value(item) }
+          when Hash
+            obj.transform_values { |value| topic_value(value) }
+          when GraphQL::Schema::InputObject
+            topic_value(obj.to_h)
+          when nil
+            nil
+          else
+            dump_recursive(obj).to_s
+          end
+        end
 
         # **Parameters**
         #

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   module Execution
@@ -10,7 +11,7 @@ module GraphQL
         @runner = runner
         @current_exec_path = query.path.dup
         @current_result_path = query.path.dup
-        @finalizers = runner.finalizers ? runner.finalizers[query] : {}.compare_by_identity
+        @finalizers = runner.finalizers&.[](query) || {}.compare_by_identity
         @finalizers_count = 0
         @finalizers.each do |key, values|
           values.each do |key2, values2|

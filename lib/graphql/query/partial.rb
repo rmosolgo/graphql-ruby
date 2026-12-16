@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+#--
 # typed: true
 module GraphQL
   class Query
@@ -100,6 +101,10 @@ module GraphQL
 
       def variables
         @query.variables
+      end
+
+      def input_values
+        @query.input_values
       end
 
       def fragments
