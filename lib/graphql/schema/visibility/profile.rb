@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 
 module GraphQL
   class Schema
@@ -6,14 +8,19 @@ module GraphQL
       # This class filters the types, fields, arguments, enum values, and directives in a schema
       # based on the given `context`.
       #
-      # It's like {Warden}, but has some differences:
+      # It's like `Warden`, but has some differences:
       #
-      # - It doesn't use {Schema}'s top-level caches (eg {Schema.references_to}, {Schema.possible_types}, {Schema.types})
+      # - It doesn't use [Schema](rdoc-ref:GraphQL::Schema)'s top-level caches (eg [Schema.references_to](rdoc-ref:GraphQL::Schema.references_to), [Schema.possible_types](rdoc-ref:GraphQL::Schema.possible_types), [Schema.types](rdoc-ref:GraphQL::Schema.types))
       # - It doesn't hide Interface or Union types when all their possible types are hidden. (Instead, those types should implement `.visible?` to hide in that case.)
       # - It checks `.visible?` on root introspection types
       # - It can be used to cache profiles by name for re-use across queries
       class Profile
-        # @return [Schema::Visibility::Profile]
+        # **Returns**
+        #
+        # - `Schema::Visibility::Profile`
+        #
+        # :call-seq:
+        #   from_context(ctx, schema) -> Schema::Visibility::Profile
         def self.from_context(ctx, schema)
           if ctx.respond_to?(:types) && (types = ctx.types).is_a?(self)
             types
@@ -22,13 +29,9 @@ module GraphQL
           end
         end
 
-        def self.null_profile(context:, schema:)
-          profile = self.new(name: "NullProfile", context: context, schema: schema)
-          profile.instance_variable_set(:@cached_visible, Hash.new { |k, v| k[v] = true }.compare_by_identity)
-          profile
-        end
-
-        # @return [Symbol, nil]
+        # **Returns**
+        #
+        # - `Symbol, nil`
         attr_reader :name
 
         def freeze
@@ -158,8 +161,8 @@ module GraphQL
           ints = owner.interface_type_memberships.map(&:abstract_type)
           field_name = field.graphql_name
           filtered_ints = interfaces(owner)
-          any_interface_has_field = false
-          any_interface_has_visible_field = false
+          any_interface_has_field = false #: bool
+          any_interface_has_visible_field = false #: bool
           ints.each do |int_t|
             if (_int_f_defn = @cached_parent_fields[int_t][field_name])
               any_interface_has_field = true
@@ -197,7 +200,7 @@ module GraphQL
         def argument(owner, arg_name)
           arg = @cached_parent_arguments[owner][arg_name]
           if arg.is_a?(Array)
-            visible_arg = nil
+            visible_arg = nil #: untyped
             arg.each do |arg_defn|
               if @cached_visible_arguments[owner][arg_defn]
                 if visible_arg.nil?
@@ -363,7 +366,7 @@ module GraphQL
           t = @visibility.get_type(type_name) # rubocop:disable Development/ContextIsPassedCop
           if t
             if t.is_a?(Array)
-              vis_t = nil
+              vis_t = nil #: untyped
               t.each do |t_defn|
                 if @cached_visible[t_defn] && referenced?(t_defn)
                   if vis_t.nil?
@@ -375,7 +378,7 @@ module GraphQL
               end
               vis_t
             else
-              if t && @cached_visible[t] && referenced?(t)
+              if @cached_visible[t] && referenced?(t)
                 t
               else
                 nil
@@ -395,7 +398,7 @@ module GraphQL
             nil
           end
           if f.is_a?(Array)
-            visible_f = nil
+            visible_f = nil #: untyped
             f.each do |f_defn|
               if @cached_visible_fields[owner][f_defn]
                 if visible_f.nil?
@@ -438,7 +441,8 @@ module GraphQL
           visit = Visibility::Visit.new(@schema) do |member|
             if member.is_a?(Module) && member.respond_to?(:kind)
               if @cached_visible[member] && referenced?(member)
-                type_name = member.graphql_name
+                type_name = member #: as untyped
+                  .graphql_name
                 if (prev_t = @all_types[type_name]) && !prev_t.equal?(member)
                   raise_duplicate_definition(member, prev_t)
                 end

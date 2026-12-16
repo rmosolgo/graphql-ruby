@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 module GraphQL
   module Execution
     class SelectionsStep
@@ -35,14 +37,14 @@ module GraphQL
         l = @all_selections.length
         while i < l
           grouped_selections = @all_selections[i]
-          selections_prototype_result = @all_selections[i + 1]
+          selections_prototype_result = @all_selections[i + 1] #: as !nil
           if (directives_owner = grouped_selections.delete(:__node))
             directives = directives_owner.directives
-            continue_execution = true
+            continue_execution = true #: bool
             directives.each do |dir_node|
               dir_defn = @runner.runtime_directives[dir_node.name]
               if dir_defn # not present for `skip` or `include`
-                dir_args, _errors = @runner.input_values[query].argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
+                dir_args, _errors = query.input_values.argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
                 result = case directives_owner
                 when Language::Nodes::FragmentSpread
                   dir_defn.resolve_fragment_spread(directives_owner, @parent_type, @objects, dir_args, self.query.context)

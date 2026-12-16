@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 require "graphql/analysis/visitor"
 require "graphql/analysis/analyzer"
 require "graphql/analysis/field_usage"
@@ -21,9 +23,17 @@ module GraphQL
     # Multiplex analyzers are ran for all queries, keeping state.
     # Query analyzers are ran per query, without carrying state between queries.
     #
-    # @param multiplex [GraphQL::Execution::Multiplex]
-    # @param analyzers [Array<GraphQL::Analysis::Analyzer>]
-    # @return [Array<Any>] Results from multiplex analyzers
+    # **Parameters**
+    #
+    # - `multiplex` (`GraphQL::Execution::Multiplex`)
+    # - `analyzers` (`Array<GraphQL::Analysis::Analyzer>`)
+    #
+    # **Returns**
+    #
+    # - `Array<Any>` — Results from multiplex analyzers
+    #
+    # :call-seq:
+    #   analyze_multiplex(GraphQL::Execution::Multiplex multiplex, Array[GraphQL::Analysis::Analyzer] analyzers) -> Array[Any]
     def analyze_multiplex(multiplex, analyzers)
       multiplex_analyzers = analyzers.map { |analyzer| analyzer.new(multiplex) }
 
@@ -50,9 +60,17 @@ module GraphQL
       end
     end
 
-    # @param query [GraphQL::Query]
-    # @param analyzers [Array<GraphQL::Analysis::Analyzer>]
-    # @return [Array<Any>] Results from those analyzers
+    # **Parameters**
+    #
+    # - `query` (`GraphQL::Query`)
+    # - `analyzers` (`Array<GraphQL::Analysis::Analyzer>`)
+    #
+    # **Returns**
+    #
+    # - `Array<Any>` — Results from those analyzers
+    #
+    # :call-seq:
+    #   analyze_query(GraphQL::Query query, Array[GraphQL::Analysis::Analyzer] analyzers, multiplex_analyzers:) -> Array[Any]
     def analyze_query(query, analyzers, multiplex_analyzers: [])
       query.current_trace.analyze_query(query: query) do
         query_analyzers = analyzers.map { |analyzer| analyzer.new(query) }
@@ -80,17 +98,16 @@ module GraphQL
           EmptyObjects::EMPTY_ARRAY
         end
       end
-    rescue TimeoutError => err
+    rescue GraphQL::ExecutionError => err
       [err]
-    rescue GraphQL::UnauthorizedError, GraphQL::ExecutionError
-      # This error was raised during analysis and will be returned the client before execution
-      EmptyObjects::EMPTY_ARRAY
+    rescue GraphQL::UnauthorizedError => err
+      [GraphQL::AnalysisError.new(err.message)]
     end
 
     def analysis_errors(parent_errors, results)
       if !results.empty?
         results = results.flatten
-        results.select! { |r| r.is_a?(GraphQL::AnalysisError) }
+        results.select! { |r| r.is_a?(GraphQL::ExecutionError) }
       end
 
       if parent_errors.empty?

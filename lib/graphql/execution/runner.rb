@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 module GraphQL
   module Execution
     class Runner
@@ -11,11 +13,8 @@ module GraphQL
         @selected_operation = nil
         @dataloader = multiplex.context[:dataloader] ||= @schema.dataloader_class.new
         @resolves_lazies = @schema.resolves_lazies?
-        @input_values = Hash.new do |h, query|
-          h[query] = InputValues.new(query, self)
-        end.compare_by_identity
 
-        @runtime_directives = nil
+        @runtime_directives = nil #: Hash[String, singleton(GraphQL::Schema::Directive)]?
         @schema.directives.each do |name, dir_class|
           if dir_class.runtime? && name != "include" && name != "skip"
             @runtime_directives ||= {}
@@ -52,9 +51,14 @@ module GraphQL
         @dataloader.append_job(step)
       end
 
-      attr_reader :schema, :variables, :dataloader, :resolves_lazies, :authorizes, :static_type_at, :runtime_type_at, :finalizers, :input_values
+      attr_reader :schema, :variables, :dataloader, :resolves_lazies, :authorizes, :static_type_at, :runtime_type_at, :finalizers
 
-      # @return [void]
+      # **Returns**
+      #
+      # - `void`
+      #
+      # :call-seq:
+      #   add_finalizer(query, result_value, key, finalizer) -> void
       def add_finalizer(query, result_value, key, finalizer)
         @finalizers ||= {}.compare_by_identity
         f_for_query = @finalizers[query] ||= {}.compare_by_identity
@@ -89,10 +93,14 @@ module GraphQL
 
           results = {}.compare_by_identity
           queries.each do |query|
-            if query.validate && !query.valid?
+            # `valid?` also covers variable, operation name and analysis errors, which apply even with `validate: false`.
+            if !query.valid? || !query.context.errors.empty?
               results[query] = {
                 "errors" => query.static_errors.map(&:to_h)
               }
+              next
+            elsif query.selected_operation.nil?
+              results[query] = {}
               next
             end
 
@@ -170,7 +178,8 @@ module GraphQL
         Fiber[:__graphql_current_multiplex] = previous_multiplex
       end
 
-      def gather_selections(type_defn, ast_selections, selections_step, query, all_selections, prototype_result, into:)
+      def gather_selections(type_defn, ast_selections, selections_step, query, all_selections, prototype_result, into:, inlined_fragments: nil)
+        inlined_fragments = inlined_fragments #: Hash[untyped, Hash[String, bool]]?
         ast_selections.each do |ast_selection|
           next if !directives_include?(query, ast_selection)
 
@@ -195,7 +204,7 @@ module GraphQL
                 all_selections << (into = { __node: ast_selection })
                 all_selections << (prototype_result = {})
               end
-              gather_selections(type_defn, ast_selection.selections, selections_step, query, all_selections, prototype_result, into: into)
+              gather_selections(type_defn, ast_selection.selections, selections_step, query, all_selections, prototype_result, into: into, inlined_fragments: inlined_fragments)
             end
           when GraphQL::Language::Nodes::FragmentSpread
             fragment_definition = query.fragments[ast_selection.name]
@@ -205,7 +214,13 @@ module GraphQL
                 all_selections << (into = { __node: ast_selection })
                 all_selections << (prototype_result = {})
               end
-              gather_selections(type_defn, fragment_definition.selections, selections_step, query, all_selections, prototype_result, into: into)
+              # Spreading the same fragment again into these selections adds nothing, so only gather it once.
+              inlined_fragments ||= {}.compare_by_identity
+              inlined_names = (inlined_fragments[into] ||= {})
+              if !inlined_names.key?(ast_selection.name)
+                inlined_names[ast_selection.name] = true
+                gather_selections(type_defn, fragment_definition.selections, selections_step, query, all_selections, prototype_result, into: into, inlined_fragments: inlined_fragments)
+              end
             end
           else
             raise ArgumentError, "Unsupported graphql selection node: #{ast_selection.class} (#{ast_selection.inspect})"
@@ -276,10 +291,10 @@ module GraphQL
           query.current_trace.objects(root_type, objects, query.context)
 
           if query.is_a?(GraphQL::Query) && uses_runtime_directives && (query_dirs = selected_operation.directives).any? # rubocop:disable Development/NoneWithoutBlockCop
-            continue_execution = true
+            continue_execution = true #: bool
             query_dirs.each do |dir_node|
               dir_defn = runtime_directives[dir_node.name] || raise(GraphQL::Error, "No directive definition found for: #{dir_node.name.inspect}")
-              dir_args, errors = input_values[query].argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
+              dir_args, errors = query.input_values.argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
               if errors
                 errors.each { |e|
                   e.ast_node = dir_node
@@ -406,14 +421,14 @@ module GraphQL
         if ast_selection.directives.any? { |dir_node|
               case dir_node.name
               when "skip"
-                skip_args, _errors = @input_values[query].argument_values(GraphQL::Schema::Directive::Skip, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
+                skip_args, _errors = query.input_values.argument_values(GraphQL::Schema::Directive::Skip, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
                 skip_args[:if] == true
               when "include"
-                include_args, _errors = @input_values[query].argument_values(GraphQL::Schema::Directive::Include, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
+                include_args, _errors = query.input_values.argument_values(GraphQL::Schema::Directive::Include, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
                 include_args[:if] == false
               else
                 dir_defn = runtime_directives[dir_node.name]
-                dir_args, _errors = @input_values[query].argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
+                dir_args, _errors = query.input_values.argument_values(dir_defn, dir_node.arguments, nil) # rubocop:disable Development/ContextIsPassedCop
                 !dir_defn.include?(nil, dir_args, query.context)
               end
             }

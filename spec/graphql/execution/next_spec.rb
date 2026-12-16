@@ -47,6 +47,16 @@ describe "Next Execution" do
     class PlantFamily < GraphQL::Schema::Object
       implements Nameable
       field :name, String, null: false
+      field :guarded_name, String, resolve_legacy_instance_method: true do
+        def authorized?(object, arguments, context)
+          object.name != "Legumes"
+        end
+      end
+
+      def guarded_name
+        "legacy-#{object.name}"
+      end
+
       field :grows_in, [Season]
       field :species, [PlantSpecies]
       field :plant_count, Integer, resolve_each: :resolve_plant_count
@@ -208,6 +218,14 @@ describe "Next Execution" do
       "p3" => { "growsIn" => ["SPRING", "SUMMER"], "family" => { "plantCount" => 4 }}
     } }
     assert_graphql_equal(expected_result, result)
+  end
+
+  it "keeps legacy field results aligned after field authorization" do
+    result = run_next("{ families { guardedName } }")
+
+    assert_equal \
+      [nil, "legacy-Nightshades", "legacy-Curcurbits"],
+      result["data"]["families"].map { |family| family["guardedName"] }
   end
 
   describe "non-null root mutation fields" do
@@ -488,6 +506,66 @@ describe "Next Execution" do
       assert_equal [expected_result, expected_result], results.map(&:to_h)
       assert_equal [SystemStackError, SystemStackError], results.map { |result| result.context[:stack_error].class }
       assert_nil Fiber[:__graphql_current_multiplex]
+    end
+  end
+
+  describe "when an object with an abstract-typed field has an error" do
+    class NextAbstractChildSchema < GraphQL::Schema
+      class Record
+        def strict
+          raise GraphQL::ExecutionError, "strict failed"
+        end
+
+        def partner
+          Other.new
+        end
+      end
+
+      class Other
+        def listed
+          false
+        end
+      end
+
+      class OtherType < GraphQL::Schema::Object
+        field :listed, Boolean, null: false
+      end
+
+      class RecordType < GraphQL::Schema::Object
+        field :strict, String
+        field :partner, "NextAbstractChildSchema::Thing", null: false
+      end
+
+      class Thing < GraphQL::Schema::Union
+        possible_types RecordType, OtherType
+
+        def self.resolve_type(object, context)
+          object.is_a?(Record) ? RecordType : OtherType
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :thing, Thing, null: false
+      end
+
+      Root = Struct.new(:thing)
+
+      query(Query)
+      use GraphQL::Execution::Next
+    end
+
+    it "places the error with the object's own runtime type" do
+      query_str = "{ thing { ... on Record { strict partner { ... on Other { listed } } } } }"
+      root = NextAbstractChildSchema::Root.new(NextAbstractChildSchema::Record.new)
+      legacy_result = NextAbstractChildSchema.execute(query_str, root_value: root).to_h
+      next_result = NextAbstractChildSchema.execute_next(query_str, root_value: root).to_h
+
+      expected_result = {
+        "errors" => [{ "message" => "strict failed", "locations" => [{ "line" => 1, "column" => 27 }], "path" => ["thing", "strict"] }],
+        "data" => { "thing" => { "strict" => nil, "partner" => { "listed" => false } } },
+      }
+      assert_equal expected_result, legacy_result
+      assert_equal expected_result, next_result
     end
   end
 

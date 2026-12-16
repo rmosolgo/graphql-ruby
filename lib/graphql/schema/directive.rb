@@ -1,11 +1,13 @@
 # frozen_string_literal: true
+#--
+# typed: true
 
 module GraphQL
   class Schema
-    # Subclasses of this can influence how {GraphQL::Execution::Interpreter} runs queries.
+    # Subclasses of this can influence how [GraphQL::Execution::Interpreter](rdoc-ref:GraphQL::Execution::Interpreter) runs queries.
     #
-    # - {.include?}: if it returns `false`, the field or fragment will be skipped altogether, as if it were absent
-    # - {.resolve}: Wraps field resolution (so it should call `yield` to continue)
+    # - [.include?](rdoc-ref:.include?): if it returns `false`, the field or fragment will be skipped altogether, as if it were absent
+    # - [.resolve](rdoc-ref:.resolve): Wraps field resolution (so it should call `yield` to continue)
     class Directive < GraphQL::Schema::Member
       extend GraphQL::Schema::Member::HasArguments
       extend GraphQL::Schema::Member::HasArguments::HasDirectiveArguments
@@ -31,7 +33,7 @@ module GraphQL
 
         def locations(*new_locations)
           if !new_locations.empty?
-            is_runtime = false
+            is_runtime = false #: bool
             new_locations.each do |new_loc|
               loc_sym = new_loc.to_sym
               if !LOCATIONS.include?(loc_sym)
@@ -69,7 +71,7 @@ module GraphQL
           static_include?(arguments, context)
         end
 
-        # Determines whether {Execution::Lookahead} considers the field to be selected
+        # Determines whether [Execution::Lookahead](rdoc-ref:Execution::Lookahead) considers the field to be selected
         def static_include?(_arguments, _context)
           true
         end
@@ -113,6 +115,10 @@ module GraphQL
           @repeatable = new_value
         end
 
+        # When this is a Hash, instances with equal, statically coercible arguments reuse the first instance's coerced arguments.
+        # BuildFromDefinition uses this while it builds a schema, then removes it.
+        attr_accessor :coerced_arguments_cache # :nodoc:
+
         private
 
         def inherited(subclass)
@@ -123,14 +129,19 @@ module GraphQL
             @locations = parent_class.locations
             @is_runtime = parent_class.runtime?
             @repeatable = false
+            @coerced_arguments_cache = nil
           end
         end
       end
 
-      # @return [GraphQL::Schema::Field, GraphQL::Schema::Argument, Class, Module]
+      # **Returns**
+      #
+      # - `GraphQL::Schema::Field, GraphQL::Schema::Argument, Class, Module`
       attr_reader :owner
 
-      # @return [GraphQL::Interpreter::Arguments]
+      # **Returns**
+      #
+      # - `GraphQL::Interpreter::Arguments`
       attr_reader :arguments
 
       class InvalidArgumentError < GraphQL::Error
@@ -139,6 +150,14 @@ module GraphQL
       def initialize(owner, **arguments)
         @owner = owner
         assert_valid_owner
+        if (arguments_cache = self.class.coerced_arguments_cache)
+          if !self.class.arguments_statically_coercible?
+            arguments_cache = nil
+          elsif (cached_arguments = arguments_cache[arguments])
+            @arguments = cached_arguments
+            return
+          end
+        end
         # It's be nice if we had the real context here, but we don't. What we _would_ get is:
         # - error handling
         # - lazy resolution
@@ -189,6 +208,9 @@ module GraphQL
         @arguments = self.class.coerce_arguments(nil, arguments, context)
         if @arguments.is_a?(GraphQL::ExecutionError)
           raise @arguments
+        end
+        if arguments_cache
+          arguments_cache[arguments] = @arguments
         end
       end
 

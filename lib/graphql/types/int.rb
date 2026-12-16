@@ -1,14 +1,17 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 
 module GraphQL
   module Types
-    # @see {Types::BigInt} for handling integers outside 32-bit range.
+    # See [Types::BigInt](rdoc-ref:Types::BigInt) for handling integers outside 32-bit range.
     class Int < GraphQL::Schema::Scalar
       description "Represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1."
 
-      MIN = -(2**31)
-      MAX = (2**31) - 1
+      MIN = -(1 << 31) #: Integer
+      MAX = (1 << 31) - 1 #: Integer
 
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_input(value, ctx)
         return if !value.is_a?(Integer)
 
@@ -20,17 +23,9 @@ module GraphQL
         end
       end
 
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_result(value, ctx)
-        integer_value = if value.is_a?(::String)
-          Integer(value, 10, exception: false)
-        else
-          Integer(value, exception: false)
-        end
-        if integer_value.nil? || (value.is_a?(Numeric) && integer_value != value)
-          raise GraphQL::CoercionError, "Could not coerce value #{value.inspect} to Int"
-        end
-
-        value = integer_value
+        value = value.to_i
         if value >= MIN && value <= MAX
           value
         else

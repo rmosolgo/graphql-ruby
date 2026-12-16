@@ -10,6 +10,130 @@
 
 ### Bug fixes
 
+# 2.6.16 (17 Nov 2026)
+
+## Security
+
+This release includes patches for the following:
+
+- Parser: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-5f8h-c2xc-j37j
+- Execution (Legacy only): https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-492h-6x29-69mq
+- Complexity: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-wqwf-8p4q-mwqj
+
+## New features
+
+- Continue Sorbet adoption #5892 #5894 #5893 #5879 #5900
+
+## Bug fixes
+
+- Connection compatibility: support crafted cursors with value `0` #5862
+- Scalars: reinstate support for custom `validate_non_null_input` #5899
+- Execution::Next: Fix compatibility with GraphQL::ExecutionError raised from `unauthorized_object` #5901
+- Remove unused `@authorizes` class instance variable #5902
+
+# 2.6.15 (9 Nov 2026)
+
+## Security
+
+This release includes security patches for the following:
+
+- Analysis: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-8wfw-p943-3jjp
+- Parsing, analysis, execution: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-qv9r-jc8m-v7ph
+- Complexity: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-wc34-88mf-j95m
+- Parser: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-pjx7-wx97-6wf8
+- Authorization, Execution::Next: https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-rf3p-x6p2-rr4g
+
+### New features
+
+- Continue Sorbet adoption #5867 #5872
+- Analysis: also support GraphQL::ExecutionError #5870
+
+### Bug fixes
+
+- Directives: don't drop repeated instances of repeatable directives on interfaces or on subclasses with inherited directives #5823
+- Parser: improve stack overflow error message #5857
+- Parser: reject variables in default values #5864
+- Parser: improve handling of CR line endings #5848 #5847
+- Generator: improve generated controller for `@defer` handling #5855
+- Parser: improve numeric lexical boudaries #5856
+- ActionCable: improve memory cleanup #5860
+- Parser: preserve newlines after escaped backslashes #5858
+- Execution::Next: remove duplicate input coercion
+- Validation: fix NoMethodError #5876
+- Validation: update callers to `types` #5868
+- Lexer: speedup #5880 , documentation #5883
+- Parser: fix column count with BOM #5886
+- Parser: improve token limit handling #5887
+- Execution::Next: improve `rescue_from` compatibility
+
+
+# 2.6.14 (29 Oct 2026)
+
+## Security
+
+Two patches relating to loopholes in authorization edge cases (legacy and next runtimes):
+
+- https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-q3cc-p5hm-55wj
+- https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-4rw8-495r-pf6j
+
+### New Features
+
+- `Schema.from_definition`: speed up #5832
+- `Execution::Next`: improve dataloader batching in `.authorized?`
+- Sorbet adoption #5825 #5852
+
+### Bug Fixes
+
+- Connections: #5838 #5840 #5845 #5846
+- Complexity: use legacy mode when enforcing limits #5839
+- `rescue_from`: prevent leaking into arguments #5837
+- Parser: Correctly ignore BOM in documents #5849
+
+# 2.6.13 (22 Oct 2026)
+
+### New features
+
+- Move documentation to RDoc #5689  #5782
+- Begin type-checking the project with Sorbet #5746 #5801 #5800
+- Improve CI #5781 #5783 #5785
+- `Language::Nodes`: flatten class definitions and add RBS types #5790
+- `rake graphql:pro:validate`: harden against misuse #5795
+
+### Bug fixes
+
+- `FieldsHaveAppropriateSelections`: don't crash on inline fragments without type conditions inside leaf selections #5791
+- Execution::Next: propagate nulls in nested lists #5779
+- Lexer: handle more comments than `max_tokens` #5795
+- `Schema.from_definition`: support directive with cyclic argument types #5802
+- `Execution::Next`: fix field alignment for legacy fields with authorization #5738
+- Connections: paginate duplicate items #5755
+- RelationConnection: peek an extra row to avoid `hasNextPage` query #5775
+- Complexity: fix `__typename` with `count_introspection_fields: false`
+- Legacy interpreter: fix TypeError in nested lists #5777
+- `Schema.from_definition`: correctly handle interface possible types when defined later in the document #5827
+- Validation: improve detection of unused variables with legacy compatibility support #5796
+- Validation: improve detection of conflicting fields with legacy compatibility support #5797
+
+
+# 2.6.12 (14 Oct 2026)
+
+**Security**: This version contains a patch for [GHSA-965v-9v76-5hg2](https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-965v-9v76-5hg2)
+
+### Bug fixes
+
+- `Visibility::Profile#preload`: preload more type information #5748 #5758
+- Variables: use defaults for omitted non-null variables #5754
+- `Visibility::Profile`: freeze hashes when fully loaded #5750
+- `Dataloader`: give nested dataloader calls their own state #5760
+- `RelationConnection`: reject invalid cursors #5752
+- Legacy execution: Set `current_field` and `current_arguments` for list item dataloader fibers #5759
+- Propagate list errors through non-null items #5756
+- Fix error paths and performance on input objects in lists #5751
+- `Execution::Next`: Don't call `.size` on non-Array list results #5765
+- Subscriptions: reject multiple root selections and introspection root selections #5770
+- `Parser`: fix source locations after multibyte input #5771
+- `RelationConnection`: fix detection of AsyncDataloader to avoid duplicate queries #5773
+
 # 2.6.11 (21 Sep 2026)
 
 ### Bug fixes

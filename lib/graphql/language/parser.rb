@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 
 require "strscan"
 require "graphql/language/nodes"
@@ -46,7 +48,7 @@ module GraphQL
             document
           end
         rescue SystemStackError
-          raise GraphQL::ParseError.new("This query is too large to execute.", nil, nil, @query_str, filename: @filename)
+          raise GraphQL::ParseError.new("This query is too large to execute.", nil, nil, @graphql_str, filename: @filename)
         end
       end
 
@@ -65,25 +67,33 @@ module GraphQL
       end
 
       def column_at(pos)
-        next_line_idx = lines_at.bsearch_index { |l| l >= pos } || 0
-        if next_line_idx > 0
-          line_pos = @lines_at[next_line_idx - 1]
-          pos - line_pos
+        next_line_idx = lines_at.bsearch_index { |l| l >= pos } || @lines_at.size
+        line_start = next_line_idx == 0 ? 0 : @lines_at[next_line_idx - 1] + 1
+        if @graphql_str.ascii_only?
+          pos - line_start + 1
         else
-          pos + 1
+          @graphql_str.byteslice(line_start, pos - line_start).force_encoding(Encoding::UTF_8).length + 1
         end
       end
 
       private
 
-      # @return [Array<Integer>] Positions of each line break in the original string
+      # **Returns**
+      #
+      # - `Array<Integer>` — Byte offsets of each line break in the original string
+      #
+      # :call-seq:
+      #   lines_at() -> Array[Integer]
       def lines_at
         @lines_at ||= begin
+          graphql_str = @graphql_str.b
           la = []
-          idx = 0
+          idx = 0 #: Integer?
           while idx
-            idx = @graphql_str.index("\n", idx)
+            idx = graphql_str.index(/[\r\n]/, idx)
             if idx
+              # Record the final byte so CRLF counts as one line break.
+              idx += 1 if graphql_str.getbyte(idx) == 13 && graphql_str.getbyte(idx + 1) == 10
               la << idx
               idx += 1
             end
@@ -158,17 +168,17 @@ module GraphQL
             expect_token(:LPAREN)
             defs = []
             while !at?(:RPAREN)
-              loc = pos
+              loc = pos #: untyped
               expect_token(:VAR_SIGN)
               var_name = parse_name
               expect_token(:COLON)
               var_type = self.type || raise_parse_error("Missing type definition for variable: $#{var_name}")
               default_value = if at?(:EQUALS)
                 advance_token
-                value
+                value(const: true)
               end
 
-              directives = parse_directives
+              directives = parse_directives #: untyped
 
               defs << Nodes::VariableDefinition.new(
                 pos: loc,
@@ -250,15 +260,15 @@ module GraphQL
                 if at?(:QUERY)
                   advance_token
                   expect_token(:COLON)
-                  query = parse_name
+                  query = parse_name #: untyped
                 elsif at?(:MUTATION)
                   advance_token
                   expect_token(:COLON)
-                  mutation = parse_name
+                  mutation = parse_name #: untyped
                 elsif at?(:SUBSCRIPTION)
                   advance_token
                   expect_token(:COLON)
-                  subscription = parse_name
+                  subscription = parse_name #: untyped
                 else
                   expect_one_of([:QUERY, :MUTATION, :SUBSCRIPTION])
                 end
@@ -291,15 +301,15 @@ module GraphQL
               if at?(:QUERY)
                 advance_token
                 expect_token(:COLON)
-                query = parse_name
+                query = parse_name #: untyped
               elsif at?(:MUTATION)
                 advance_token
                 expect_token(:COLON)
-                mutation = parse_name
+                mutation = parse_name #: untyped
               elsif at?(:SUBSCRIPTION)
                 advance_token
                 expect_token(:COLON)
-                subscription = parse_name
+                subscription = parse_name #: untyped
               else
                 expect_one_of([:QUERY, :MUTATION, :SUBSCRIPTION])
               end
@@ -363,7 +373,11 @@ module GraphQL
             input_fields_definition = parse_input_object_field_definitions
             InputObjectTypeDefinition.new(pos: loc, definition_pos: defn_loc, description: desc, name: name, directives: directives, fields: input_fields_definition, filename: @filename, source: self)
           else
-            expect_one_of([:SCHEMA, :SCALAR, :TYPE, :ENUM, :INPUT, :UNION, :INTERFACE])
+            expected_tokens = [:SCHEMA, :SCALAR, :TYPE, :ENUM, :INPUT, :UNION, :INTERFACE, :DIRECTIVE]
+            if desc.nil?
+              expected_tokens.unshift(:QUERY, :MUTATION, :SUBSCRIPTION, :FRAGMENT, :LCURLY, :EXTEND, :STRING)
+            end
+            expect_one_of(expected_tokens)
           end
         end
       end
@@ -480,7 +494,7 @@ module GraphQL
         type = self.type
         default_value = if at?(:EQUALS)
           advance_token
-          value
+          value(const: true)
         else
           nil
         end
@@ -704,7 +718,7 @@ module GraphQL
         token_value
       end
 
-      def value
+      def value(const: false)
         case token_name
         when :INT
           expect_token_value(:INT).to_i
@@ -727,7 +741,7 @@ module GraphQL
           advance_token
           list = []
           while !at?(:RBRACKET)
-            list << value
+            list << value(const: const)
           end
           expect_token(:RBRACKET)
           list
@@ -736,14 +750,15 @@ module GraphQL
           advance_token
           args = []
           while !at?(:RCURLY)
-            loc = pos
+            loc = pos #: untyped
             n = parse_name
             expect_token(:COLON)
-            args << Argument.new(pos: loc, name: n, value: value, filename: @filename, source: self)
+            args << Argument.new(pos: loc, name: n, value: value(const: const), filename: @filename, source: self)
           end
           expect_token(:RCURLY)
           InputObject.new(pos: start, arguments: args, filename: @filename, source: self)
         when :VAR_SIGN
+          raise_parse_error("Unexpected variable in constant value") if const
           loc = pos
           advance_token
           VariableIdentifier.new(pos: loc, name: parse_name, filename: @filename, source: self)

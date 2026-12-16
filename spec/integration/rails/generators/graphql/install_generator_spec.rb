@@ -4,7 +4,7 @@ require "generators/graphql/install_generator"
 
 class GraphQLGeneratorsInstallGeneratorTest < Rails::Generators::TestCase
   tests Graphql::Generators::InstallGenerator
-  destination File.expand_path("../../../tmp/dummy", File.dirname(__FILE__))
+  destination File.join(GENERATOR_TMP_DIR, "dummy")
 
   setup do
     prepare_destination
@@ -390,7 +390,13 @@ class GraphqlController < ApplicationController
     logger.error e.message
     logger.error e.backtrace.join("\n")
 
-    render json: { errors: [{ message: e.message, backtrace: e.backtrace }], data: {} }, status: 500
+    error_json = { errors: [{ message: e.message, backtrace: e.backtrace }], data: {} }
+    if response.committed?
+      # A streaming response (eg, with `@defer`) already started, so `render` would fail
+      response.stream.write(error_json.to_json)
+    else
+      render json: error_json, status: 500
+    end
   end
 end
 RUBY

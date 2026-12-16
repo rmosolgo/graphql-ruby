@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: true
 require "graphql/dataloader/source"
 require "graphql/dataloader/active_record_source"
 

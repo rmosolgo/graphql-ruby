@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: ignore
 require 'rails/generators/active_record'
 
 module Graphql

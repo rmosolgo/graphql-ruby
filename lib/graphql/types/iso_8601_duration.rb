@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 module GraphQL
   module Types
     # This scalar takes `Duration`s and transmits them as strings,
@@ -16,20 +18,44 @@ module GraphQL
     class ISO8601Duration < GraphQL::Schema::Scalar
       description "An ISO 8601-encoded duration"
 
-      # @return [Integer, nil]
+      # **Returns**
+      #
+      # - `Integer, nil`
+      #
+      # :call-seq:
+      #   seconds_precision() -> Integer | nil
+      #: -> Integer?
       def self.seconds_precision
         # ActiveSupport::Duration precision defaults to whatever input was given
         @seconds_precision
       end
 
-      # @param [Integer, nil] value
+      # **Parameters**
+      #
+      # - `value` (`Integer, nil`)
+      #
+      # :call-seq:
+      #   seconds_precision=(Integer | nil value)
+      #: (Integer? value) -> Integer?
       def self.seconds_precision=(value)
-        @seconds_precision = value
+        @seconds_precision = value #: Integer?
       end
 
-      # @param value [ActiveSupport::Duration, String]
-      # @return [String]
-      # @raise [GraphQL::Error] if ActiveSupport::Duration is not defined or if an incompatible object is passed
+      # **Parameters**
+      #
+      # - `value` (`ActiveSupport::Duration, String`)
+      #
+      # **Returns**
+      #
+      # - `String`
+      #
+      # **Raises**
+      #
+      # - `GraphQL::Error` — if ActiveSupport::Duration is not defined or if an incompatible object is passed
+      #
+      # :call-seq:
+      #   coerce_result(ActiveSupport::Duration | String value, _ctx) -> String | GraphQL::Error
+      #: (untyped value, GraphQL::Query::Context _ctx) -> ::String
       def self.coerce_result(value, _ctx)
         unless defined?(ActiveSupport::Duration)
           raise GraphQL::Error, "ActiveSupport >= 5.0 must be loaded to use the built-in ISO8601Duration type."
@@ -50,10 +76,22 @@ module GraphQL
         end
       end
 
-      # @param value [String, ActiveSupport::Duration]
-      # @return [ActiveSupport::Duration, nil]
-      # @raise [GraphQL::Error] if ActiveSupport::Duration is not defined
-      # @raise [GraphQL::DurationEncodingError] if duration cannot be parsed
+      # **Parameters**
+      #
+      # - `value` (`String, ActiveSupport::Duration`)
+      #
+      # **Returns**
+      #
+      # - `ActiveSupport::Duration, nil`
+      #
+      # **Raises**
+      #
+      # - `GraphQL::Error` — if ActiveSupport::Duration is not defined
+      # - `GraphQL::DurationEncodingError` — if duration cannot be parsed
+      #
+      # :call-seq:
+      #   coerce_input(String | ActiveSupport::Duration value, ctx) -> ActiveSupport::Duration | nil | GraphQL::Error | GraphQL::DurationEncodingError
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_input(value, ctx)
         unless defined?(ActiveSupport::Duration)
           raise GraphQL::Error, "ActiveSupport >= 5.0 must be loaded to use the built-in ISO8601Duration type."

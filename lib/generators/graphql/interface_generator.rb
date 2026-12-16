@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: ignore
 require 'generators/graphql/type_generator'
 
 module Graphql

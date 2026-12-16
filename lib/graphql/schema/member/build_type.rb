@@ -1,14 +1,25 @@
 # frozen_string_literal: true
+#--
+# typed: true
 module GraphQL
   class Schema
     class Member
-      # @api private
-      module BuildType
+      #--
+      # @requires_ancestor: Kernel
+      module BuildType # :nodoc:
         LIST_TYPE_ERROR = "Use an array of [T] or [T, null: true] for list types; other arrays are not supported"
 
         module_function
-        # @param type_expr [String, Class, GraphQL::BaseType]
-        # @return [GraphQL::BaseType]
+        # **Parameters**
+        #
+        # - `type_expr` (`String, Class, GraphQL::BaseType`)
+        #
+        # **Returns**
+        #
+        # - `GraphQL::BaseType`
+        #
+        # :call-seq:
+        #   parse_type(String | Class | GraphQL::BaseType type_expr, null:) -> GraphQL::BaseType
         def parse_type(type_expr, null:)
           list_type = false
 
@@ -104,7 +115,8 @@ module GraphQL
             to_type_name(something.first)
           when Module
             if something.respond_to?(:graphql_name)
-              something.graphql_name
+              type_defn = something #: as GraphQL::Schema::Member::type_definition
+              type_defn.graphql_name
             else
               to_type_name(something.name)
             end
@@ -174,12 +186,15 @@ module GraphQL
           end
           string2 = string.dup
 
-          string2.gsub!(/([A-Z]+)([A-Z][a-z])/,'\1_\2') # URLDecoder -> URL_Decoder
-          string2.gsub!(/([a-z\d])([A-Z])/,'\1_\2')     # someThing -> some_Thing
+          # URLDecoder -> URL_Decoder, someThing -> some_Thing
+          string2.gsub!(UNDERSCORE_BOUNDARY, "_")
           string2.downcase!
 
           string2
         end
+
+        UNDERSCORE_BOUNDARY = /(?<=[A-Z])(?=[A-Z][a-z])|(?<=[a-z\d])(?=[A-Z])/
+        private_constant :UNDERSCORE_BOUNDARY
       end
     end
   end

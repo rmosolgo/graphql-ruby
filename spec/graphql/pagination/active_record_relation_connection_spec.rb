@@ -38,6 +38,52 @@ if testing_rails?
       end
     end
 
+    ["items", "preloadedItems", "offsetItems"].each do |field|
+      [:after, :before].each do |argument|
+        it "rejects oversized #{argument} cursors on #{field}" do
+          [2**63, 10**100].each do |offset|
+            cursor = schema.cursor_encoder.encode(offset.to_s, nonce: true)
+            result = schema.execute(<<~GRAPHQL, variables: { cursor: cursor })
+              query($cursor: String!) {
+                #{field}(#{argument}: $cursor, #{argument == :after ? 'first' : 'last'}: 1) {
+                  nodes { name }
+                }
+              }
+            GRAPHQL
+
+            assert_nil result.dig("data", field, "nodes")
+            assert_equal "Invalid cursor: #{cursor.inspect}", result["errors"].first["message"]
+          end
+        end
+      end
+    end
+
+    it "accounts for the application-provided offset when validating cursors" do
+      cursor = schema.cursor_encoder.encode(((2**63) - 2).to_s, nonce: true)
+      result = schema.execute(<<~GRAPHQL, variables: { cursor: cursor })
+        query($cursor: String!) {
+          offsetItems(first: 1, after: $cursor) { nodes { name } }
+        }
+      GRAPHQL
+
+      assert_nil result.dig("data", "offsetItems", "nodes")
+      assert_equal "Invalid cursor: #{cursor.inspect}", result["errors"].first["message"]
+    end
+
+    it "accepts cursor offsets at the signed 64-bit boundary" do
+      [["items", (2**63) - 1], ["offsetItems", (2**63) - 3]].each do |field, offset|
+        cursor = schema.cursor_encoder.encode(offset.to_s, nonce: true)
+        result = schema.execute(<<~GRAPHQL, variables: { cursor: cursor })
+          query($cursor: String!) {
+            #{field}(first: 1, after: $cursor) { nodes { name } }
+          }
+        GRAPHQL
+
+        assert_nil result["errors"]
+        assert_equal [], result["data"][field]["nodes"]
+      end
+    end
+
     it "maintains an application-provided offset" do
       results = schema.execute("{
         offsetItems(first: 3) {
@@ -172,10 +218,84 @@ if testing_rails?
           }
         }")
       end
-      # This currently runs one query to load the nodes, then another one to count _just beyond_ the nodes.
-      # A better implementation would load `first + 1` nodes and use that to set `has_next_page`.
       assert_equal ["Item", "Item", "Item"], results["data"]["items"]["nodes"].map { |i| i["__typename"] }
-      assert_equal 2, log.split("\n").size, "It runs two queries -- TODO this could be better"
+      assert_equal true, results["data"]["items"]["pageInfo"]["hasNextPage"]
+      assert_equal 1, log.split("\n").size, "It loads `first + 1` nodes and uses the extra one for hasNextPage"
+    end
+
+    describe "loading one extra node for hasNextPage" do
+      def run_logged(query_str, run_schema = schema)
+        results = nil
+        log = with_active_record_log do
+          results = run_schema.execute(query_str)
+        end
+        [results["data"]["items"], log.split("\n")]
+      end
+
+      it "runs one query when pageInfo is selected before nodes or edges" do
+        ["nodes { name }", "edges { node { name } }"].each do |page_selection|
+          items, queries = run_logged("{ items(first: 3) { pageInfo { hasNextPage } #{page_selection} } }")
+
+          assert_equal true, items["pageInfo"]["hasNextPage"]
+          assert_equal 3, (items["nodes"] || items["edges"]).size
+          assert_equal 1, queries.size, "#{page_selection}: #{queries.inspect}"
+          assert_includes queries.first, '["LIMIT", 4]'
+        end
+      end
+
+      it "returns false for a full last page without a second query" do
+        items, queries = run_logged("{ items(first: 10, maxPageSizeOverride: 10) { pageInfo { hasNextPage } nodes { name } } }")
+
+        assert_equal false, items["pageInfo"]["hasNextPage"]
+        assert_equal 10, items["nodes"].size
+        assert_equal 1, queries.size
+      end
+
+      it "doesn't peek when hasNextPage isn't selected" do
+        items, queries = run_logged("{ items(first: 3) { nodes { name } } }")
+
+        assert_equal 3, items["nodes"].size
+        assert_equal 1, queries.size
+        assert_includes queries.first, '["LIMIT", 3]'
+      end
+
+      it "runs one query when only a cursor loads the page" do
+        items, queries = run_logged("{ items(first: 3) { pageInfo { hasNextPage endCursor } } }")
+
+        assert_equal true, items["pageInfo"]["hasNextPage"]
+        assert_equal 1, queries.size, queries.inspect
+        assert_includes queries.first, '["LIMIT", 4]'
+      end
+
+      it "doesn't peek when nodes are skipped" do
+        items, queries = run_logged("{ items(first: 3) { pageInfo { hasNextPage } nodes @skip(if: true) { name } } }")
+
+        assert_equal true, items["pageInfo"]["hasNextPage"]
+        assert_equal 1, queries.size
+        assert_equal 1, queries.first.squeeze.scan("SELECT 1 AS").size, "It's an exist query (#{queries.inspect})"
+      end
+
+      it "respects a limit already on the relation" do
+        cursor = schema.execute("{ items(first: 1) { pageInfo { endCursor } } }")["data"]["items"]["pageInfo"]["endCursor"]
+
+        [1, 2, 3, 5].each do |relation_limit|
+          limited_schema = ConnectionAssertions.build_schema(
+            connection_class: GraphQL::Pagination::ActiveRecordRelationConnection,
+            total_count_connection_class: RelationConnectionWithTotalCount,
+            get_items: -> { Food.all.limit(relation_limit) }
+          )
+          [[2, nil], [2, cursor], [3, cursor]].each do |first, after|
+            args = "first: #{first}#{after ? ", after: #{after.inspect}" : ""}"
+            peeked, peeked_queries = run_logged("{ items(#{args}) { pageInfo { hasNextPage } nodes { name } } }", limited_schema)
+            counted, _queries = run_logged("{ items(#{args}) { pageInfo { hasNextPage } } }", limited_schema)
+
+            expected = relation_limit - (after ? 1 : 0) > first
+            assert_equal expected, peeked["pageInfo"]["hasNextPage"], "limit(#{relation_limit}), #{args}"
+            assert_equal expected, counted["pageInfo"]["hasNextPage"], "limit(#{relation_limit}), #{args}"
+            assert_operator peeked_queries.size, :<=, 1, "limit(#{relation_limit}), #{args}: #{peeked_queries.inspect}"
+          end
+        end
+      end
     end
 
     describe "already-loaded ActiveRecord relations" do
@@ -258,6 +378,11 @@ if testing_rails?
       require "async"
 
       describe "when Fibers share a connection" do
+        let(:async_context) {
+          async_schema = Class.new(schema) { use GraphQL::Dataloader::AsyncDataloader }
+          GraphQL::Query.new(async_schema, "{ __typename }").context
+        }
+
         class SlowCountingRelationConnection < GraphQL::Pagination::ActiveRecordRelationConnection
           attr_reader :count_calls
 
@@ -271,7 +396,7 @@ if testing_rails?
         end
 
         it "loads the page only once when several Fibers resolve it" do
-          connection = GraphQL::Pagination::ActiveRecordRelationConnection.new(Food.all, first: 2, max_page_size: 10, context: { dataloader: GraphQL::Dataloader::AsyncDataloader.new })
+          connection = GraphQL::Pagination::ActiveRecordRelationConnection.new(Food.all, first: 2, max_page_size: 10, context: async_context)
           results = []
 
           log = with_active_record_log do
@@ -284,8 +409,29 @@ if testing_rails?
           assert_equal [2, 2, 2], results.map(&:size)
         end
 
+        it "loads the page once and doesn't count when nodes and hasNextPage resolve in separate Fibers" do
+          connection = SlowCountingRelationConnection.new(Food.all, first: 2, max_page_size: 10, context: async_context)
+          connection.lookahead = Class.new { def selects?(_field_name); true; end; def selection(_field_name); self; end }.new
+          nodes = nil
+          has_next_page = nil
+
+          log = with_active_record_log do
+            Sync do
+              [
+                Async { has_next_page = connection.has_next_page },
+                Async { nodes = connection.nodes },
+              ].each(&:wait)
+            end
+          end
+
+          assert_equal 1, log.split("\n").size, "It runs one query"
+          assert_nil connection.count_calls
+          assert_equal 2, nodes.size
+          assert_equal true, has_next_page
+        end
+
         it "counts the relation only once when page fields resolve in separate Fibers" do
-          connection = SlowCountingRelationConnection.new(Food.all, last: 2, max_page_size: 10, context: { dataloader: GraphQL::Dataloader::AsyncDataloader.new })
+          connection = SlowCountingRelationConnection.new(Food.all, last: 2, max_page_size: 10, context: async_context)
           nodes = nil
           has_previous_page = nil
 

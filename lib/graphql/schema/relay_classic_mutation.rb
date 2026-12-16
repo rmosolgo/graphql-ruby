@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 
 module GraphQL
   class Schema
@@ -17,8 +19,7 @@ module GraphQL
     # - using a single `input:` argument makes it easy to post whole JSON objects to the mutation
     #   using one GraphQL variable (`$input`) instead of making a separate variable for each argument.
     #
-    # @see {GraphQL::Schema::Mutation} for an example, it's basically the same.
-    #
+    # See [GraphQL::Schema::Mutation](rdoc-ref:GraphQL::Schema::Mutation) for an example, it's basically the same.
     class RelayClassicMutation < GraphQL::Schema::Mutation
       include GraphQL::Schema::HasSingleInputArgument
 
@@ -29,8 +30,9 @@ module GraphQL
       # Relay classic default:
       null(true)
 
-      # Override {GraphQL::Schema::Resolver#resolve_with_support} to
+    # Override [resolve_with_support](rdoc-ref:#resolve_with_support) to
       # delete `client_mutation_id` from the kwargs.
+      #: (**untyped inputs) -> untyped
       def resolve_with_support(**inputs)
         input = inputs[:input].to_kwargs
 
@@ -51,12 +53,15 @@ module GraphQL
         end
       end
 
+      #: -> void
       def call
-        input = @prepared_arguments[:input]&.to_kwargs
+        # The runtime prepares arguments before calling this
+        prepared_arguments = @prepared_arguments #: as !nil
+        input = prepared_arguments[:input]&.to_kwargs
 
         if input
           client_mutation_id = input.delete(:client_mutation_id)
-          @prepared_arguments[:input] = input
+          prepared_arguments[:input] = input
         end
 
         super

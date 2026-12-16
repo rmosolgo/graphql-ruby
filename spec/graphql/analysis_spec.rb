@@ -479,6 +479,80 @@ describe GraphQL::Analysis do
     end
   end
 
+  describe "errors raised by analyzers" do
+    class RaisingAnalyzerSchema < GraphQL::Schema
+      class Guard < GraphQL::Analysis::Analyzer
+        def on_enter_field(node, parent, visitor)
+          if node.name == "forbidden" && query.context[:raise_at] == :visit
+            raise query.context[:error]
+          end
+        end
+
+        def result
+          if query.context[:raise_at] == :result
+            raise query.context[:error]
+          end
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :forbidden, Integer, resolve_static: true
+        field :expensive, Integer, complexity: 100, resolve_static: true
+
+        def self.forbidden(context)
+          context[:resolved] = true
+          1
+        end
+
+        def self.expensive(context)
+          context[:resolved] = true
+          2
+        end
+
+        def forbidden
+          self.class.forbidden(context)
+        end
+
+        def expensive
+          self.class.expensive(context)
+        end
+      end
+
+      query(Query)
+      query_analyzer(Guard)
+      max_complexity 10
+      complexity_cost_calculation_mode :future
+    end
+
+    [GraphQL::ExecutionError, GraphQL::UnauthorizedError, GraphQL::AnalysisError].each do |error_class|
+      [:visit, :result].each do |raise_at|
+        it "halts execution when #{error_class} is raised during #{raise_at}" do
+          error = error_class.new("Forbidden field")
+          context = { error: error, raise_at: raise_at }
+          result = RaisingAnalyzerSchema.execute("{ forbidden expensive }", context: context)
+
+          assert_equal({ "errors" => [{ "message" => "Forbidden field" }] }, result.to_h)
+          refute context[:resolved]
+        end
+      end
+    end
+
+    [:visit, :result].each do |raise_at|
+      it "preserves execution error details raised during #{raise_at} and allows other queries in a multiplex" do
+        error = GraphQL::ExecutionError.new("Forbidden field", extensions: { code: "FORBIDDEN" })
+        context = { error: error, raise_at: raise_at }
+        results = RaisingAnalyzerSchema.multiplex([
+          { query: "{ forbidden }", context: context },
+          { query: "{ forbidden }" },
+        ])
+
+        assert_equal({ "errors" => [error.to_h] }, results[0].to_h)
+        refute context[:resolved]
+        assert_equal({ "data" => { "forbidden" => 1 } }, results[1].to_h)
+      end
+    end
+  end
+
   describe "Detecting all-introspection queries" do
     class AllIntrospectionSchema < GraphQL::Schema
       class Query < GraphQL::Schema::Object
@@ -587,35 +661,35 @@ describe GraphQL::Analysis do
         def initialize(...)
           super
           if query.context[:initialize_sleep]
-            sleep 0.6
+            sleep 0.12
           end
         end
 
         def on_enter_field(node, parent, visitor)
           if node.name != "__typename"
-            sleep 0.1
+            sleep 0.02
           end
           super
         end
 
         def on_enter_directive(...)
-          sleep 0.1
+          sleep 0.02
           super
         end
 
         def on_enter_argument(...)
-          sleep 0.1
+          sleep 0.02
           super
         end
 
         def on_enter_inline_fragment(...)
-          sleep 0.1
+          sleep 0.02
           super
         end
 
         def on_enter_fragment_spread(node, _parent, _visitor)
           if !node.name.include?("NoSleep")
-            sleep 0.1
+            sleep 0.02
           end
           super
         end
@@ -655,7 +729,7 @@ describe GraphQL::Analysis do
 
       query(Query)
       query_analyzer(SlowAnalyzer)
-      validate_timeout 0.5
+      validate_timeout 0.1
     end
 
     it "covers analysis too" do

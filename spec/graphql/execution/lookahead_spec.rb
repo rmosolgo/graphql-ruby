@@ -409,8 +409,8 @@ describe GraphQL::Execution::Lookahead do
       end
 
       it "uses empty arguments" do
-        query_str = "query getEcho($input: String = null) { data { echo(input: $input) } }"
-        res = NestedArgumentErrorSchema.execute(query_str, variables: {})
+        query_str = "query getEcho($input: String = \"Hello\") { data { echo(input: $input) } }"
+        res = NestedArgumentErrorSchema.execute(query_str, variables: { "input" => nil })
         assert_equal ["`null` is not a valid input for `String!`, please provide a value for this argument."], res["errors"].map { |err| err["message"] }
         assert_equal Hash, res.context[:args_class]
 
@@ -758,6 +758,16 @@ describe GraphQL::Execution::Lookahead do
         assert_equal [], lookahead.alias_selection("egret", arguments: {}).selections.map(&:name)
         # Mismatching `arguments:` filters to nothing:
         assert_equal [], lookahead.alias_selection("egret", arguments: {by_name: "Macaw"}).selections.map(&:name)
+      end
+
+      it "caches aliased lookaheads by alias and arguments" do
+        lookahead = query.lookahead
+        egret = lookahead.alias_selection("egret")
+        assert_same egret, lookahead.alias_selection("egret")
+        egret_by_name = lookahead.alias_selection("egret", arguments: {by_name: "Great Egret"})
+        assert_same egret_by_name, lookahead.alias_selection("egret", arguments: {by_name: "Great Egret"})
+        refute_same egret, egret_by_name
+        refute_same egret, lookahead.alias_selection("otherEgret")
       end
     end
 

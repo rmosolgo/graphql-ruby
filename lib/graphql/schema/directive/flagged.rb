@@ -1,11 +1,14 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 module GraphQL
   class Schema
     class Directive < GraphQL::Schema::Member
-      # This is _similar_ to {Directive::Feature}, except it's prescribed by the server, not the client.
+      # This is _similar_ to [Directive::Feature](rdoc-ref:Directive::Feature), except it's prescribed by the server, not the client.
       #
       # In this case, the server hides types and fields _entirely_, unless the current context has certain `:flags` present.
       class Flagged < GraphQL::Schema::Directive
+        #: (untyped target, **untyped options) -> void
         def initialize(target, **options)
           if target.is_a?(Module)
             # This is type class of some kind, `include` will put this module
@@ -39,15 +42,25 @@ module GraphQL
 
         repeatable(true)
 
+        #--
+
+        # @requires_ancestor: GraphQL::Schema::Member::HasDirectives
+
         module VisibleByFlag
+          #: (Module[untyped] schema_class) -> void
           def self.included(schema_class)
             schema_class.extend(self)
           end
 
+          #: (GraphQL::Query::Context context) -> bool
           def visible?(context)
             if dir = self.directives.find { |d| d.is_a?(Flagged) }
               relevant_flags = (f = context[:flags]) && dir.arguments[:by] & f # rubocop:disable Development/ContextIsPassedCop -- definition-related
-              relevant_flags && !relevant_flags.empty? && super
+              if relevant_flags && !relevant_flags.empty?
+                super
+              else
+                false
+              end
             else
               super
             end

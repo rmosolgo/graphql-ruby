@@ -1,13 +1,4 @@
----
-layout: guide
-search: true
-section: Authorization
-title: Visibility
-desc: Programmatically hide parts of the GraphQL schema from some users.
-index: 1
-redirect_from:
-- /schema/limiting_visibility
----
+# Visibility
 
 With GraphQL-Ruby, it's possible to _hide_ parts of your schema from some users. This isn't exactly part of the GraphQL spec, but it's roughly within the bounds of the spec.
 
@@ -38,6 +29,8 @@ These methods are called with the query context, based on the hash you pass as `
 
 - In introspection, the member will _not_ be included in the result
 - In normal queries, if a query references that member, it will return a validation error, since that member doesn't exist
+
+Types registered with [Schema.extra_types](rdoc-ref:GraphQL::Schema.extra_types) are an exception: they are included in `__schema.types`, `__type(name:)`, and printed SDL even when the type's or schema's `visible?` hook returns `false`. `extra_types` is intended for documentation-only types and does not make them available for use in queries.
 
 ## Visibility Profiles
 
@@ -86,7 +79,7 @@ Now, the following bits of GraphQL will return validation errors:
 - Fields that return `SecretFeature`, eg `query { findSecretFeature { ... } }`
 - Fragments on `SecretFeature`, eg `Fragment SF on SecretFeature`
 
-And in introspection:
+Unless `SecretFeature` is registered with `extra_types`, introspection behaves as follows:
 
 - `__schema { types { ... } }` will not include `SecretFeature`
 - `__type(name: "SecretFeature")` will return `nil`
@@ -110,7 +103,7 @@ class Types::BaseField < GraphQL::Schema::Field
 end
 ```
 
-For this to work, the base field class must be {% internal_link "configured with other GraphQL types", "/type_definitions/extensions.html#customizing-fields" %}.
+For this to work, the base field class must be [configured with other GraphQL types](/type_definitions/extensions.html#customizing-fields).
 
 ## Argument Visibility
 
@@ -128,7 +121,7 @@ class Types::BaseArgument < GraphQL::Schema::Argument
 end
 ```
 
-For this to work, the base argument class must be {% internal_link "configured with other GraphQL types", "/type_definitions/extensions.html#customizing-arguments" %}.
+For this to work, the base argument class must be [configured with other GraphQL types](/type_definitions/extensions.html#customizing-arguments).
 
 ## Opting Out
 
@@ -146,7 +139,7 @@ For big schemas, this can be a worthwhile speed-up.
 
 ## Migration Notes
 
-{{ "GraphQL::Schema::Visibility" | api_doc }} is a _new_ implementation of visibility in GraphQL-Ruby. It has some slight differences from the previous implementation ({{ "GraphQL::Schema::Warden" | api_doc }}):
+[GraphQL::Schema::Visibility](rdoc-ref:GraphQL::Schema::Visibility) is a _new_ implementation of visibility in GraphQL-Ruby. It has some slight differences from the previous implementation ([GraphQL::Schema::Warden](rdoc-ref:GraphQL::Schema::Warden)):
 
 - `Visibility` speeds up Rails app boot because it doesn't require all types to be loaded during boot and only loads types as they are used by queries.
 - `Visibility` supports predefined, reusable visibility profiles which speeds up queries using complicated `visible?` checks.

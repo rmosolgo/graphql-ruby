@@ -1,4 +1,6 @@
 # frozen_string_literal: true
+#--
+# typed: ignore
 
 require "graphql/tracing/monitor_trace"
 
@@ -6,11 +8,17 @@ module GraphQL
   module Tracing
     # A tracer for reporting GraphQL-Ruby times to Sentry.
     #
-    # @example Installing the tracer
-    #   class MySchema < GraphQL::Schema
-    #     trace_with GraphQL::Tracing::SentryTrace
-    #   end
-    # @see MonitorTrace Configuration Options in the parent module
+    # See [MonitorTrace](rdoc-ref:MonitorTrace) Configuration Options in the parent module
+    #
+    # **Examples**
+    #
+    # **Example: Installing the tracer**
+    #
+    # ```ruby
+    # class MySchema < GraphQL::Schema
+    #   trace_with GraphQL::Tracing::SentryTrace
+    # end
+    # ```
     SentryTrace = MonitorTrace.create_module("sentry")
     module SentryTrace
       class SentryMonitor < MonitorTrace::Monitor
@@ -78,9 +86,9 @@ module GraphQL
 
         class Event < MonitorTrace::Monitor::Event
           def start
-            if Sentry.initialized? && (@span = Sentry.get_current_scope.get_span)
+            if Sentry.initialized? && (parent_span = Sentry.get_current_scope.get_span)
               span_name = @monitor.name_for(@keyword, @object)
-              @span.start_child(op: span_name)
+              @span = parent_span.start_child(op: span_name)
             end
           end
 

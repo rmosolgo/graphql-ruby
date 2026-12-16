@@ -1,10 +1,13 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 
 module GraphQL
   module Types
     class Float < GraphQL::Schema::Scalar
       description "Represents signed double-precision fractional values as specified by [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point)."
 
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_input(value, ctx)
         return if !value.is_a?(Numeric)
 
@@ -17,13 +20,9 @@ module GraphQL
         end
       end
 
+      #: (untyped value, GraphQL::Query::Context ctx) -> untyped
       def self.coerce_result(value, ctx)
-        float_value = Float(value, exception: false)
-        if float_value.nil?
-          raise GraphQL::CoercionError, "Could not coerce value #{value.inspect} to Float"
-        end
-
-        value = float_value
+        value = value.to_f
         if value.finite?
           value
         else

@@ -137,6 +137,79 @@ type Word {
       assert_schema_and_compare_output(schema)
     end
 
+    it 'can build a schema with directives whose inputs have a cycle' do
+      schema = <<-SCHEMA
+schema {
+  query: Hello
+}
+
+directive @bar(arg: InputA) on FIELD_DEFINITION
+
+directive @foo(arg: InputA) on FIELD
+
+type Hello {
+  int: Int @bar(arg: {int: 1})
+}
+
+input InputA {
+  int: Int
+  value: InputB
+  value2: InputC
+}
+
+input InputB {
+  value: InputA
+}
+
+input InputC {
+  value: InputB
+}
+      SCHEMA
+
+      parsed_schema = GraphQL::Schema.from_definition(schema)
+      assert_equal ["bar", "deprecated", "foo", "include", "oneOf", "skip", "specifiedBy"], parsed_schema.directives.keys.sort
+      parsed_schema.directives.values.each do |dir_class|
+        assert dir_class < GraphQL::Schema::Directive
+      end
+
+      assert_schema_and_compare_output(schema)
+    end
+
+    it 'can apply a directive whose argument is the input object being built' do
+      schema = <<-SCHEMA
+directive @limit(arg: Limit) on INPUT_FIELD_DEFINITION
+
+input Limit {
+  max: Int @limit(arg: {max: 5})
+}
+
+type Query {
+  f(l: Limit): Int
+}
+      SCHEMA
+
+      parsed_schema = assert_schema_and_compare_output(schema)
+      limit_directive = parsed_schema.get_type("Limit").arguments["max"].directives.first
+      assert_equal({ max: 5 }, limit_directive.arguments[:arg].to_h)
+    end
+
+    it 'applies @oneOf before building input object arguments' do
+      schema = <<-SCHEMA
+input OneOfInput @oneOf {
+  a: Int!
+}
+
+type Query {
+  f(i: OneOfInput): Int
+}
+      SCHEMA
+
+      err = assert_raises ArgumentError do
+        GraphQL::Schema.from_definition(schema)
+      end
+      assert_equal "Argument 'OneOfInput.a' must be nullable because it is part of a OneOf type, add `required: false`.", err.message
+    end
+
     it 'supports descriptions and definition_line' do
       schema = <<-SCHEMA
 schema {
@@ -559,6 +632,15 @@ interface WorldInterface {
       invalid_schema_str = schema_str.sub("A & B", "A")
       assert_raises GraphQL::Schema::InvalidDocumentError do
         GraphQL::Schema.from_definition(invalid_schema_str)
+      end
+    end
+
+    it "raises a helpful error when a type implements something that isn't an interface" do
+      ["type Bar { a: Int }", "scalar Bar", "enum Bar { A }", "union Bar = Query", "input Bar { a: Int }"].each do |bar_defn|
+        err = assert_raises(RuntimeError, bar_defn) do
+          GraphQL::Schema.from_definition("type Query implements Bar { a: Int }\n#{bar_defn}")
+        end
+        assert_includes err.message, "cannot be implemented since it's not a GraphQL Interface", bar_defn
       end
     end
 
@@ -1598,6 +1680,33 @@ type ReachableType implements Node {
     assert_equal ["id", "name", "nationality"], schema.types.fetch("Person").fields.keys.sort
   end
 
+  it "adds possible types for indirect interfaces that are defined later in the document" do
+    schema = GraphQL::Schema.from_definition <<~GRAPHQL
+      type Query {
+        node: Node
+        resource: Resource
+      }
+
+      type Thing implements Resource & Node {
+        id: ID!
+        name: String
+      }
+
+      interface Resource implements Node {
+        id: ID!
+        name: String
+      }
+
+      interface Node {
+        id: ID!
+      }
+    GRAPHQL
+
+    assert_equal ["Thing"], schema.possible_types(schema.types["Node"]).map(&:graphql_name)
+    assert_equal ["Thing"], schema.possible_types(schema.types["Resource"]).map(&:graphql_name)
+    assert_equal [], schema.validate("{ node { ... on Thing { name } } }")
+  end
+
   it "supports extending schemas with directives" do
     schema_sdl = <<~EOS
     extend schema
@@ -1719,6 +1828,8 @@ type ReachableType implements Node {
 
     it "Sends normal ruby values to schema coercion" do
       app = JsonTypeApplication.new
+      # Legacy execution coerces once during validation and again at runtime
+      expected_nils = TESTING_EXEC_NEXT ? [nil] : [nil, nil]
 
       res_1 = app.execute_query(<<~EOS, arg: [3, "abc", nil, 7])
         query WithArg($arg: JsonValue) {
@@ -1727,7 +1838,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal([3, "abc", nil, 7], res_1["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_1.context[:nils]
+      assert_equal expected_nils, res_1.context[:nils]
 
       res_2 = app.execute_query(<<~EOS)
         query {
@@ -1735,7 +1846,7 @@ type ReachableType implements Node {
         }
       EOS
       assert_equal([3, "abc", nil, 7], res_2["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_2.context[:nils]
+      assert_equal expected_nils, res_2.context[:nils]
 
       res_3 = app.execute_query(<<~EOS, arg: { "abc" => nil, "def" => 7 })
       query WithArg($arg: JsonValue) {
@@ -1744,7 +1855,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal({ "abc" => nil, "def" => 7 }, res_3["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_3.context[:nils]
+      assert_equal expected_nils, res_3.context[:nils]
 
       res_4 = app.execute_query(<<~EOS)
       query {
@@ -1753,7 +1864,7 @@ type ReachableType implements Node {
       EOS
 
       assert_equal({ "abc" => nil, "def" => 7, "ghi"=>{"jkl"=>nil} }, res_4["data"]["echoJsonValue"])
-      assert_equal [nil, nil], res_4.context[:nils]
+      assert_equal expected_nils, res_4.context[:nils]
     end
   end
 
@@ -1812,6 +1923,28 @@ type ReachableType implements Node {
       assert schema.get_type("D") <= MyScalar
       assert schema.get_type("E") <= MyEnum
       assert schema.get_type("F") <= MyInputObject
+    end
+
+    class MyField < GraphQL::Schema::Field; end
+
+    class MyObjectWithFieldClass < GraphQL::Schema::Object
+      field_class(MyField)
+    end
+
+    class MyObjectWithFieldMethod < GraphQL::Schema::Object
+      def self.field(*args, **kwargs, &block)
+        kwargs[:description] ||= "Added by .field"
+        super
+      end
+    end
+
+    it "uses custom field classes and field methods" do
+      sdl = "type Query { a: Int }"
+      schema = GraphQL::Schema.from_definition(sdl, base_types: { object: MyObjectWithFieldClass })
+      assert_instance_of MyField, schema.get_type("Query").get_field("a")
+
+      schema = GraphQL::Schema.from_definition(sdl, base_types: { object: MyObjectWithFieldMethod })
+      assert_equal "Added by .field", schema.get_type("Query").get_field("a").description
     end
   end
 

@@ -1,25 +1,37 @@
 # frozen_string_literal: true
+#--
+# typed: strict
 
 module GraphQL
   class Schema
     class Validator
       # Use this to specifically reject values from an argument.
       #
-      # @example disallow certain values
+      # **Examples**
       #
-      #   argument :favorite_non_prime, Integer, required: true,
-      #     validates: { exclusion: { in: [2, 3, 5, 7, ... ]} }
+      # **Example: disallow certain values**
       #
+      # ```ruby
+      # argument :favorite_non_prime, Integer, required: true,
+      #   validates: { exclusion: { in: [2, 3, 5, 7, ... ]} }
+      # ```
       class ExclusionValidator < Validator
-        # @param message [String]
-        # @param in [Array] The values to reject
-        def initialize(message: "%{validated} is reserved", in:, **default_options)
+        # **Parameters**
+        #
+        # - `message` (`String`)
+        # - `in` (`Array`) — The values to reject
+        #
+        # :call-seq:
+        #   initialize(String message:, Array in:, **default_options)
+        #: (in: Array[untyped] | Proc, ?message: String | Proc, **untyped default_options) -> void
+        def initialize(in:, message: "%{validated} is reserved", **default_options)
           # `in` is a reserved word, so work around that
-          @in_list = binding.local_variable_get(:in)
-          @message = message
+          @in_list = binding.local_variable_get(:in) #: Array[untyped] | Proc
+          @message = message #: String | Proc
           super(**default_options)
         end
 
+        #: (untyped _object, GraphQL::Query::Context _context, untyped value) -> String?
         def validate(_object, _context, value)
           if permitted_empty_value?(value)
             # pass

@@ -6,6 +6,16 @@
 
 ### New Features
 
+# 1.30.6 (11 Nov 2025)
+
+- OperationStore: don't create standalone trace instance when `trace: true` #5895
+
+# 1.30.5 (30 Oct 2025)
+
+## Security
+
+- Ably webhook handler: address https://github.com/rmosolgo/graphql-ruby/security/advisories/GHSA-wc23-rr9x-mc68
+
 # 1.30.4 (1 Oct 2026)
 
 - Remove needless `require "ostruct"`
