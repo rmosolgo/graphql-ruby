@@ -111,7 +111,16 @@ describe GraphQL::Execution::PrepareObjectStep do
       end
     end
 
+    class ItemsResolver < GraphQL::Schema::Resolver
+      type [Item], null: false
+
+      def resolve
+        context[:items]
+      end
+    end
+
     class Query < GraphQL::Schema::Object
+      field :resolved_items, resolver: ItemsResolver, scope: false
       field :items, [Item], null: false, scope: false, resolve_legacy_instance_method: true
       field :authorized_items, [AuthorizedItem], null: false, scope: false, resolve_legacy_instance_method: true
       field :lazy_items, [Item], null: false, scope: false, resolve_legacy_instance_method: true
@@ -280,6 +289,22 @@ describe GraphQL::Execution::PrepareObjectStep do
     assert_equal 0, step_count
     assert_equal ["One", "Two"], result["data"]["items"].map { |item| item["name"] }
     assert_empty next_context[:authorization_trace]
+  end
+
+  it "keeps object preparation when a resolver is pending" do
+    schema = Class.new(PrepareObjectStepSpec::Schema) { use GraphQL::Dataloader }
+    result, step_count = execute_next_with_step_count("{ resolvedItems { name } }", schema: schema)
+
+    assert_equal ["One", "Two"], result["data"]["resolvedItems"].map { |item| item["name"] }
+    assert_equal 2, step_count
+  end
+
+  it "accepts an enumerable without indexed access" do
+    context = test_context
+    context[:items] = context[:items].to_set
+    result, _step_count = execute_next_with_step_count("{ items { name } }", context: context)
+
+    assert_equal ["One", "Two"], result["data"]["items"].map { |item| item["name"] }
   end
 
   it "keeps object preparation for custom authorization" do

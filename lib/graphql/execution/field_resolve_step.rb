@@ -26,7 +26,8 @@ module GraphQL
         @results = nil
         @finish_extension_idx = nil
         @was_scoped = nil
-        @field_results_are_eager = nil
+        # Only completed batches can be marked eager. A pending resolver can still return a lazy value.
+        @field_results_are_eager = false
         @pending_steps = nil
         @field_authorization_objects = @field_authorization_results = @field_authorization_errors = nil
         @field_authorization_next_idx = @field_authorization_pending = nil
@@ -620,10 +621,9 @@ module GraphQL
         query.current_trace.end_execute_field(@field_definition, authorized_objects, @arguments, query, @field_results)
 
         if any_lazy_results?
-          @field_results_are_eager = false
           @runner.dataloader.lazy_at_depth(path.size, self)
         elsif @pending_steps.nil? || @pending_steps.empty?
-          @field_results_are_eager = true if @field_results_are_eager.nil?
+          @field_results_are_eager = true
           if has_extensions
             finish_extensions
           else
@@ -808,7 +808,7 @@ module GraphQL
       end
 
       def build_graphql_result_without_prepare_object_step(graphql_result, key, field_result, return_type, is_nn, is_list, is_from_array) # rubocop:disable Metrics/ParameterLists
-        if field_result.nil? || field_result.is_a?(Finalizer)
+        if field_result.nil? || field_result.is_a?(Finalizer) || (is_list && !field_result.is_a?(Array))
           build_graphql_result(graphql_result, key, field_result, return_type, is_nn, is_list, is_from_array)
         elsif is_list
           if is_nn
