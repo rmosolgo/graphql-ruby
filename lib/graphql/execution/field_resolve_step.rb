@@ -37,6 +37,11 @@ module GraphQL
 
       attr_accessor :pending_steps, :arguments, :static_type
 
+      # A list can have one pending step per item. Deleting each from an Array scans the whole list.
+      def add_pending_step(step)
+        (@pending_steps ||= {}.compare_by_identity)[step] = true
+      end
+
       def path
         @path ||= [*@selections_step.path, @key].freeze
       end
@@ -779,8 +784,7 @@ module GraphQL
             key: key,
             is_from_array: is_from_array,
           )
-          ps = @pending_steps ||= []
-          ps << obj_step
+          add_pending_step(obj_step)
           @runner.add_step(obj_step)
         else
           next_result_h = {}.compare_by_identity
@@ -882,10 +886,9 @@ module GraphQL
           end
         when :resolver_class
           results = Array.new(objects.size, nil)
-          ps = @pending_steps ||= []
           objects.each_with_index do |o, idx|
             resolver_inst = @field_definition.resolver.new(object: o, context: context, field: @field_definition)
-            ps << resolver_inst
+            add_pending_step(resolver_inst)
             resolver_inst.field_resolve_step = self
             resolver_inst.prepared_arguments = args_hash
             resolver_inst.exec_result = results
