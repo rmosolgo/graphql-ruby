@@ -25,6 +25,8 @@ module GraphQL
         end
 
         query.context.errors.each do |err|
+          # Errors added with `context.add_error` have no path; they're reported at the top level, not placed in the result
+          next if err.path.nil?
           err_path = err.path - @current_exec_path
           key = err_path.pop
           targets = [data]
