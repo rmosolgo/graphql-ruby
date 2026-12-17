@@ -4,7 +4,9 @@
 module GraphQL
   module Execution
     class PrepareObjectStep
-      def initialize(object:, runner:, graphql_result:, key:, is_non_null:, field_resolve_step:, next_objects:, next_results:, is_from_array:)
+      # These are positional because one of these steps is created for each object,
+      # and passing keywords through `Class#new` allocates (two Hashes for each call on Ruby 3.3).
+      def initialize(object, runner, field_resolve_step, graphql_result, key, is_non_null, is_from_array, next_objects, next_results) # rubocop:disable Metrics/ParameterLists
         @object = object
         @runner = runner
         @field_resolve_step = field_resolve_step
@@ -86,7 +88,7 @@ module GraphQL
       end
 
       def authorize
-        if @field_resolve_step.was_scoped && !@resolved_type.reauthorize_scoped_objects
+        if @field_resolve_step.was_scoped && !@runner.reauthorize_scoped_objects?(@resolved_type)
           @authorized_value = @object
           create_result
           return

@@ -27,6 +27,7 @@ module GraphQL
         @finish_extension_idx = nil
         @was_scoped = nil
         @pending_steps = nil
+        @prepare_objects = nil
         @field_authorization_objects = @field_authorization_results = @field_authorization_errors = nil
         @field_authorization_next_idx = @field_authorization_pending = nil
         @arguments_without_loads = @post_processors = @directive_finalizers = nil
@@ -280,25 +281,28 @@ module GraphQL
       end
 
       def any_lazy_results?
-        lazies = false #: bool
-        if @runner.resolves_lazies # TODO extract this
-          @field_results.each do |field_result|
-            if @runner.lazy?(field_result)
-              lazies = true
-              break
-            elsif field_result.is_a?(Array)
-              field_result.each do |inner_fr|
-                if @runner.lazy?(inner_fr)
-                  break lazies = true
-                end
-              end
-              if lazies
-                break
-              end
+        return false unless @runner.resolves_lazies
+
+        # Runner caches laziness by class. Avoid repeated lookups for consecutive eager values.
+        eager_class = nil #: Class[untyped]?
+        eager_item_class = nil #: Class[untyped]?
+        @field_results.each do |field_result|
+          result_class = field_result.class
+          next if result_class.equal?(eager_class)
+          return true if @runner.lazy?(field_result)
+
+          if field_result.is_a?(Array)
+            field_result.each do |item|
+              item_class = item.class
+              next if item_class.equal?(eager_item_class)
+              return true if @runner.lazy?(item)
+              eager_item_class = item_class
             end
+          else
+            eager_class = result_class
           end
         end
-        lazies
+        false
       end
 
       def finish_extensions
@@ -382,22 +386,54 @@ module GraphQL
           end
           @enqueued_authorization = true
 
-          if @pending_steps.nil? || @pending_steps.size == 0
+          if @runner.resolves_lazies && @prepare_objects == false
+            # Resume after sibling fields, as if the last preparation step had finished.
+            @runner.add_step(self)
+          elsif @pending_steps.nil? || @pending_steps.empty?
             enqueue_next_steps
-          else
-            # Do nothing -- it will enqueue itself later
           end
         else
           ctx = @selections_step.query.context
+          # Unwrap the field once. Nested lists, nulls and errors still need their original types.
+          is_list = return_type.list?
+          if is_list
+            item_type = return_type.non_null? ? return_type.of_type.of_type : return_type.of_type
+            flat_list = !item_type.list?
+          end
           i = 0
           s = @results.size
           while i < s do
             result_h = @results[i]
-            field_result = @field_results[i]
+            value = @field_results[i]
             i += 1
-            finish_leaf_result(result_h, @key, field_result, return_type, ctx)
+            final_value = if value.nil? || value.is_a?(Finalizer)
+              build_leaf_result(result_h, @key, value, return_type, ctx, false)
+            elsif !is_list
+              return_result_type.coerce_result(value, ctx)
+            elsif flat_list && value.is_a?(Array)
+              build_leaf_list_result(value, item_type, return_result_type, ctx)
+            else
+              build_leaf_result(result_h, @key, value, return_type, ctx, false)
+            end
+            @directive_finalizers&.each { |f| @runner.add_finalizer(ctx.query, result_h, @key, f) }
+            result_h[@key] = final_value
           end
         end
+      end
+
+      def build_leaf_list_result(values, item_type, leaf_type, ctx)
+        result = Array.new(values.size)
+        i = 0
+        while i < values.size
+          item = values[i]
+          result[i] = if item.nil? || item.is_a?(Finalizer)
+            build_leaf_result(result, i, item, item_type, ctx, true)
+          else
+            leaf_type.coerce_result(item, ctx)
+          end
+          i += 1
+        end
+        result
       end
 
       def finish_leaf_result(result_h, key, field_result, return_type, ctx)
@@ -765,35 +801,43 @@ module GraphQL
               i += 1
             end
           end
-        elsif @runner.resolves_lazies || (
-                @static_type.kind.object? ?
-                  @runner.authorizes?(@static_type, @selections_step.query.context) :
-                  (
-                    (runtime_type, _ignored_new_value = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
-                    runtime_type &&
-                    @runner.authorizes?(runtime_type, @selections_step.query.context)
-                  ))
+        elsif prepare_object?(field_result)
           obj_step = PrepareObjectStep.new(
-            object: field_result,
-            runner: @runner,
-            field_resolve_step: self,
-            graphql_result: graphql_result,
-            next_objects: @all_next_objects,
-            next_results: @all_next_results,
-            is_non_null: is_nn,
-            key: key,
-            is_from_array: is_from_array,
+            field_result, @runner, self, graphql_result, key, is_nn, is_from_array, @all_next_objects, @all_next_results
           )
           add_pending_step(obj_step)
           @runner.add_step(obj_step)
         else
-          next_result_h = {}.compare_by_identity
+          # SelectionsStep replaces this with a plain prototype hash.
+          next_result_h = {}
           @all_next_results << next_result_h
           @directive_finalizers&.each { |f| @runner.add_finalizer(@selections_step.query, next_result_h, nil, f) }
           @all_next_objects << field_result
           @runner.static_type_at[next_result_h] = @static_type
           graphql_result[key] = next_result_h
         end
+      end
+
+      def prepare_object?(object)
+        return @prepare_objects unless @prepare_objects.nil?
+
+        query = @selections_step.query
+        if @static_type.kind.object?
+          # Only custom authorization can return a lazy value for a concrete type.
+          # Keep the original scheduling for custom trace hooks and directive finalizers.
+          @prepare_objects = @runner.authorizes?(@static_type, query.context) ||
+            (@runner.resolves_lazies && (!@directive_finalizers.nil? || traces_authorization?(query.current_trace)))
+        elsif @runner.resolves_lazies
+          @prepare_objects = true
+        else
+          runtime_type, _ignored_new_value = ResolveTypeStep.resolve_type(@static_type, object, query)
+          runtime_type && @runner.authorizes?(runtime_type, query.context)
+        end
+      end
+
+      def traces_authorization?(trace)
+        trace.method(:begin_authorized).owner != Tracing::Trace ||
+          trace.method(:end_authorized).owner != Tracing::Trace
       end
 
       def resolve_batch(objects, context, args_hash)
