@@ -119,7 +119,7 @@ module GraphQL
         set_current_field(nil)
       end
 
-      def add_graphql_error(result, key, err, return_type: @field_definition.type)
+      def add_graphql_error(result, key, err, return_type: @field_definition.type, is_from_array: false)
         err.path = path
         if err.ast_node.nil?
           err.ast_nodes = ast_nodes
@@ -128,7 +128,9 @@ module GraphQL
         if !err.is_a?(GraphQL::Execution::Skip)
           field_type = return_type
           should_propagate_null = field_type.non_null? #: bool
-          while (should_propagate_null == false && field_type.kind.wraps?)
+          # An error on the field itself only depends on the field's own nullability.
+          # Only an error on a list item looks through the list's wrappers for a non-null item type.
+          while (is_from_array && should_propagate_null == false && field_type.kind.wraps?)
             field_type = field_type.of_type
             should_propagate_null = field_type.non_null?
           end
@@ -411,7 +413,7 @@ module GraphQL
           end
         elsif field_result.is_a?(Finalizer)
           if field_result.is_a?(GraphQL::RuntimeError)
-            add_graphql_error(result_h, result_key, field_result, return_type: return_type)
+            add_graphql_error(result_h, result_key, field_result, return_type: return_type, is_from_array: is_from_array)
           else
             field_result.path = path
             @runner.add_finalizer(ctx.query, result_h, key, field_result)
@@ -731,7 +733,7 @@ module GraphQL
           end
         elsif field_result.is_a?(Finalizer)
           graphql_result[key] = if field_result.is_a?(GraphQL::RuntimeError)
-            add_graphql_error(graphql_result, key, field_result)
+            add_graphql_error(graphql_result, key, field_result, is_from_array: is_from_array)
           else
             field_result.path = path
             @runner.add_finalizer(@selections_step.query, graphql_result, key, field_result)

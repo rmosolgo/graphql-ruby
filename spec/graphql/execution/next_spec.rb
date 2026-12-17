@@ -608,6 +608,58 @@ describe "Next Execution" do
     assert_equal({ "data" => { "itemSet" => [{ "n" => 1 }, { "n" => 2 }], "intSet" => [3, 4] } }, result.to_h)
   end
 
+  class NextListFieldErrorSchema < GraphQL::Schema
+    class Thing < GraphQL::Schema::Object
+      field :name, String, hash_key: :name
+    end
+
+    class UnauthorizedField < GraphQL::Schema::Field
+      def authorized?(_obj, _args, _ctx)
+        false
+      end
+    end
+
+    class Query < GraphQL::Schema::Object
+      field :broken_list, [String], resolve_static: true
+      field :broken_things, [Thing], resolve_static: true
+      field :fine, String, resolve_static: true
+
+      field_class UnauthorizedField
+      field :unauthorized_list, [String], resolve_static: true
+
+      def self.broken_list(_ctx)
+        raise GraphQL::ExecutionError, "broken_list failed"
+      end
+
+      def self.broken_things(_ctx)
+        raise GraphQL::ExecutionError, "broken_things failed"
+      end
+
+      def self.unauthorized_list(_ctx)
+        ["unreachable"]
+      end
+
+      def self.fine(_ctx)
+        "ok"
+      end
+    end
+
+    def self.unauthorized_field(err)
+      raise GraphQL::ExecutionError, "#{err.field.graphql_name} is unauthorized"
+    end
+
+    query(Query)
+    use GraphQL::Execution::Next
+  end
+
+  it "only nulls a list field that returns an error, not its siblings" do
+    query_str = "{ brokenList other: brokenList brokenThings { name } unauthorizedList fine }"
+    result = NextListFieldErrorSchema.execute_next(query_str).to_h
+
+    assert_equal({ "brokenList" => nil, "other" => nil, "brokenThings" => nil, "unauthorizedList" => nil, "fine" => "ok" }, result["data"])
+    assert_equal [["brokenList"], ["other"], ["brokenThings"], ["unauthorizedList"]], result["errors"].map { |e| e["path"] }
+  end
+
   if testing_rails?
     describe "lists of ActiveRecord relations" do
       class NextRelationListSchema < GraphQL::Schema
