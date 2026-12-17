@@ -558,6 +558,8 @@
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-identifier">query</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">errors</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">err</span><span class="ruby-operator">|</span>
+    <span class="ruby-comment"># Errors added with `context.add_error` have no path; they&#39;re reported at the top level, not placed in the result</span>
+    <span class="ruby-keyword">next</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">err</span>.<span class="ruby-identifier">path</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-identifier">err_path</span> = <span class="ruby-identifier">err</span>.<span class="ruby-identifier">path</span> <span class="ruby-operator">-</span> <span class="ruby-ivar">@current_exec_path</span>
     <span class="ruby-identifier">key</span> = <span class="ruby-identifier">err_path</span>.<span class="ruby-identifier">pop</span>
     <span class="ruby-identifier">targets</span> = [<span class="ruby-identifier">data</span>]
@@ -651,7 +653,7 @@
 
 
           <div class="method-source-code" id="run-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/finalize.rb, line 62</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/finalize.rb, line 64</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">run</span>
   <span class="ruby-keyword">if</span> (<span class="ruby-identifier">selected_operation</span> = <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">selected_operation</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@data</span>
     <span class="ruby-keyword">if</span> <span class="ruby-ivar">@data</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Hash</span>)
