@@ -491,6 +491,8 @@
 
         <li ><a href="#method-i-inspect">inspect</a></li>
 
+        <li ><a href="#method-i-logger">logger</a></li>
+
         <li ><a href="#method-i-lookahead">lookahead</a></li>
 
         <li ><a href="#method-i-mutation-3F">mutation?</a></li>
@@ -663,23 +665,6 @@
         <div class="method-heading attribute-method-heading">
           <a href="#attribute-i-context" title="Link to this attribute">
             <span class="method-name">context</span>
-            <span class="attribute-access-type">[R]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        
-
-        </div>
-      </div>
-
-      <div id="attribute-i-logger" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-logger" title="Link to this attribute">
-            <span class="method-name">logger</span>
             <span class="attribute-access-type">[R]</span>
           </a>
 
@@ -1014,8 +999,7 @@
 
   <span class="ruby-ivar">@result_values</span> = <span class="ruby-keyword">nil</span>
   <span class="ruby-ivar">@executed</span> = <span class="ruby-keyword">false</span>
-
-  <span class="ruby-ivar">@logger</span> = <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">logger_for</span>(<span class="ruby-identifier">context</span>)
+  <span class="ruby-ivar">@logger</span> = <span class="ruby-keyword">nil</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -1101,7 +1085,7 @@
 
 
           <div class="method-source-code" id="current_trace-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 310</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 309</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">current_trace</span>
   <span class="ruby-ivar">@current_trace</span> ||= <span class="ruby-identifier">context</span>[<span class="ruby-value">:</span><span class="ruby-value">trace</span>] <span class="ruby-operator">||</span> (<span class="ruby-identifier">multiplex</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">multiplex</span>.<span class="ruby-identifier">current_trace</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">new_trace</span>(<span class="ruby-value">multiplex</span><span class="ruby-value">:</span> <span class="ruby-identifier">multiplex</span>, <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>))
 <span class="ruby-keyword">end</span></pre>
@@ -1215,7 +1199,7 @@
 
 
           <div class="method-source-code" id="executed-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 404</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 403</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">executed?</span>
   <span class="ruby-ivar">@executed</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1268,7 +1252,7 @@
 
 
           <div class="method-source-code" id="fingerprint-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 473</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 472</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">fingerprint</span>
   <span class="ruby-ivar">@fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">operation_fingerprint</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-identifier">variables_fingerprint</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1336,7 +1320,7 @@
 
 
           <div class="method-source-code" id="fragments-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 351</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 350</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">fragments</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@fragments</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -1386,7 +1370,7 @@
 
 
           <div class="method-source-code" id="get_field-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 517</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 516</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>)
   <span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1436,7 +1420,7 @@
 
 
           <div class="method-source-code" id="get_type-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 513</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 512</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_type</span>(<span class="ruby-identifier">type_name</span>)
   <span class="ruby-identifier">types</span>.<span class="ruby-identifier">type</span>(<span class="ruby-identifier">type_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1509,6 +1493,62 @@
       </div>
 
 
+      <span id="logger-instance_method" class="legacy-anchor"></span>
+<div id="method-i-logger" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-logger" title="Link to this method">
+                    <span class="method-callseq">
+                      logger() &rarr; Logger
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="logger-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 588</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">logger</span>
+  <span class="ruby-ivar">@logger</span> ||= <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">logger_for</span>(<span class="ruby-identifier">context</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Logger</code> — <code>context[:logger]</code> or the schema’s default; see <a href="Schema.html#method-c-logger_for">Schema.logger_for</a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
       <span id="lookahead-instance_method" class="legacy-anchor"></span>
 <div id="method-i-lookahead" class="method-detail anchor-link ">
         <div class="method-header">
@@ -1539,7 +1579,7 @@
 
 
           <div class="method-source-code" id="lookahead-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 326</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 325</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">lookahead</span>
   <span class="ruby-ivar">@lookahead</span> ||= <span class="ruby-keyword">begin</span>
     <span class="ruby-keyword">if</span> <span class="ruby-identifier">selected_operation</span>.<span class="ruby-identifier">nil?</span>
@@ -1600,7 +1640,7 @@
 
 
           <div class="method-source-code" id="mutation-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 571</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 570</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">mutation?</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@mutation</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -1653,7 +1693,7 @@
 
 
           <div class="method-source-code" id="operation_fingerprint-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 483</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 482</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">operation_fingerprint</span>
   <span class="ruby-ivar">@operation_fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">selected_operation_name</span> <span class="ruby-operator">||</span> <span class="ruby-string">&quot;</span><span class="ruby-string">anonymous</span><span class="ruby-string">&quot;</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-constant">Fingerprint</span>.<span class="ruby-identifier">generate</span>(<span class="ruby-identifier">query_string</span> <span class="ruby-operator">||</span> <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>)<span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1706,7 +1746,7 @@
 
 
           <div class="method-source-code" id="operations-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 355</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 354</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">operations</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@operations</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -1756,7 +1796,7 @@
 
 
           <div class="method-source-code" id="path-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 359</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 358</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">path</span>
   <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_ARRAY</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1806,7 +1846,7 @@
 
 
           <div class="method-source-code" id="possible_types-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 521</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 520</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type</span>)
   <span class="ruby-identifier">types</span>.<span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1856,7 +1896,7 @@
 
 
           <div class="method-source-code" id="query-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 575</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 574</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">query?</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@query</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -1906,7 +1946,7 @@
 
 
           <div class="method-source-code" id="query_string-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 293</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 292</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">query_string</span>
   <span class="ruby-ivar">@query_string</span> ||= (<span class="ruby-identifier">document</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">document</span>.<span class="ruby-identifier">to_query_string</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -1959,7 +1999,7 @@
 
 
           <div class="method-source-code" id="resolve_type-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 559</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 558</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">resolve_type</span>(<span class="ruby-identifier">abstract_type</span>, <span class="ruby-identifier">value</span> = <span class="ruby-constant">NOT_CONFIGURED</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Symbol</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">value</span> <span class="ruby-operator">==</span> <span class="ruby-constant">NOT_CONFIGURED</span>
     <span class="ruby-comment"># Old method signature</span>
@@ -2032,7 +2072,7 @@
 
 
           <div class="method-source-code" id="result-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 396</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 395</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">result</span>
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@executed</span>
     <span class="ruby-identifier">execution_engine</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">default_execution_next</span> <span class="ruby-operator">?</span> <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Next</span> <span class="ruby-operator">:</span> <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span>
@@ -2091,7 +2131,7 @@
 
 
           <div class="method-source-code" id="root_type-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 538</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 537</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">root_type</span>
   <span class="ruby-identifier">root_type_for_operation</span>(<span class="ruby-identifier">selected_operation</span>.<span class="ruby-identifier">operation_type</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -2141,7 +2181,7 @@
 
 
           <div class="method-source-code" id="root_type_for_operation-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 525</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 524</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">root_type_for_operation</span>(<span class="ruby-identifier">op_type</span>)
   <span class="ruby-keyword">case</span> <span class="ruby-identifier">op_type</span>
   <span class="ruby-keyword">when</span> <span class="ruby-string">&quot;</span><span class="ruby-string">query</span><span class="ruby-string">&quot;</span>, <span class="ruby-keyword">nil</span>
@@ -2203,7 +2243,7 @@
 
 
           <div class="method-source-code" id="run_partials-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 379</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 378</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">run_partials</span>(<span class="ruby-identifier">partials_hashes</span>)
   <span class="ruby-identifier">partials</span> = <span class="ruby-identifier">partials_hashes</span>.<span class="ruby-identifier">map</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">partial_options</span><span class="ruby-operator">|</span> <span class="ruby-constant">Partial</span>.<span class="ruby-identifier">new</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">partial_options</span>, <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>) }
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">context</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_execute_next</span>]
@@ -2271,7 +2311,7 @@
 
 
           <div class="method-source-code" id="sanitized_query_string-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 450</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 449</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">sanitized_query_string</span>(<span class="ruby-value">inline_variables:</span> <span class="ruby-keyword">true</span>)
   <span class="ruby-identifier">with_prepared_ast</span> {
     <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">sanitized_printer</span>.<span class="ruby-identifier">new</span>(<span class="ruby-keyword">self</span>, <span class="ruby-value">inline_variables</span><span class="ruby-value">:</span> <span class="ruby-identifier">inline_variables</span>).<span class="ruby-identifier">sanitized_query_string</span>
@@ -2331,7 +2371,7 @@
 
 
           <div class="method-source-code" id="selected_operation-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 421</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 420</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">selected_operation</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@selected_operation</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -2443,7 +2483,7 @@
 
 
           <div class="method-source-code" id="static_errors-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 408</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 407</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">static_errors</span>
   <span class="ruby-identifier">validation_errors</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">analysis_errors</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">errors</span>
 <span class="ruby-keyword">end</span></pre>
@@ -2555,7 +2595,7 @@
 
 
           <div class="method-source-code" id="subscription-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 579</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 578</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription?</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@subscription</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -2605,7 +2645,7 @@
 
 
           <div class="method-source-code" id="subscription_update-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 314</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 313</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_update?</span>
   <span class="ruby-ivar">@subscription_topic</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">subscription?</span>
 <span class="ruby-keyword">end</span></pre>
@@ -2655,7 +2695,7 @@
 
 
           <div class="method-source-code" id="types-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 542</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 541</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">types</span>
   <span class="ruby-ivar">@visibility_profile</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">warden</span>.<span class="ruby-identifier">visibility_profile</span>
 <span class="ruby-keyword">end</span></pre>
@@ -2705,7 +2745,7 @@
 
 
           <div class="method-source-code" id="valid-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 505</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 504</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">valid?</span>
   <span class="ruby-identifier">validation_pipeline</span>.<span class="ruby-identifier">valid?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">analysis_errors</span>.<span class="ruby-identifier">empty?</span>
 <span class="ruby-keyword">end</span></pre>
@@ -2815,7 +2855,7 @@
 
 
           <div class="method-source-code" id="validation_pipeline-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 497</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 496</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">validation_pipeline</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@validation_pipeline</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -2868,7 +2908,7 @@
 
 
           <div class="method-source-code" id="variables-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 436</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 435</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">variables</span>
   <span class="ruby-ivar">@variables</span> ||= <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-identifier">input_values</span>.<span class="ruby-identifier">variable_values</span> }
 <span class="ruby-keyword">end</span></pre>
@@ -2928,7 +2968,7 @@
 
 
           <div class="method-source-code" id="variables_fingerprint-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 493</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 492</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">variables_fingerprint</span>
   <span class="ruby-ivar">@variables_fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">provided_variables</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-constant">Fingerprint</span>.<span class="ruby-identifier">generate</span>(<span class="ruby-identifier">provided_variables</span>.<span class="ruby-identifier">to_json</span>)<span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
 <span class="ruby-keyword">end</span></pre>
@@ -2981,7 +3021,7 @@
 
 
           <div class="method-source-code" id="warden-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 509</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 508</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">warden</span>
   <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@warden</span> }
 <span class="ruby-keyword">end</span></pre>
