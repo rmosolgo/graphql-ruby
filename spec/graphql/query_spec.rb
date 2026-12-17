@@ -56,7 +56,7 @@ describe GraphQL::Query do
   let(:result) { query.result }
 
   describe "#logger" do
-    it "looks up the logger once, on first use, with the original context" do
+    it "looks up the logger once, on first use, with the query context" do
       calls = []
       logger = Logger.new(IO::NULL)
       context = { logger: logger }
@@ -72,7 +72,7 @@ describe GraphQL::Query do
       assert_same logger, query.context.logger
       assert_same logger, query.logger
       assert_equal 1, calls.size
-      assert_same context, calls.first
+      assert_same query.context, calls.first
     end
 
     it "silences the logger when context[:logger] is false" do

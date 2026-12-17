@@ -285,9 +285,6 @@ module GraphQL
 
       @result_values = nil
       @executed = false
-
-      # Schema.logger_for receives the original argument, including nil.
-      @logger_context = context
     end
 
     # If a document was provided to `GraphQL::Schema#execute` instead of the raw query string, we will need to get it from the document
@@ -589,7 +586,7 @@ module GraphQL
     #   logger() -> Logger
     def logger
       return @logger if defined?(@logger)
-      @logger = @schema.logger_for(@logger_context)
+      @logger = @schema.logger_for(context)
     end
 
     private
