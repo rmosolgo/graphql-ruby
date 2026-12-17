@@ -1271,6 +1271,110 @@ SCHEMA
       end
       assert_equal 'Specified query type "Foo" not found in document.', err.message
     end
+
+    it 'Rejects a type that is defined more than once' do
+      definitions = {
+        "object type" => "type Thing { str: String }",
+        "interface" => "interface Thing { str: String }",
+        "union" => "union Thing = Query",
+        "enum" => "enum Thing { A B }",
+        "scalar" => "scalar Thing",
+        "input object" => "input Thing { str: String }",
+      }
+
+      definitions.each do |kind, definition|
+        schema = <<-SCHEMA
+type Query {
+  str: String
+}
+
+#{definition}
+
+#{definition}
+SCHEMA
+
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError, kind) do
+          GraphQL::Schema.from_definition(schema)
+        end
+        assert_equal 'Type "Thing" is defined more than once in the document (at 5:1 and 7:1). Remove or rename one of the definitions.', err.message, kind
+      end
+    end
+
+    it 'Rejects a type that is defined more than once with different kinds' do
+      schema = <<-SCHEMA
+type Query {
+  str: String
+}
+
+type Thing {
+  str: String
+}
+
+input Thing {
+  str: String
+}
+SCHEMA
+
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(schema)
+      end
+      assert_equal 'Type "Thing" is defined more than once in the document (at 5:1 and 9:1). Remove or rename one of the definitions.', err.message
+    end
+
+    it 'Rejects a directive that is defined more than once' do
+      schema = <<-SCHEMA
+directive @thing on FIELD_DEFINITION
+
+directive @thing on OBJECT
+
+type Query {
+  str: String
+}
+SCHEMA
+
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(schema)
+      end
+      assert_equal 'Directive "@thing" is defined more than once in the document (at 1:1 and 3:1). Remove or rename one of the definitions.', err.message
+    end
+
+    it 'Rejects duplicates in a document without source positions' do
+      document = GraphQL::Language::Nodes::Document.new(definitions: [
+        GraphQL::Language::Nodes::ObjectTypeDefinition.new(name: "Query"),
+        GraphQL::Language::Nodes::ObjectTypeDefinition.new(name: "Query"),
+      ])
+
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema::BuildFromDefinition.from_document(GraphQL::Schema, document, default_resolve: nil)
+      end
+      assert_equal 'Type "Query" is defined more than once in the document. Remove or rename one of the definitions.', err.message
+    end
+
+    it 'Allows extensions, and types and directives that share a name' do
+      schema = <<-SCHEMA
+directive @thing on FIELD_DEFINITION
+
+type Query {
+  thing: thing
+}
+
+type thing {
+  str: String
+}
+
+extend type thing {
+  int: Int
+}
+
+extend type thing {
+  float: Float
+}
+SCHEMA
+
+      built_schema = GraphQL::Schema.from_definition(schema)
+      assert_equal ["str", "int", "float"], built_schema.get_type("thing").fields.keys
+      assert_includes built_schema.directives.keys, "thing"
+    end
   end
 
   describe "executable schema with resolver maps" do
