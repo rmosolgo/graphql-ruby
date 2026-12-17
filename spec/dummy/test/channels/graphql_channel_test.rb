@@ -50,20 +50,12 @@ class GraphqlChannelTest < ActionCable::Channel::TestCase
   class GraphqlTestConnection < ActionCable::Connection::Base
     public :handle_close, :socket
   end
-  class GraphqlTestSocket < ActionCable::Connection::TestSocket
-    def transmit(msg)
-      intercepted_messages << msg
-      super
-    end
-
-    def intercepted_messages
-      @intercepted_messages ||= []
-    end
-  end
 
   test "it subscribes and unsubscribes" do
     run_in_eventmachine do
-      socket = GraphqlTestSocket.new(GraphqlTestSocket.build_request("/graphql"))
+      socket = ActionCable::Connection::TestSocket.new(
+        ActionCable::Connection::TestSocket.build_request("/graphql")
+      )
 
       connection = GraphqlTestConnection.new(@server, socket)
       connection.connect if connection.respond_to?(:connect)
@@ -104,7 +96,7 @@ class GraphqlChannelTest < ActionCable::Channel::TestCase
         {identifier: "{\"channel\": \"GraphqlChannel\"}", message: {"more" => false}},
       ]
 
-      assert_equal expected_data, @connection.socket.intercepted_messages
+      assert_equal expected_data.as_json, @connection.socket.transmissions
     end
   end
 
