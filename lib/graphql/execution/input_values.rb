@@ -124,8 +124,6 @@ module GraphQL
           else
             field_defn
           end
-          ps = field_resolve_step.pending_steps ||= []
-
           if argument_definition.type.list?
             results = Array.new(arg_value.size, nil)
             argument_values[argument_key] = results
@@ -138,7 +136,7 @@ module GraphQL
                 arguments: results,
                 argument_key: idx,
               )
-              ps.push(loads_step)
+              field_resolve_step.add_pending_step(loads_step)
               field_resolve_step.runner.add_step(loads_step)
             end
           else
@@ -150,7 +148,7 @@ module GraphQL
               arguments: argument_values,
               argument_key: argument_key,
             )
-            ps.push(loads_step)
+            field_resolve_step.add_pending_step(loads_step)
             field_resolve_step.runner.add_step(loads_step)
           end
         else
