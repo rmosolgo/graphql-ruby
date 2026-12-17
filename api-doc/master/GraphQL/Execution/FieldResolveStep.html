@@ -872,7 +872,7 @@
               <div class="method-heading">
                 <a href="#method-i-add_graphql_error" title="Link to this method">
                   <span class="method-name">add_graphql_error</span>
-                  <span class="method-args">(result, key, err, return_type: @field_definition.type)</span>
+                  <span class="method-args">(result, key, err, return_type: @field_definition.type, is_from_array: false)</span>
                 </a>
               </div>
 
@@ -892,7 +892,7 @@
 
           <div class="method-source-code" id="add_graphql_error-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 127</span>
-<span class="ruby-keyword">def</span> <span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-identifier">result</span>, <span class="ruby-identifier">key</span>, <span class="ruby-identifier">err</span>, <span class="ruby-value">return_type:</span> <span class="ruby-ivar">@field_definition</span>.<span class="ruby-identifier">type</span>)
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-identifier">result</span>, <span class="ruby-identifier">key</span>, <span class="ruby-identifier">err</span>, <span class="ruby-value">return_type:</span> <span class="ruby-ivar">@field_definition</span>.<span class="ruby-identifier">type</span>, <span class="ruby-value">is_from_array:</span> <span class="ruby-keyword">false</span>)
   <span class="ruby-identifier">err</span>.<span class="ruby-identifier">path</span> = <span class="ruby-identifier">path</span>
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">err</span>.<span class="ruby-identifier">ast_node</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-identifier">err</span>.<span class="ruby-identifier">ast_nodes</span> = <span class="ruby-identifier">ast_nodes</span>
@@ -901,7 +901,9 @@
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">err</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Skip</span>)
     <span class="ruby-identifier">field_type</span> = <span class="ruby-identifier">return_type</span>
     <span class="ruby-identifier">should_propagate_null</span> = <span class="ruby-identifier">field_type</span>.<span class="ruby-identifier">non_null?</span> <span class="ruby-comment">#: bool</span>
-    <span class="ruby-keyword">while</span> (<span class="ruby-identifier">should_propagate_null</span> <span class="ruby-operator">==</span> <span class="ruby-keyword">false</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">field_type</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">wraps?</span>)
+    <span class="ruby-comment"># An error on the field itself only depends on the field&#39;s own nullability.</span>
+    <span class="ruby-comment"># Only an error on a list item looks through the list&#39;s wrappers for a non-null item type.</span>
+    <span class="ruby-keyword">while</span> (<span class="ruby-identifier">is_from_array</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">should_propagate_null</span> <span class="ruby-operator">==</span> <span class="ruby-keyword">false</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">field_type</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">wraps?</span>)
       <span class="ruby-identifier">field_type</span> = <span class="ruby-identifier">field_type</span>.<span class="ruby-identifier">of_type</span>
       <span class="ruby-identifier">should_propagate_null</span> = <span class="ruby-identifier">field_type</span>.<span class="ruby-identifier">non_null?</span>
     <span class="ruby-keyword">end</span>
@@ -957,7 +959,7 @@
 
 
           <div class="method-source-code" id="add_non_null_error-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 508</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 510</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_non_null_error</span>(<span class="ruby-identifier">is_from_array</span>, <span class="ruby-value">return_type:</span> <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">is_from_array</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">return_type</span>
     <span class="ruby-identifier">list_type</span> = <span class="ruby-ivar">@field_definition</span>.<span class="ruby-identifier">type</span>
@@ -1068,7 +1070,7 @@
 
 
           <div class="method-source-code" id="any_lazy_results-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 282</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 284</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">any_lazy_results?</span>
   <span class="ruby-identifier">lazies</span> = <span class="ruby-keyword">false</span> <span class="ruby-comment">#: bool</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@runner</span>.<span class="ruby-identifier">resolves_lazies</span> <span class="ruby-comment"># TODO extract this</span>
@@ -1193,7 +1195,7 @@
 
 
           <div class="method-source-code" id="arguments_without_loads-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 208</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 210</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">arguments_without_loads</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@arguments_without_loads</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-ivar">@arguments_without_loads</span>, <span class="ruby-identifier">_errors</span> = <span class="ruby-ivar">@selections_step</span>.<span class="ruby-identifier">query</span>.<span class="ruby-identifier">input_values</span>.<span class="ruby-identifier">argument_values</span>(<span class="ruby-ivar">@field_definition</span>, <span class="ruby-identifier">ast_node</span>.<span class="ruby-identifier">arguments</span>, <span class="ruby-keyword">nil</span>)
@@ -1296,7 +1298,7 @@
 
 
           <div class="method-source-code" id="authorized_finished-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 501</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 503</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">authorized_finished</span>(<span class="ruby-identifier">step</span>)
   <span class="ruby-ivar">@pending_steps</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">step</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@enqueued_authorization</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@pending_steps</span>.<span class="ruby-identifier">size</span> <span class="ruby-operator">==</span> <span class="ruby-value">0</span>
@@ -1349,7 +1351,7 @@
 
 
           <div class="method-source-code" id="build_arguments-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 188</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 190</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">build_arguments</span>
   <span class="ruby-identifier">query</span> = <span class="ruby-ivar">@selections_step</span>.<span class="ruby-identifier">query</span>
   <span class="ruby-identifier">field_name</span> = <span class="ruby-ivar">@ast_node</span>.<span class="ruby-identifier">name</span>
@@ -1414,7 +1416,7 @@
 
 
           <div class="method-source-code" id="build_errors_result-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 176</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 178</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">build_errors_result</span>(<span class="ruby-identifier">errors</span>, <span class="ruby-identifier">single_error</span>)
   <span class="ruby-identifier">first_error</span> = <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">single_error</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">pop</span>
   <span class="ruby-ivar">@field_results</span> = [<span class="ruby-identifier">first_error</span>]
@@ -1472,7 +1474,7 @@
 
 
           <div class="method-source-code" id="build_leaf_result-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 410</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 412</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">build_leaf_result</span>(<span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">result_key</span>, <span class="ruby-identifier">field_result</span>, <span class="ruby-identifier">return_type</span>, <span class="ruby-identifier">ctx</span>, <span class="ruby-identifier">is_from_array</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">field_result</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-keyword">if</span> <span class="ruby-identifier">return_type</span>.<span class="ruby-identifier">non_null?</span>
@@ -1482,7 +1484,7 @@
     <span class="ruby-keyword">end</span>
   <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">field_result</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Finalizer</span>)
     <span class="ruby-keyword">if</span> <span class="ruby-identifier">field_result</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RuntimeError</span>)
-      <span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">result_key</span>, <span class="ruby-identifier">field_result</span>, <span class="ruby-value">return_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">return_type</span>)
+      <span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">result_key</span>, <span class="ruby-identifier">field_result</span>, <span class="ruby-value">return_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">return_type</span>, <span class="ruby-value">is_from_array</span><span class="ruby-value">:</span> <span class="ruby-identifier">is_from_array</span>)
     <span class="ruby-keyword">else</span>
       <span class="ruby-identifier">field_result</span>.<span class="ruby-identifier">path</span> = <span class="ruby-identifier">path</span>
       <span class="ruby-ivar">@runner</span>.<span class="ruby-identifier">add_finalizer</span>(<span class="ruby-identifier">ctx</span>.<span class="ruby-identifier">query</span>, <span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">key</span>, <span class="ruby-identifier">field_result</span>)
@@ -1548,7 +1550,7 @@
 
 
           <div class="method-source-code" id="build_results-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 351</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 353</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">build_results</span>
   <span class="ruby-identifier">return_type</span> = <span class="ruby-ivar">@field_definition</span>.<span class="ruby-identifier">type</span>
   <span class="ruby-identifier">return_result_type</span> = <span class="ruby-identifier">return_type</span>.<span class="ruby-identifier">unwrap</span>
@@ -1724,7 +1726,7 @@
 
 
           <div class="method-source-code" id="enqueue_next_steps-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 440</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 442</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">enqueue_next_steps</span>
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@all_next_results</span>.<span class="ruby-identifier">empty?</span>
     <span class="ruby-ivar">@all_next_objects</span>.<span class="ruby-identifier">compact!</span>
@@ -1831,7 +1833,7 @@
 
 
           <div class="method-source-code" id="execute_field-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 215</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 217</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">execute_field</span>
   <span class="ruby-identifier">objects</span> = <span class="ruby-ivar">@selections_step</span>.<span class="ruby-identifier">objects</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@arguments</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RuntimeError</span>)
@@ -1944,7 +1946,7 @@
 
 
           <div class="method-source-code" id="finish_extensions-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 304</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 306</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">finish_extensions</span>
   <span class="ruby-identifier">ctx</span> = <span class="ruby-ivar">@selections_step</span>.<span class="ruby-identifier">query</span>.<span class="ruby-identifier">context</span>
   <span class="ruby-identifier">memos</span> = <span class="ruby-ivar">@extended</span>.<span class="ruby-identifier">memos</span> <span class="ruby-operator">||</span> <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_HASH</span>
@@ -2037,7 +2039,7 @@
 
 
           <div class="method-source-code" id="finish_leaf_result-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 403</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 405</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">finish_leaf_result</span>(<span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">key</span>, <span class="ruby-identifier">field_result</span>, <span class="ruby-identifier">return_type</span>, <span class="ruby-identifier">ctx</span>)
   <span class="ruby-identifier">final_field_result</span> = <span class="ruby-identifier">build_leaf_result</span>(<span class="ruby-identifier">result_h</span>, <span class="ruby-identifier">key</span>, <span class="ruby-identifier">field_result</span>, <span class="ruby-identifier">return_type</span>, <span class="ruby-identifier">ctx</span>, <span class="ruby-keyword">false</span>)
 
@@ -2140,7 +2142,7 @@
 
 
           <div class="method-source-code" id="propagate_nulls-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 147</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 149</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">propagate_nulls</span>
   <span class="ruby-identifier">propagating_null</span> = <span class="ruby-keyword">true</span> <span class="ruby-comment">#: bool</span>
   <span class="ruby-identifier">highest_nulled_depth</span> = <span class="ruby-identifier">path</span>.<span class="ruby-identifier">size</span>
@@ -2215,7 +2217,7 @@
 
 
           <div class="method-source-code" id="set_current_field-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 523</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/field_resolve_step.rb, line 525</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">set_current_field</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-ivar">@field_definition</span>)
   <span class="ruby-constant">Fiber</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_current_field</span>] = <span class="ruby-identifier">new_value</span>
 <span class="ruby-keyword">end</span></pre>

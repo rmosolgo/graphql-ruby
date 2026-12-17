@@ -623,7 +623,7 @@
           <div class="method-source-code" id="add_field_error-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 84</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_field_error</span>(<span class="ruby-identifier">err</span>)
-  <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-ivar">@graphql_result</span>, <span class="ruby-ivar">@key</span>, <span class="ruby-identifier">err</span>)
+  <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-ivar">@graphql_result</span>, <span class="ruby-ivar">@key</span>, <span class="ruby-identifier">err</span>, <span class="ruby-value">is_from_array</span><span class="ruby-value">:</span> <span class="ruby-ivar">@is_from_array</span>)
 <span class="ruby-keyword">end</span></pre>
           </div>
 
