@@ -843,6 +843,31 @@ class ExecutionFinalizeTest < Minitest::Test
     assert_equal expected, exec_test(schema, "{ test { opt { id } } }", source)
   end
 
+  def test_ignores_selections_skipped_by_directives
+    schema = "type Query { reqField: [String]! }"
+    expected = {
+      "data" => nil,
+      "errors" => [{
+        "message" => "Cannot return null for non-nullable field Query.reqField",
+        "path" => ["reqField"],
+        "locations" => [{ "line" => 1, "column" => 28 }],
+      }],
+    }
+    assert_equal expected, exec_test(schema, "{ reqField @skip(if: true) reqField }", { "reqField" => nil })
+
+    schema = "type Test { req: String! } type Query { test: [Test!]! }"
+    source = { "test" => [{ "req" => GraphQL::ExecutionError.new("boom") }] }
+    expected = {
+      "data" => nil,
+      "errors" => [{
+        "message" => "boom",
+        "path" => ["test", 0, "req"],
+        "locations" => [{ "line" => 1, "column" => 50 }],
+      }],
+    }
+    assert_equal expected, exec_test(schema, "{ test @include(if: false) { __typename } test { req __typename } }", source)
+  end
+
   def test_formats_errors_with_extensions
     schema = "type Query { test: String! }"
     source = {

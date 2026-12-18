@@ -119,6 +119,8 @@ module GraphQL
         new_invalid_null = false #: bool
 
         ast_selections.each do |ast_selection|
+          next if !@runner.directives_include?(@query, ast_selection)
+
           case ast_selection
           when Language::Nodes::Field
             key = ast_selection.alias || ast_selection.name
