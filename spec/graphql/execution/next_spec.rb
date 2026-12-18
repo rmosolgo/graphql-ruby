@@ -805,6 +805,12 @@ describe "Next Execution" do
       def self.boom(_ctx)
         "unreachable"
       end
+
+      field :static_error, String, null: false, resolve_static: true
+
+      def self.static_error(_ctx)
+        raise GraphQL::ExecutionError, "static"
+      end
     end
 
     class Query < GraphQL::Schema::Object
@@ -826,7 +832,7 @@ describe "Next Execution" do
   end
 
   it "reports a field step error for every object in a list" do
-    { "label" => 'label(otherId: "missing")', "boom" => "boom" }.each do |key, selection|
+    { "label" => 'label(otherId: "missing")', "boom" => "boom", "staticError" => "staticError" }.each do |key, selection|
       result = NextListFieldStepErrorSchema.execute_next("{ things { #{selection} } }").to_h
       assert_equal({ "things" => [nil, nil] }, result["data"], key)
       assert_equal [["things", 0, key], ["things", 1, key]], result["errors"].map { |e| e["path"] }, key

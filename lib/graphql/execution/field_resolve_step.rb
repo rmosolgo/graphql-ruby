@@ -834,7 +834,7 @@ module GraphQL
               static_err
             end
           end
-          Array.new(objects.size, result)
+          result.is_a?(GraphQL::ExecutionError) ? error_instance_array(objects.size, result) : Array.new(objects.size, result)
         when :resolve_each
           objects.map do |o|
             passed_in_obj = dyn_ins ? o.object : o
