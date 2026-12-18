@@ -22,6 +22,36 @@ describe GraphQL::Pagination::Connection do
     assert_equal "cursor:1", connection.range_add_edge(1).cursor
   end
 
+  it "looks up the schema's cursor encoder once for all the cursors of a connection" do
+    lookups = 0
+    encoder = Module.new do
+      def self.encode(text, nonce: false)
+        "<#{text}>"
+      end
+
+      def self.decode(text, nonce: false)
+        text[1..-2]
+      end
+    end
+    schema = Class.new(GraphQL::Schema) do
+      define_singleton_method(:cursor_encoder) do |new_encoder = nil|
+        lookups += 1
+        encoder
+      end
+    end
+    context = GraphQL::Query.new(schema, "{ __typename }").context
+    connection = GraphQL::Pagination::ArrayConnection.new([:a, :b, :c, :d], context: context, after: "<1>")
+
+    assert_equal ["<2>", "<3>", "<4>"], connection.edges.map(&:cursor)
+    assert_equal ["<2>", "<4>"], [connection.start_cursor, connection.end_cursor]
+    assert_equal 1, lookups
+
+    # Another context may belong to another schema, so the encoder is looked up again:
+    connection.context = GraphQL::Query.new(schema, "{ __typename }").context
+    assert_equal "<3>", connection.cursor_for(:c)
+    assert_equal 2, lookups
+  end
+
   it "assigns page positions through the custom edge accessor" do
     edge_class = Class.new(GraphQL::Pagination::Connection::Edge) do
       attr_reader :assigned_position
