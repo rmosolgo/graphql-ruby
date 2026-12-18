@@ -19,10 +19,12 @@ module GraphQL
       class LazyMethodMap # :nodoc:
         def initialize(use_concurrent: defined?(Concurrent::Map))
           @storage = use_concurrent ? Concurrent::Map.new : ConcurrentishMap.new
+          @registered_classes = use_concurrent ? Concurrent::Map.new : ConcurrentishMap.new
         end
 
         def initialize_copy(other)
           @storage = other.storage.dup
+          @registered_classes = other.registered_classes.dup
         end
 
         # **Parameters**
@@ -33,7 +35,21 @@ module GraphQL
         # :call-seq:
         #   set(Class lazy_class, Symbol lazy_value_method)
         def set(lazy_class, lazy_value_method)
+          @registered_classes[lazy_class] = true
           @storage[lazy_class] = lazy_value_method
+        end
+
+        # `@storage` also remembers the result of {#get} for every class it was asked about,
+        # so its size keeps growing while queries run. This only counts the classes passed to {#set}.
+        #
+        # **Returns**
+        #
+        # - `Integer` — The number of classes which were registered with [set](rdoc-ref:#set)
+        #
+        # :call-seq:
+        #   registered_size() -> Integer
+        def registered_size
+          @registered_classes.size
         end
 
         # **Parameters**
@@ -56,7 +72,7 @@ module GraphQL
 
         protected
 
-        attr_reader :storage
+        attr_reader :storage, :registered_classes
 
         private
 
@@ -72,7 +88,11 @@ module GraphQL
           extend Forwardable
           # Technically this should be under the mutex too,
           # but I know it's only used when the lock is already acquired.
-          def_delegators :@storage, :each_pair, :size
+          def_delegators :@storage, :each_pair
+
+          def size
+            @semaphore.synchronize { @storage.size }
+          end
 
           def initialize
             @semaphore = Mutex.new
