@@ -623,7 +623,11 @@
           <div class="method-source-code" id="add_field_error-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 84</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">add_field_error</span>(<span class="ruby-identifier">err</span>)
-  <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-ivar">@graphql_result</span>, <span class="ruby-ivar">@key</span>, <span class="ruby-identifier">err</span>, <span class="ruby-value">is_from_array</span><span class="ruby-value">:</span> <span class="ruby-ivar">@is_from_array</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@is_from_array</span>
+    <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-ivar">@graphql_result</span>, <span class="ruby-ivar">@key</span>, <span class="ruby-identifier">err</span>, <span class="ruby-value">return_type</span><span class="ruby-value">:</span> <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">static_type</span>, <span class="ruby-value">is_from_array</span><span class="ruby-value">:</span> <span class="ruby-keyword">true</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">add_graphql_error</span>(<span class="ruby-ivar">@graphql_result</span>, <span class="ruby-ivar">@key</span>, <span class="ruby-identifier">err</span>)
+  <span class="ruby-keyword">end</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -671,7 +675,7 @@
 
 
           <div class="method-source-code" id="authorize-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 88</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 92</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">authorize</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">was_scoped</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@resolved_type</span>.<span class="ruby-identifier">reauthorize_scoped_objects</span>
     <span class="ruby-ivar">@authorized_value</span> = <span class="ruby-ivar">@object</span>
@@ -820,7 +824,7 @@
 
 
           <div class="method-source-code" id="create_result-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 113</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/prepare_object_step.rb, line 117</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">create_result</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@execution_error</span>
     <span class="ruby-comment"># `.authorized?` raised (or its lazy value raised) an error other than UnauthorizedError:</span>

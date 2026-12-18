@@ -395,6 +395,8 @@
 
         <li ><a href="#method-i-authorized-3F">authorized?</a></li>
 
+        <li class="calls-super" ><a href="#method-i-authorizes-3F">authorizes?</a></li>
+
         <li ><a href="#method-i-default_broadcastable">default_broadcastable</a></li>
 
         <li ><a href="#method-i-default_broadcastable-3F">default_broadcastable?</a></li>
@@ -534,7 +536,7 @@
 
 
           <div class="method-source-code" id="authorized-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 80</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 82</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">authorized?</span>(<span class="ruby-identifier">obj</span>, <span class="ruby-identifier">ctx</span>)
   <span class="ruby-keyword">true</span>
 <span class="ruby-keyword">end</span></pre>
@@ -547,6 +549,65 @@
 
           
 
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="authorizes?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-authorizes-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-authorizes-3F" title="Link to this method">
+                  <span class="method-name">authorizes?</span>
+                  <span class="method-args">(ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="authorizes-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 87</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">authorizes?</span>(<span class="ruby-identifier">ctx</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">method</span>(<span class="ruby-value">:</span><span class="ruby-value">authorized?</span>).<span class="ruby-identifier">owner</span> <span class="ruby-operator">==</span> <span class="ruby-constant">EdgeBehaviors</span><span class="ruby-operator">::</span><span class="ruby-constant">ClassMethods</span>
+    <span class="ruby-keyword">false</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><code>authorized?</code> above always returns <code>true</code>, so it only needs to be called when a class overrides it.</p>
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
 
         </div>
 
@@ -584,7 +645,7 @@
 
 
           <div class="method-source-code" id="default_broadcastable-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 47</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 49</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">default_broadcastable</span>(<span class="ruby-identifier">new_value</span>)
   <span class="ruby-ivar">@default_broadcastable</span> = <span class="ruby-identifier">new_value</span>
 <span class="ruby-keyword">end</span></pre>
@@ -634,7 +695,7 @@
 
 
           <div class="method-source-code" id="default_broadcastable-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 43</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 45</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">default_broadcastable?</span>
   <span class="ruby-ivar">@default_broadcastable</span>
 <span class="ruby-keyword">end</span></pre>
@@ -684,7 +745,7 @@
 
 
           <div class="method-source-code" id="default_relay-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 39</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 41</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">default_relay?</span>
   <span class="ruby-keyword">true</span>
 <span class="ruby-keyword">end</span></pre>
@@ -734,7 +795,7 @@
 
 
           <div class="method-source-code" id="inherited-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 32</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 34</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">inherited</span>(<span class="ruby-identifier">child_class</span>)
   <span class="ruby-keyword">super</span>
   <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">node_type</span> = <span class="ruby-keyword">nil</span>
@@ -792,7 +853,7 @@
 
 
           <div class="method-source-code" id="node_nullable-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 90</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 101</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">node_nullable</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-ivar">@node_nullable</span> <span class="ruby-operator">!=</span> <span class="ruby-keyword">nil</span> <span class="ruby-operator">?</span> <span class="ruby-ivar">@node_nullable</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">node_nullable</span>
@@ -849,7 +910,7 @@
 
 
           <div class="method-source-code" id="node_type-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 61</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 63</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">node_type</span>(<span class="ruby-identifier">node_type</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-value">null:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">node_nullable</span>, <span class="ruby-value">field_options:</span> <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">node_type</span>
     <span class="ruby-ivar">@node_type</span> = <span class="ruby-identifier">node_type</span>
@@ -923,7 +984,7 @@
 
 
           <div class="method-source-code" id="visible-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 84</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/edge_behaviors.rb, line 95</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">ctx</span>)
   <span class="ruby-identifier">node_type</span>.<span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">ctx</span>)
 <span class="ruby-keyword">end</span></pre>
