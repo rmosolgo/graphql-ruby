@@ -8,6 +8,8 @@ module GraphQL
     # Static validation uses [value_from_ast](rdoc-ref:#value_from_ast) to check literal values,
     # and the runtime uses it to coerce them.
     class InputValues
+      ARGUMENT_NODES_INDEX_THRESHOLD = 32
+
       def initialize(query)
         @query = query
         @schema = query.schema
@@ -29,12 +31,21 @@ module GraphQL
           return [EmptyObjects::EMPTY_HASH, nil]
         end
         errors = nil #: untyped
+        argument_nodes_by_name = if argument_nodes.length >= ARGUMENT_NODES_INDEX_THRESHOLD
+          argument_nodes.each_with_object({}) do |arg_node, index|
+            index[arg_node.name] ||= arg_node
+          end
+        end
         argument_values = {}
 
         arg_defns.each do |argument_definition|
           arg_ruby_key = argument_definition.keyword
           arg_graphql_key = argument_definition.graphql_name
-          arg_node = argument_nodes.find { |a| a.name == arg_graphql_key }
+          arg_node = if argument_nodes_by_name
+            argument_nodes_by_name[arg_graphql_key]
+          else
+            argument_nodes.find { |a| a.name == arg_graphql_key }
+          end
           if arg_node.nil? || (arg_node.value.is_a?(Language::Nodes::VariableIdentifier) && !variable_values.key?(arg_node.value.name))
             if argument_definition.default_value?
               arg_value = value_from_ast(argument_definition.default_value, argument_definition.type)
@@ -127,14 +138,13 @@ module GraphQL
           if argument_definition.type.list?
             results = Array.new(arg_value.size, nil)
             argument_values[argument_key] = results
-            arg_value.each_with_index do |inner_v, idx|
-              loads_step = LoadArgumentStep.new(
+            if !arg_value.empty?
+              loads_step = LoadArgumentsStep.new(
                 field_resolve_step: field_resolve_step,
                 load_receiver: load_receiver,
-                argument_value: inner_v,
+                argument_values: arg_value,
                 argument_definition: argument_definition,
                 arguments: results,
-                argument_key: idx,
               )
               field_resolve_step.add_pending_step(loads_step)
               field_resolve_step.runner.add_step(loads_step)
