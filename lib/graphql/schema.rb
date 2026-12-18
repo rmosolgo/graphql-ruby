@@ -1778,13 +1778,8 @@ module GraphQL
       end
 
       def resolves_lazies?
-        lazy_method_count = 0
-        lazy_methods.each do |k, v|
-          if !v.nil?
-            lazy_method_count += 1
-          end
-        end
-        lazy_method_count > 2
+        # `GraphQL::Execution::Lazy` and `GraphQL::Dataloader::Request` are always registered.
+        lazy_methods.registered_size > 2
       end
 
       def instrument(instrument_step, instrumenter, options = {})
