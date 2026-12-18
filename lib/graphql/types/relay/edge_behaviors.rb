@@ -28,6 +28,8 @@ module GraphQL
           @object.node
         end
 
+        #--
+        # @requires_ancestor: Kernel
         module ClassMethods
           def inherited(child_class)
             super
@@ -79,6 +81,15 @@ module GraphQL
 
           def authorized?(obj, ctx)
             true
+          end
+
+          # `authorized?` above always returns `true`, so it only needs to be called when a class overrides it.
+          def authorizes?(ctx)
+            if method(:authorized?).owner == EdgeBehaviors::ClassMethods
+              false
+            else
+              super
+            end
           end
 
           def visible?(ctx)
