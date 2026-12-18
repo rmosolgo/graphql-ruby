@@ -144,6 +144,7 @@ module GraphQL
           return nil
         end
 
+        problems_count = result.problems&.size || 0
         coerced_obj = {}
         value.each do |argument_name, argument_value|
           path.push(argument_name)
@@ -184,7 +185,40 @@ module GraphQL
           end
         end
 
+        if problems_count == (result.problems&.size || 0) && custom_input_object_validation?(type)
+          validate_custom_input_object(value, type, path, result)
+        end
+
         coerced_obj
+      end
+
+      # Before 2.6.15, input object variables were checked with `validate_non_null_input`,
+      # so classes could override it to add their own checks. Keep calling those overrides.
+      def custom_input_object_validation?(type)
+        @custom_input_object_validation ||= {}
+        @custom_input_object_validation.fetch(type) do
+          @custom_input_object_validation[type] = type.method(:validate_non_null_input).owner != GraphQL::Schema::InputObject.singleton_class
+        end
+      end
+
+      def validate_custom_input_object(value, type, path, result)
+        custom_result = begin
+          type.validate_non_null_input(value, @context)
+        rescue GraphQL::ExecutionError => err
+          result.add_problem(err.message, path.dup)
+          return
+        end
+
+        if custom_result && !custom_result.valid?
+          problems = custom_result.problems
+          if problems.nil? || problems.empty?
+            result.add_problem("Could not coerce value #{GraphQL::Language.serialize(value)} to #{type.graphql_name}", path.dup)
+          else
+            problems.each do |problem|
+              result.add_problem(problem["explanation"], [*path, *problem["path"]], message: problem["message"], extensions: problem["extensions"])
+            end
+          end
+        end
       end
 
       def coerce_enum_value(value, type, path, result)
