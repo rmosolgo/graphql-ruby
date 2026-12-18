@@ -27,6 +27,8 @@ module GraphQL
           add_page_info_field(child_class)
         end
 
+        #--
+        # @requires_ancestor: Kernel
         module ClassMethods
           def inherited(child_class)
             super
@@ -132,6 +134,15 @@ module GraphQL
 
           def authorized?(obj, ctx)
             true # Let nodes be filtered out
+          end
+
+          # `authorized?` above always returns `true`, so it only needs to be called when a class overrides it.
+          def authorizes?(ctx)
+            if method(:authorized?).owner == ConnectionBehaviors::ClassMethods
+              false
+            else
+              super
+            end
           end
 
           def visible?(ctx)
