@@ -43,8 +43,10 @@ describe "Next Execution object authorization" do
     class Query < GraphQL::Schema::Object
       field :documents, [Document, null: true], hash_key: :documents
       field :non_null_documents, [Document], hash_key: :documents
+      field :non_null_nullable_documents, [Document, null: true], null: false, hash_key: :documents
       field :document, Document, null: false, hash_key: :document
       field :folder, Folder, hash_key: :folder
+      field :greeting, String, null: false, hash_key: :greeting
     end
 
     query Query
@@ -66,6 +68,7 @@ describe "Next Execution object authorization" do
     documents: [{ title: "public" }, { title: "SECRET", private: true }],
     document: { title: "SECRET", private: true },
     folder: { document: { title: "SECRET", private: true } },
+    greeting: "hello",
   }.freeze
 
   MODES = %i[
@@ -114,6 +117,32 @@ describe "Next Execution object authorization" do
       assert_equal [{ "title" => "public" }, nil], next_result["data"]["documents"]
       assert_equal 1, next_result["errors"].size
     end
+  end
+
+  it "propagates unauthorized object errors using the list element type" do
+    queries = [
+      "{ nonNullNullableDocuments { title } greeting }",
+      "{ nonNullDocuments { title } greeting }",
+    ]
+
+    queries.each do |query_str|
+      legacy, next_result = run_both(query_str, { mode: :return_false, raise_from_hook: true })
+      assert_equal legacy, next_result, "#{query_str} should match the legacy runtime"
+    end
+
+    _legacy, next_result = run_both(
+      "{ nonNullNullableDocuments { title } greeting }",
+      { mode: :return_false, raise_from_hook: true }
+    )
+    assert_equal [ { "title" => "public" }, nil ], next_result["data"]["nonNullNullableDocuments"]
+    assert_equal "hello", next_result["data"]["greeting"]
+
+    _legacy, next_result = run_both(
+      "{ nonNullDocuments { title } greeting }",
+      { mode: :return_false, raise_from_hook: true }
+    )
+    assert_nil next_result["data"]["nonNullDocuments"]
+    assert_equal "hello", next_result["data"]["greeting"]
   end
 
   it "reports errors raised by unauthorized_object, including on non-null fields" do
