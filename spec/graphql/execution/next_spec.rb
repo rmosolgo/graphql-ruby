@@ -777,6 +777,51 @@ describe "Next Execution" do
     assert_equal [["brokenList"], ["other"], ["brokenThings"], ["unauthorizedList"]], result["errors"].map { |e| e["path"] }
   end
 
+  class NextListFieldStepErrorSchema < GraphQL::Schema
+    class Thing < GraphQL::Schema::Object
+      field :label, String, null: false, resolve_static: true do
+        argument :other_id, ID, loads: Thing, as: :other
+      end
+
+      def self.label(_ctx, other:)
+        other.to_s
+      end
+
+      field :sum, Integer, resolve_static: true do
+        argument :a, Integer, prepare: ->(_value, _ctx) { raise GraphQL::ExecutionError, "bad a" }
+        argument :b, Integer, prepare: ->(_value, _ctx) { raise GraphQL::ExecutionError, "bad b" }
+      end
+    end
+
+    class Query < GraphQL::Schema::Object
+      field :things, [Thing, null: true], null: false, resolve_static: true
+
+      def self.things(_ctx)
+        [{}, {}]
+      end
+    end
+
+    query(Query)
+    use GraphQL::Execution::Next
+
+    def self.object_from_id(_id, _ctx)
+      nil
+    end
+  end
+
+  it "reports a field step error for every object in a list" do
+    { "label" => 'label(otherId: "missing")' }.each do |key, selection|
+      result = NextListFieldStepErrorSchema.execute_next("{ things { #{selection} } }").to_h
+      assert_equal({ "things" => [nil, nil] }, result["data"], key)
+      assert_equal [["things", 0, key], ["things", 1, key]], result["errors"].map { |e| e["path"] }, key
+    end
+  end
+
+  it "reports every argument error for every object in a list" do
+    result = NextListFieldStepErrorSchema.execute_next("{ things { sum(a: 1, b: 2) } }").to_h
+    assert_equal [[0, "bad a"], [0, "bad b"], [1, "bad a"], [1, "bad b"]], result["errors"].map { |e| [e["path"][1], e["message"]] }
+  end
+
   if testing_rails?
     describe "lists of ActiveRecord relations" do
       class NextRelationListSchema < GraphQL::Schema

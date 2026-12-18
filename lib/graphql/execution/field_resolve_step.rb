@@ -177,11 +177,11 @@ module GraphQL
 
       def build_errors_result(errors, single_error)
         first_error = errors.nil? ? single_error : errors.pop
-        @field_results = [first_error]
-        @results = [@selections_step.results.first]
+        @results ||= @selections_step.results
+        @field_results = error_instance_array(@results.size, first_error)
         if errors
           errors.each do |e|
-            add_graphql_error(@results.first, key, e)
+            @results.each { |r| add_graphql_error(r, key, e.dup) }
           end
         end
         build_results
@@ -629,6 +629,8 @@ module GraphQL
       def handle_execute_field_error(err)
         if @field_authorization_objects
           clear_field_authorizations
+          # An error from `authorized?` fails the step for every object, but it's only reported once
+          @results = [@results.first]
         end
         if err.is_a?(GraphQL::ExecutionError)
           build_errors_result(nil, err)
