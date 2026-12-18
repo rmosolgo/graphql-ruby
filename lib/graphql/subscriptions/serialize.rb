@@ -76,8 +76,28 @@ module GraphQL
         end
       end
 
+      # Preserve container boundaries in topics while keeping scalar ID normalization.
+      def self.dump_topic(obj)
+        JSON.generate(topic_value(obj))
+      end
+
       class << self
         private
+
+        def topic_value(obj)
+          case obj
+          when Array
+            obj.map { |item| topic_value(item) }
+          when Hash
+            obj.transform_values { |value| topic_value(value) }
+          when GraphQL::Schema::InputObject
+            topic_value(obj.to_h)
+          when nil
+            nil
+          else
+            dump_recursive(obj).to_s
+          end
+        end
 
         # **Parameters**
         #
