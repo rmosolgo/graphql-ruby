@@ -54,6 +54,7 @@ module GraphQL
           if schema_defns.size > 1
             raise InvalidDocumentError.new('Must provide only one schema definition.')
           end
+          check_for_duplicate_definitions(definitions)
           schema_definition = schema_defns.first #: GraphQL::Language::Nodes::SchemaDefinition?
           types = {}
           directives = schema_superclass.directives.dup
@@ -624,6 +625,59 @@ module GraphQL
             # Implementing an interface copies some of its configuration, so it must be built first
             type_resolver.build_interface_now(interface_name.name)
             type_class.implements(type_resolver.call(interface_name))
+          end
+        end
+
+        # Raise if this document defines the same type or directive name more than once.
+        # (Extensions aren't definitions: a type or schema may be extended any number of times.)
+        #
+        # This runs before anything is built so that a conflicting document doesn't have any side effects.
+        #
+        # :call-seq:
+        #   check_for_duplicate_definitions(definitions) -> void
+        def check_for_duplicate_definitions(definitions)
+          type_definitions = {}
+          directive_definitions = {}
+          definitions.each do |definition|
+            case definition
+            when GraphQL::Language::Nodes::ObjectTypeDefinition,
+              GraphQL::Language::Nodes::InterfaceTypeDefinition,
+              GraphQL::Language::Nodes::UnionTypeDefinition,
+              GraphQL::Language::Nodes::EnumTypeDefinition,
+              GraphQL::Language::Nodes::ScalarTypeDefinition,
+              GraphQL::Language::Nodes::InputObjectTypeDefinition
+              previous_definition = type_definitions[definition.name]
+              type_definitions[definition.name] = definition
+              kind_and_name = "Type \"#{definition.name}\""
+            when GraphQL::Language::Nodes::DirectiveDefinition
+              previous_definition = directive_definitions[definition.name]
+              directive_definitions[definition.name] = definition
+              kind_and_name = "Directive \"@#{definition.name}\""
+            else
+              # Schema definitions, extensions and executable definitions don't define a type or directive name
+              next
+            end
+
+            if previous_definition
+              first_location = node_location(previous_definition)
+              second_location = node_location(definition)
+              location_details = if first_location && second_location
+                " (at #{first_location} and #{second_location})"
+              else
+                ""
+              end
+              raise InvalidDocumentError.new("#{kind_and_name} is defined more than once in the document#{location_details}. Remove or rename one of the definitions.")
+            end
+          end
+          nil
+        end
+
+        # `"line:col"` for `node`, or `nil` if it wasn't parsed from a source string
+        def node_location(node)
+          line = node.line
+          col = node.col
+          if line && col
+            "#{line}:#{col}"
           end
         end
 
