@@ -33,6 +33,8 @@ module GraphQL
           while (part = err_path.shift)
             targets.map! { |t| t[part] }
             targets.flatten!
+            # List items may be `nil` or an error; there's nothing to find inside them
+            targets.select! { |t| t.is_a?(Hash) }
           end
 
           targets.each_with_index do |target, idx|
@@ -98,9 +100,11 @@ module GraphQL
         end
       end
 
+      # Remove them when they're found: the same key can be reached by more than one selection
+      # (eg `nums nums` or a field repeated in a fragment), but each finalizer must only run once.
       def finalizers(result_value, key)
         finalizers_for_value = @finalizers[result_value]
-        finalizers_for_value && finalizers_for_value[key]
+        finalizers_for_value && finalizers_for_value.delete(key)
       end
 
       def check_object_result(result_h, parent_type, ast_selections)
@@ -117,6 +121,8 @@ module GraphQL
         new_invalid_null = false #: bool
 
         ast_selections.each do |ast_selection|
+          next if !@runner.directives_include?(@query, ast_selection)
+
           case ast_selection
           when Language::Nodes::Field
             key = ast_selection.alias || ast_selection.name
