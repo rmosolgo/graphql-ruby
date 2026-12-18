@@ -1,5 +1,7 @@
-# Guide URLs are generated from the source tree so every existing guide has a
-# concrete redirect. Add explicit entries for pages that move into an API ref.
+# Guides are published at the same URLs Jekyll used (`guides/queries/executing_queries.md`
+# is served at `/queries/executing_queries`), so they need no entry here.
+# `guide_source` also adds redirects from the RDoc-default `/guides/**/*_md.html` URLs.
+# Add explicit entries for pages that moved or moved into an API reference.
 guide_source: guides
 redirects:
   - old_path: /docs/maintenance
@@ -10,11 +12,19 @@ redirects:
     destination:
       kind: page
       value: guides/development/getting_started.md
-  - old_path: /queries/executing_queries
-    destination:
-      kind: rdoc_ref
-      value: GraphQL::Schema.execute
   - old_path: /getting_started
     destination:
       kind: page
       value: guides/development/getting_started.md
+  - old_path: /development
+    destination:
+      kind: page
+      value: guides/development/development.md
+  - old_path: /faq
+    destination:
+      kind: page
+      value: guides/development/faq.md
+  - old_path: /related_projects
+    destination:
+      kind: page
+      value: guides/development/related_projects.md

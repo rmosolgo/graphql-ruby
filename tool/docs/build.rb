@@ -98,7 +98,8 @@ module GraphQLDocs
     end
 
     def copy_guide_assets(output_path)
-      extensions = ["png", "gif", "jpg", "jpeg", "svg", "webp"]
+      # `txt` covers GraphQL-Pro and GraphQL-Enterprise checksums (`/pro/checksums/*.txt`)
+      extensions = ["png", "gif", "jpg", "jpeg", "svg", "webp", "txt"]
       Dir[File.join(root, "guides", "**", "*")].select do |path|
         File.file?(path) && extensions.include?(File.extname(path).delete_prefix(".").downcase)
       end.each do |path|

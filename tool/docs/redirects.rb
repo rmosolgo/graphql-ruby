@@ -5,6 +5,7 @@ require "fileutils"
 require "pathname"
 require "yaml"
 require_relative "legacy"
+require_relative "page_paths"
 
 module GraphQLDocs
   class Redirects
@@ -29,14 +30,14 @@ module GraphQLDocs
     def redirects
       config = YAML.safe_load(File.read(@manifest), permitted_classes: [], aliases: false) || {}
       explicit = Array(config.fetch("redirects", []))
+      # Guides are published at their pre-RDoc URLs (see PagePaths), but for a while
+      # they were published at RDoc's default `guides/.../*_md.html`. Keep those working too.
       guides = if config["guide_source"]
-        Dir[File.join(@root, config.fetch("guide_source"), "**", "*.md")].filter_map do |path|
+        Dir[File.join(@root, config.fetch("guide_source"), "**", "*.md")].sort.filter_map do |path|
           relative = Pathname.new(path).relative_path_from(@root).to_s
-          next if relative.split("/").any? { |part| part.start_with?("_") || part == "yardoc" }
+          next if relative.split("/").any? { |part| part.start_with?("_") }
 
-          source_prefix = "#{config.fetch("guide_source").delete_suffix("/")}/"
-          old_relative = relative.delete_prefix(source_prefix)
-          old_path = "/#{old_relative.delete_suffix(".md")}"
+          old_path = "/#{relative.delete_suffix(".md")}_md.html"
           { "old_path" => old_path, "destination" => { "kind" => "page", "value" => relative } }
         end
       else
@@ -51,8 +52,7 @@ module GraphQLDocs
       case destination.fetch("kind")
       when "page"
         value = destination.fetch("value")
-        value = value.sub(/\.md\z/, "_md.html")
-        "/#{value.delete_prefix("/")}"
+        "/#{GraphQLDocs::PagePaths.page_url(value.delete_prefix("/"))}"
       when "rdoc_ref"
         resolve_rdoc_ref(destination.fetch("value"))
       else
@@ -72,11 +72,18 @@ module GraphQLDocs
 
     def write_redirect(old_path, destination)
       relative = old_path.delete_prefix("/")
-      locations = [@output.join(relative, "index.html")]
-      locations << @output.join("#{relative}.html") unless relative.end_with?(".html")
+      locations = if relative.end_with?(".html")
+        [@output.join(relative)]
+      else
+        [@output.join(relative, "index.html"), @output.join("#{relative}.html")]
+      end
       redirect_path, separator, fragment = destination.partition("#")
       redirect_fragment = separator.empty? ? "" : "##{fragment}"
       locations.each do |path|
+        if path.file?
+          raise ArgumentError, "Redirect from #{old_path} would overwrite the published page #{path.relative_path_from(@output)}"
+        end
+
         FileUtils.mkdir_p(path.dirname)
         href = relative_url(path, destination)
         escaped_destination = CGI.escapeHTML(destination)
