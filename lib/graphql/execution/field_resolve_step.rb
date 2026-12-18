@@ -771,7 +771,7 @@ module GraphQL
                 @static_type.kind.object? ?
                   @runner.authorizes?(@static_type, @selections_step.query.context) :
                   (
-                    (runtime_type, _ignored_new_value = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
+                    (runtime_type, resolved_object = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
                     runtime_type &&
                     @runner.authorizes?(runtime_type, @selections_step.query.context)
                   ))
@@ -792,6 +792,12 @@ module GraphQL
           next_result_h = {}.compare_by_identity
           @all_next_results << next_result_h
           @directive_finalizers&.each { |f| @runner.add_finalizer(@selections_step.query, next_result_h, nil, f) }
+          # Leave nil replacements to enqueue_next_steps, which compacts the object list first.
+          if runtime_type && !resolved_object.nil?
+            field_result = resolved_object
+            ResolveTypeStep.assert_valid_resolved_type(@static_type, runtime_type, field_result, self)
+            @runner.runtime_type_at[next_result_h] = runtime_type
+          end
           @all_next_objects << field_result
           @runner.static_type_at[next_result_h] = @static_type
           graphql_result[key] = next_result_h
