@@ -828,6 +828,21 @@ class ExecutionFinalizeTest < Minitest::Test
     assert_equal expected, exec_test(schema, query, source)
   end
 
+  def test_reports_nested_errors_next_to_null_list_items
+    schema = "type Node { id: ID! } type Test { opt: Node } type Query { test: [Test] }"
+    source = { "test" => [{ "opt" => { "id" => nil } }, nil] }
+    expected = {
+      "data" => { "test" => [{ "opt" => nil }, nil] },
+      "errors" => [{
+        "message" => "Cannot return null for non-nullable field Node.id",
+        "path" => ["test", 0, "opt", "id"],
+        "locations" => [{ "line" => 1, "column" => 16 }],
+      }],
+    }
+
+    assert_equal expected, exec_test(schema, "{ test { opt { id } } }", source)
+  end
+
   def test_formats_errors_with_extensions
     schema = "type Query { test: String! }"
     source = {

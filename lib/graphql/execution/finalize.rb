@@ -33,6 +33,8 @@ module GraphQL
           while (part = err_path.shift)
             targets.map! { |t| t[part] }
             targets.flatten!
+            # List items may be `nil` or an error; there's nothing to find inside them
+            targets.select! { |t| t.is_a?(Hash) }
           end
 
           targets.each_with_index do |target, idx|
