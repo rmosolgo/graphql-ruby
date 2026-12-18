@@ -65,6 +65,8 @@ module GraphQL
         @storage = Hash.new { |h, k| h[k] = {} }
         @storage[nil] = @provided_values
         @errors = []
+        @indexed_errors = nil
+        @indexed_errors_size = 0
         @scoped_context = ScopedContext.new(self)
       end
 
@@ -149,6 +151,17 @@ module GraphQL
         end
         errors << error
         nil
+      end
+
+      # Whether this exact error object is in `errors`. Errors are also pushed there directly (see `Schema.type_error`),
+      # so this indexes whatever was added since the last call instead of tracking `add_error`.
+      def error_added?(error) # :nodoc:
+        @indexed_errors ||= {}.compare_by_identity
+        while @indexed_errors_size < @errors.size
+          @indexed_errors[@errors[@indexed_errors_size]] = true
+          @indexed_errors_size += 1
+        end
+        @indexed_errors.key?(error)
       end
 
       # **Parameters**
