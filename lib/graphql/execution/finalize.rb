@@ -100,9 +100,11 @@ module GraphQL
         end
       end
 
+      # Remove them when they're found: the same key can be reached by more than one selection
+      # (eg `nums nums` or a field repeated in a fragment), but each finalizer must only run once.
       def finalizers(result_value, key)
         finalizers_for_value = @finalizers[result_value]
-        finalizers_for_value && finalizers_for_value[key]
+        finalizers_for_value && finalizers_for_value.delete(key)
       end
 
       def check_object_result(result_h, parent_type, ast_selections)

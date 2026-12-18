@@ -868,6 +868,31 @@ class ExecutionFinalizeTest < Minitest::Test
     assert_equal expected, exec_test(schema, "{ test @include(if: false) { __typename } test { req __typename } }", source)
   end
 
+  def test_runs_finalizers_once_for_repeated_selections
+    schema = "type Test { req: [String!]! } type Query { test: Test reqField: [String!]! }"
+    source = {
+      "test" => { "req" => [nil] },
+      "reqField" => [nil, "b"],
+    }
+    expected = {
+      "data" => nil,
+      "errors" => [
+        {
+          "message" => "Cannot return null for non-nullable element of type 'String!' for Test.req",
+          "path" => ["test", "req", 0],
+          "locations" => [{ "line" => 1, "column" => 10 }, { "line" => 1, "column" => 14 }],
+        },
+        {
+          "message" => "Cannot return null for non-nullable element of type 'String!' for Query.reqField",
+          "path" => ["reqField", 0],
+          "locations" => [{ "line" => 1, "column" => 20 }],
+        },
+      ],
+    }
+
+    assert_equal expected, exec_test(schema, "{ test { req req } reqField }", source)
+  end
+
   def test_formats_errors_with_extensions
     schema = "type Query { test: String! }"
     source = {
