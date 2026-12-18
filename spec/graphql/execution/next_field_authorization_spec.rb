@@ -17,6 +17,9 @@ describe "Next Execution field authorization" do
         if object.id == 4 && context[:raise_on_four]
           raise ArgumentError, "Can't authorize 4"
         end
+        if object.id == 4 && context[:execution_error_on_four]
+          raise GraphQL::ExecutionError, "Can't authorize 4"
+        end
         super && context.dataloader.with(AllowedIdsSource).load(object.id)
       end
     end
@@ -70,6 +73,11 @@ describe "Next Execution field authorization" do
 
   it "handles errors raised by authorized? with rescue_from" do
     result = run_next(raise_on_four: true)
+    assert_equal ["Can't authorize 4"], result["errors"].map { |e| e["message"] }
+  end
+
+  it "reports an ExecutionError raised by authorized? once" do
+    result = run_next(execution_error_on_four: true)
     assert_equal ["Can't authorize 4"], result["errors"].map { |e| e["message"] }
   end
 end
