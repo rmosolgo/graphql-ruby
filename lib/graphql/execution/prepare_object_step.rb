@@ -82,7 +82,7 @@ module GraphQL
       end
 
       def add_field_error(err)
-        @field_resolve_step.add_graphql_error(@graphql_result, @key, err)
+        @field_resolve_step.add_graphql_error(@graphql_result, @key, err, is_from_array: @is_from_array)
       end
 
       def authorize
