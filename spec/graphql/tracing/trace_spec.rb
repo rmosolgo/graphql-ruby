@@ -103,4 +103,42 @@ describe GraphQL::Tracing::Trace do
       assert_equal ["1 objects as Thing"], partial_res[0].context[:log]
     end
   end
+
+  describe "execute_field hooks" do
+    class ExecuteFieldHooksSchema < GraphQL::Schema
+      class Greeting < GraphQL::Schema::Resolver
+        type String, null: false
+
+        def resolve
+          "hello"
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :greeting, resolver: Greeting
+      end
+
+      module LogTrace
+        def begin_execute_field(field, objects, arguments, query)
+          (query.context[:log] ||= []) << [objects.class, arguments.class]
+          super
+        end
+
+        def end_execute_field(field, objects, arguments, query, result)
+          (query.context[:log] ||= []) << [objects.class, arguments.class]
+          super
+        end
+      end
+
+      query(Query)
+      use GraphQL::Execution::Next
+      trace_with(LogTrace)
+    end
+
+    it "passes objects before arguments for resolver fields" do
+      res = ExecuteFieldHooksSchema.execute_next("{ greeting }")
+      assert_equal "hello", res["data"]["greeting"]
+      assert_equal [[Array, Hash]], res.context[:log].uniq
+    end
+  end
 end
