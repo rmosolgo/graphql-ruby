@@ -16671,6 +16671,18 @@
         "name": "Authorize: Review"
       },
       "internedData": {
+        "debugAnnotationNames": [
+          {
+            "iid": "10101010101010",
+            "name": "resolved_type"
+          }
+        ],
+        "debugAnnotationStringValues": [
+          {
+            "iid": "10101010101010",
+            "str": "UGVyZmV0dG9TY2hlbWE6OkJvb2s=\n"
+          }
+        ],
         "eventNames": [
           {
             "iid": "10101010101010",
