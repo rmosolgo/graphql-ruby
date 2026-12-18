@@ -778,6 +778,14 @@ describe "Next Execution" do
   end
 
   class NextListFieldStepErrorSchema < GraphQL::Schema
+    class BoomError < StandardError; end
+
+    class BoomValidator < GraphQL::Schema::Validator
+      def validate(_object, _context, _value)
+        raise BoomError
+      end
+    end
+
     class Thing < GraphQL::Schema::Object
       field :label, String, null: false, resolve_static: true do
         argument :other_id, ID, loads: Thing, as: :other
@@ -790,6 +798,12 @@ describe "Next Execution" do
       field :sum, Integer, resolve_static: true do
         argument :a, Integer, prepare: ->(_value, _ctx) { raise GraphQL::ExecutionError, "bad a" }
         argument :b, Integer, prepare: ->(_value, _ctx) { raise GraphQL::ExecutionError, "bad b" }
+      end
+
+      field :boom, String, null: false, resolve_static: true, validates: { BoomValidator => {} }
+
+      def self.boom(_ctx)
+        "unreachable"
       end
     end
 
@@ -804,13 +818,15 @@ describe "Next Execution" do
     query(Query)
     use GraphQL::Execution::Next
 
+    rescue_from(BoomError) { raise GraphQL::ExecutionError, "boom" }
+
     def self.object_from_id(_id, _ctx)
       nil
     end
   end
 
   it "reports a field step error for every object in a list" do
-    { "label" => 'label(otherId: "missing")' }.each do |key, selection|
+    { "label" => 'label(otherId: "missing")', "boom" => "boom" }.each do |key, selection|
       result = NextListFieldStepErrorSchema.execute_next("{ things { #{selection} } }").to_h
       assert_equal({ "things" => [nil, nil] }, result["data"], key)
       assert_equal [["things", 0, key], ["things", 1, key]], result["errors"].map { |e| e["path"] }, key

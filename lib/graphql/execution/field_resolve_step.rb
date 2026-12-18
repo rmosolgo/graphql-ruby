@@ -638,7 +638,7 @@ module GraphQL
           begin
             @selections_step.query.handle_or_reraise(err, field: @field_definition, arguments: @arguments, object: nil)
           rescue GraphQL::ExecutionError => exec_err
-            add_graphql_error(@results[0], key, exec_err)
+            build_errors_result(nil, exec_err)
           end
         end
       end
