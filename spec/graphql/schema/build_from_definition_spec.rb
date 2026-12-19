@@ -1356,6 +1356,33 @@ SCHEMA
       assert_equal({ "str" => "abc", "int" => 123 }, result["data"])
     end
 
+    it "rejects a non-callable resolver when building the schema" do
+      err = assert_raises(ArgumentError) {
+        GraphQL::Schema.from_definition(definition, default_resolve: { Query: { hello: "not callable" } })
+      }
+      assert_includes err.message, "Query.hello"
+      assert_includes err.message, '"not callable" (String)'
+    end
+
+    it "rejects a non-callable scalar coercion function when building the schema" do
+      err = assert_raises(ArgumentError) {
+        GraphQL::Schema.from_definition(definition, default_resolve: { "Date" => { "coerce_input" => 123 } })
+      }
+      assert_includes err.message, "Date.coerce_input"
+      assert_includes err.message, "123 (Integer)"
+    end
+
+    it "accepts resolvers that respond to `call` without being procs" do
+      callable_resolver = Class.new {
+        def call(obj, args, ctx)
+          Something.new
+        end
+      }.new
+      schema = GraphQL::Schema.from_definition(definition, default_resolve: { "Query" => { "hello" => callable_resolver } })
+      result = schema.execute("query { hello { capitalize(word: \"hello\") }}")
+      assert_equal(result.to_json,'{"data":{"hello":{"capitalize":"HELLO"}}}')
+    end
+
     it "doesn't warn about method conflicts" do
       assert_output "", "" do
         GraphQL::Schema.from_definition "
