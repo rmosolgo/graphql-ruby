@@ -41,6 +41,34 @@ describe GraphQL::Language::Printer do
       )
     end
 
+    describe "nodes built without their optional lists" do
+      let(:nodes) { GraphQL::Language::Nodes }
+      let(:field) { nodes::FieldDefinition.new(name: "id", type: nodes::TypeName.new(name: "ID")) }
+      let(:interface_name) { nodes::TypeName.new(name: "MyInterface") }
+      let(:member_type) { nodes::TypeName.new(name: "MyType") }
+
+      it "prints object type definitions and extensions without interfaces" do
+        assert_equal "type MyType", printer.print(nodes::ObjectTypeDefinition.new(name: "MyType"))
+        assert_equal "type MyType {\n  id: ID\n}", printer.print(nodes::ObjectTypeDefinition.new(name: "MyType", fields: [field]))
+        assert_equal "extend type MyType {\n  id: ID\n}", printer.print(nodes::ObjectTypeExtension.new(name: "MyType", fields: [field]))
+      end
+
+      it "prints object type definitions and extensions with interfaces" do
+        assert_equal "type MyType implements MyInterface {\n  id: ID\n}", printer.print(nodes::ObjectTypeDefinition.new(name: "MyType", interfaces: [interface_name], fields: [field]))
+        assert_equal "extend type MyType implements MyInterface {\n  id: ID\n}", printer.print(nodes::ObjectTypeExtension.new(name: "MyType", interfaces: [interface_name], fields: [field]))
+      end
+
+      it "prints union type definitions and extensions without types" do
+        assert_equal "union MyUnion", printer.print(nodes::UnionTypeDefinition.new(name: "MyUnion"))
+        assert_equal "extend union MyUnion", printer.print(nodes::UnionTypeExtension.new(name: "MyUnion"))
+      end
+
+      it "prints union type definitions and extensions with types" do
+        assert_equal "union MyUnion = MyType", printer.print(nodes::UnionTypeDefinition.new(name: "MyUnion", types: [member_type]))
+        assert_equal "extend union MyUnion = MyType", printer.print(nodes::UnionTypeExtension.new(name: "MyUnion", types: [member_type]))
+      end
+    end
+
     describe "inputs" do
       let(:query_string) {%|
         query {
