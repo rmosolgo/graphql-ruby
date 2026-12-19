@@ -56,9 +56,12 @@ module GraphQL
         lines.size > 1 ? lines.join("\n") : (lines.first || "".dup)
       end
 
+      # Print a block string, preserving the line breaks (and lack of line breaks)
+      # in `str`. Lines are never wrapped: adding line breaks to a description
+      # would change its contents (for example, it could break a JSON string inside
+      # a Markdown code block).
       #: (String str, ?indent: String) -> String
       def self.print(str, indent: '')
-        line_length = 120 - indent.length
         block_str = "".dup
         triple_quotes = "\"\"\"\n"
         block_str << indent
@@ -69,19 +72,15 @@ module GraphQL
             if line == ''
               block_str << "\n"
             else
-              break_line(line, line_length) do |subline|
-                block_str << indent
-                block_str << subline
-                block_str << "\n"
-              end
+              block_str << indent
+              block_str << line
+              block_str << "\n"
             end
           end
         else
-          break_line(str, line_length) do |subline|
-            block_str << indent
-            block_str << subline
-            block_str << "\n"
-          end
+          block_str << indent
+          block_str << str
+          block_str << "\n"
         end
 
         block_str << indent
@@ -89,25 +88,6 @@ module GraphQL
       end
 
       private
-
-      #: (String line, Integer length) { (String) -> void } -> void
-      def self.break_line(line, length, &block)
-        return yield(line) if line.length < length + 5
-
-        parts = line.split(Regexp.new("((?: |^).{15,#{length - 40}}(?= |$))"))
-        return yield(line) if parts.length < 4
-
-        # `parts` has at least 4 items:
-        first_parts = parts.slice!(0, 3) #: as !nil
-        yield(first_parts.join)
-
-        parts.each_with_index do |part, i|
-          next if i % 2 == 1
-          yield "#{part[1..-1]}#{parts[i + 1]}"
-        end
-
-        nil
-      end
 
       #: (String line) -> bool
       def self.contains_only_whitespace?(line)
