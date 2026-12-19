@@ -1116,6 +1116,37 @@ SCHEMA
       assert_equal 'Must provide only one schema definition.', err.message
     end
 
+    it 'Rejects non-repeatable directives applied twice to the same node' do
+      [
+        "scalar T @a @a\ntype Query { t:T }",
+        "scalar T\nextend scalar T @a @a\ntype Query { t:T }",
+        "type Query { t: Int @a @a }",
+        "type Query { t(x: Int @a @a): Int }",
+        "enum E { X @a @a }\ntype Query { e: E }",
+        "input I { x: Int @a @a }\ntype Query { t(i: I): Int }",
+      ].each do |type_definitions|
+        schema = "directive @a on SCALAR | OBJECT | FIELD_DEFINITION | ARGUMENT_DEFINITION | INPUT_FIELD_DEFINITION | ENUM_VALUE\n#{type_definitions}"
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError, type_definitions) do
+          GraphQL::Schema.from_definition(schema)
+        end
+        assert_includes err.message, "Directive @a is not repeatable, but it is applied"
+        assert_match(/\(at \d+:\d+ and \d+:\d+\)\.\z/, err.message)
+      end
+    end
+
+    it 'Allows repeatable directives applied twice to the same node' do
+      schema = <<-SCHEMA
+directive @a repeatable on FIELD_DEFINITION
+
+type Query {
+  t: Int @a @a
+}
+SCHEMA
+
+      built_schema = GraphQL::Schema.from_definition(schema)
+      assert_equal ["a", "a"], built_schema.get_type("Query").get_field("t").directives.map(&:graphql_name)
+    end
+
     it 'Requires a query type' do
       schema = <<-SCHEMA
 schema {
@@ -2051,6 +2082,82 @@ type ReachableType implements Node {
       schema = GraphQL::Schema.from_definition(sdl)
       assert_equal ["A", "B"], schema.possible_types(schema.get_type("T")).map(&:graphql_name).sort
       assert_equal ["a", "b"], schema.get_type("T").directives.map(&:graphql_name).sort
+    end
+
+    it "Keeps repeatable directives on a type definition and its extension" do
+      sdl = %|
+        directive @a repeatable on SCALAR
+        scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      schema = GraphQL::Schema.from_definition(sdl)
+      assert_equal ["a", "a"], schema.get_type("T").directives.map(&:graphql_name)
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension" do
+      sdl = %|
+        directive @a on SCALAR
+        scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+      assert_match(/\(at \d+:\d+ and \d+:\d+\)\.\z/, err.message)
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension, for each kind of type" do
+      {
+        "SCALAR" => ["scalar T @a", "extend scalar T @a", "type Query { t:T }"],
+        "OBJECT" => ["type T @a { a:Int }", "extend type T @a { b:Int }", "type Query { t:T }"],
+        "INTERFACE" => ["interface T @a { a:Int }", "extend interface T @a { b:Int }", "type Q implements T { a:Int b:Int }", "type Query { t:Q }"],
+        "UNION" => ["union T @a = A", "extend union T @a = A", "type A { a:Int }", "type Query { t:T }"],
+        "ENUM" => ["enum T @a { YES }", "extend enum T @a { NO }", "type Query { t:T }"],
+        "INPUT_OBJECT" => ["input T @a { a:Int }", "extend input T @a { b:Int }", "type Query { t(i:T):Int }"],
+      }.each do |location, lines|
+        definition, extension, *other_definitions = lines
+        sdl = (["directive @a on #{location}", definition, extension] + other_definitions).join("\n")
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError, "#{location} definition and extension") do
+          GraphQL::Schema.from_definition(sdl)
+        end
+        kind = definition.split(" ").first
+        assert_includes err.message, "Directive @a is not repeatable, but it is applied to #{kind} T more than once"
+      end
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension, when the extension comes first" do
+      sdl = %|
+        directive @a on SCALAR
+        extend scalar T @a
+        scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+    end
+
+    it "Rejects non-repeatable directives on two extensions of a type" do
+      sdl = %|
+        directive @a on SCALAR
+        scalar T
+        extend scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+    end
+
+    it "Rejects non-repeatable directives on the schema definition and its extension" do
+      sdl = %|
+        directive @a on SCHEMA
+        schema @a { query: Query }
+        extend schema @a
+        type Query { t:Int }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to the schema more than once"
     end
   end
 

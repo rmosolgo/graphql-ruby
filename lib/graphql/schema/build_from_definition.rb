@@ -133,6 +133,8 @@ module GraphQL
             end
           end
 
+          validate_type_directives(definitions, type_resolver)
+
           # In case any directives referenced built-in types for their arguments:
           replace_late_bound_types_with_built_in(types)
 
@@ -489,6 +491,10 @@ module GraphQL
         def build_directives(definition, ast_node, type_resolver)
           return if ast_node.directives.empty?
 
+          if ast_node.directives.size > 1
+            validate_unique_directives(ast_node.directives, {}, type_resolver)
+          end
+
           if ast_node.directives.all? { |dir_node| dir_node.name == "deprecated" || type_resolver.directive_without_arguments?(dir_node.name) }
             apply_directives(definition, ast_node, type_resolver)
           else
@@ -519,6 +525,61 @@ module GraphQL
               definition.directive(dir_class, **options)
             end
           end
+        end
+
+        # A type definition and its extensions are a single directive location, so a non-repeatable directive
+        # may be applied to only one of them. Extensions are built after definitions, so without this check,
+        # an extension's application would silently replace the definition's.
+        def validate_type_directives(definitions, type_resolver)
+          # Directive applications by location and directive name.
+          # Each location has its own description here: a kind and a name, or the schema.
+          applications = {}
+          definitions.each do |definition|
+            # Most definitions don't have directives of their own; skip them before working out their location
+            next if !definition.respond_to?(:directives) || definition.directives.empty?
+
+            location = case definition
+            when GraphQL::Language::Nodes::SchemaDefinition, GraphQL::Language::Nodes::SchemaExtension
+              "the schema"
+            when GraphQL::Language::Nodes::ScalarTypeDefinition, GraphQL::Language::Nodes::ScalarTypeExtension
+              "scalar #{definition.name}"
+            when GraphQL::Language::Nodes::ObjectTypeDefinition, GraphQL::Language::Nodes::ObjectTypeExtension
+              "type #{definition.name}"
+            when GraphQL::Language::Nodes::InterfaceTypeDefinition, GraphQL::Language::Nodes::InterfaceTypeExtension
+              "interface #{definition.name}"
+            when GraphQL::Language::Nodes::UnionTypeDefinition, GraphQL::Language::Nodes::UnionTypeExtension
+              "union #{definition.name}"
+            when GraphQL::Language::Nodes::EnumTypeDefinition, GraphQL::Language::Nodes::EnumTypeExtension
+              "enum #{definition.name}"
+            when GraphQL::Language::Nodes::InputObjectTypeDefinition, GraphQL::Language::Nodes::InputObjectTypeExtension
+              "input #{definition.name}"
+            else
+              next
+            end
+            validate_unique_directives(definition.directives, applications[location] ||= {}, type_resolver, location)
+          end
+          nil
+        end
+
+        # Raise if a non-repeatable directive is applied more than once at a location.
+        #
+        # `applied` contains the applications at that location: directive name => the node where it was first applied.
+        # Unknown directives are skipped here; they're reported when they're applied.
+        #
+        # `location` describes the location in the error message, for example, `scalar T`.
+        def validate_unique_directives(dir_nodes, applied, type_resolver, location = nil)
+          dir_nodes.each do |dir_node|
+            if (prev_node = applied[dir_node.name])
+              dir_class = type_resolver.directive_class(dir_node.name)
+              if dir_class && !dir_class.repeatable?
+                to_location = location ? " to #{location}" : ""
+                raise InvalidDocumentError.new("Directive @#{dir_node.name} is not repeatable, but it is applied#{to_location} more than once (at #{prev_node.line}:#{prev_node.col} and #{dir_node.line}:#{dir_node.col}).")
+              end
+            else
+              applied[dir_node.name] = dir_node
+            end
+          end
+          nil
         end
 
         def args_to_kwargs(arg_owner, node, type_resolver)
