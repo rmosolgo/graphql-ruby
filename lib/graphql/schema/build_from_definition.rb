@@ -277,6 +277,7 @@ module GraphQL
 
             if schema_definition
               ast_node(schema_definition)
+              description(schema_definition.description)
               builder.build_directives(self, schema_definition, type_resolver)
               builder.apply_queued_directives(queued_directives)
             end

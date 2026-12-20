@@ -240,11 +240,19 @@ module GraphQL
           (schema.mutation.nil? || schema.mutation == 'Mutation') &&
           (schema.subscription.nil? || schema.subscription == 'Subscription')
 
-        if has_conventional_names && schema.directives.empty?
+        description = extension ? nil : schema.description
+        if has_conventional_names && schema.directives.empty? && description.nil?
           return
         end
 
-        extension ? print_string("extend schema") : print_string("schema")
+        print_root_types = !has_conventional_names || !description.nil?
+
+        if extension
+          print_string("extend schema")
+        else
+          print_description(schema)
+          print_string("schema")
+        end
 
         if !schema.directives.empty?
           schema.directives.each do |dir|
@@ -252,12 +260,12 @@ module GraphQL
             print_node(dir)
           end
 
-          if !has_conventional_names
+          if print_root_types
             print_string("\n")
           end
         end
 
-        if !has_conventional_names
+        if print_root_types
           if schema.directives.empty?
             print_string(" ")
           end

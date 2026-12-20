@@ -333,6 +333,24 @@ type Query {
       refute_nil GraphQL::Schema.from_definition(schema)
     end
 
+    it 'supports schema descriptions' do
+      schema = <<-SCHEMA
+"""
+My API
+"""
+schema {
+  query: Query
+}
+
+type Query {
+  f1: Int
+}
+      SCHEMA
+
+      built_schema = assert_schema_and_compare_output(schema)
+      assert_equal "My API", built_schema.description
+    end
+
     it 'maintains built-in directives' do
       schema = <<-SCHEMA
 schema {
