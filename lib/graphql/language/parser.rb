@@ -349,6 +349,7 @@ module GraphQL
               false
             end
             expect_token :ON
+            advance_token if at?(:PIPE)
             directive_locations = [DirectiveLocation.new(pos: pos, name: parse_name, filename: @filename, source: self)]
             while at?(:PIPE)
               advance_token
