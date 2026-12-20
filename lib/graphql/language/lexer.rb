@@ -317,7 +317,7 @@ module GraphQL
       BLOCK_STRING_REGEXP = %r{
         #{BLOCK_QUOTE}
         (?: [^"]                |  # Any character that isn't a quote
-           (?<=\\) "{3} (?!")    |  # Escaped triple quotes
+           (?<=\\) "{3}          |  # Escaped triple quotes
            "{1,2}(?!")              # 1 or 2 " followed by something that isn't a quote
         )*
         (?:"")?

@@ -217,6 +217,11 @@ GRAPHQL
             tokens = subject.tokenize(query_str)
             assert_equal ['text', ':', 'b\\\\', 'otherText', ':', 'a',], tokens.map(&:value)
           end
+
+          it "tokenizes escaped triple quotes followed by a quote" do
+            assert_equal [:STRING], subject.tokenize(%q{"""\""""""}).map(&:name)
+            assert_equal [:LBRACKET, :STRING, :RBRACKET], subject.tokenize(%q{["""\"""", "x", """]}).map(&:name)
+          end
         end
 
         it "unescapes escaped characters" do
