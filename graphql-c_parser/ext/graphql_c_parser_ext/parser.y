@@ -618,6 +618,10 @@ type_system_definition:
       input_value_definition                             { $$ = rb_ary_new_from_args(1, $1); }
     | input_value_definition_list input_value_definition { rb_ary_push($$, $2); }
 
+  input_value_definition_list_opt:
+      /* none */                                { $$ = GraphQL_Language_Nodes_NONE; }
+    | LCURLY input_value_definition_list RCURLY { $$ = $2; }
+
   arguments_definitions_opt:
       /* none */                                { $$ = GraphQL_Language_Nodes_NONE; }
     | LPAREN input_value_definition_list RPAREN { $$ = $2; }
@@ -676,13 +680,17 @@ type_system_definition:
         rb_ary_push($$, MAKE_AST_NODE(TypeName, 3, rb_ary_entry($3, 1), rb_ary_entry($3, 2), rb_ary_entry($3, 3)));
       }
 
+  union_members_opt:
+      /* none */            { $$ = GraphQL_Language_Nodes_NONE; }
+    | EQUALS union_members  { $$ = $2; }
+
   union_type_definition:
-      description_opt UNION name directives_list_opt EQUALS union_members {
+      description_opt UNION name directives_list_opt union_members_opt {
         $$ = MAKE_AST_NODE(UnionTypeDefinition,  6,
           rb_ary_entry($2, 1),
           rb_ary_entry($2, 2),
           rb_ary_entry($3, 3),
-          $6, // types
+          $5, // types
           // TODO see get_description for reading a description from comments
           (RB_TEST($1) ? rb_ary_entry($1, 3) : Qnil),
           $4
@@ -690,7 +698,7 @@ type_system_definition:
       }
 
   enum_type_definition:
-      description_opt ENUM name directives_list_opt LCURLY enum_value_definitions RCURLY {
+      description_opt ENUM name directives_list_opt enum_value_definitions_opt {
         $$ = MAKE_AST_NODE(EnumTypeDefinition,  6,
           rb_ary_entry($2, 1),
           rb_ary_entry($2, 2),
@@ -698,7 +706,7 @@ type_system_definition:
           // TODO see get_description for reading a description from comments
           (RB_TEST($1) ? rb_ary_entry($1, 3) : Qnil),
           $4,
-          $6
+          $5
         );
       }
 
@@ -714,12 +722,16 @@ type_system_definition:
       );
     }
 
+  enum_value_definitions_opt:
+      /* none */                            { $$ = GraphQL_Language_Nodes_NONE; }
+    | LCURLY enum_value_definitions RCURLY  { $$ = $2; }
+
   enum_value_definitions:
       enum_value_definition                        { $$ = rb_ary_new_from_args(1, $1); }
     | enum_value_definitions enum_value_definition { rb_ary_push($$, $2); }
 
   input_object_type_definition:
-      description_opt INPUT name directives_list_opt LCURLY input_value_definition_list RCURLY {
+      description_opt INPUT name directives_list_opt input_value_definition_list_opt {
         $$ = MAKE_AST_NODE(InputObjectTypeDefinition, 6,
           rb_ary_entry($2, 1),
           rb_ary_entry($2, 2),
@@ -727,7 +739,7 @@ type_system_definition:
           // TODO see get_description for reading a description from comments
           (RB_TEST($1) ? rb_ary_entry($1, 3) : Qnil),
           $4,
-          $6
+          $5
         );
       }
 

@@ -877,6 +877,14 @@ GRAPHQL
     assert_equal ["A", "B"], doc.definitions.first.types.map(&:name)
   end
 
+  it "parses union, enum, and input object definitions without members" do
+    query_string = "union U @a\n\nenum E @a\n\ninput I @a\n\nunion V\n\nenum F\n\ninput J"
+    doc = subject.parse(query_string)
+    assert_equal query_string, doc.to_query_string
+    union_v, enum_f, input_j = doc.definitions.last(3)
+    assert_equal [[], [], []], [union_v.types, enum_f.values, input_j.fields]
+  end
+
   describe "parse errors" do
     it "preserves the query when parsing exceeds the stack limit" do
       query_string = "{ field }"
