@@ -639,6 +639,17 @@ createRecord(data: {
       assert_equal true, thing_defn.repeatable
       assert_equal "thing description", thing_defn.description
     end
+
+    it "is parsed for schema definitions" do
+      document = subject.parse <<-GRAPHQL
+      "schema description"
+      schema { query: Query }
+      GRAPHQL
+
+      schema_defn = document.definitions[0]
+      assert_equal "Query", schema_defn.query
+      assert_equal "schema description", schema_defn.description
+    end
   end
 
   it "parses query without arguments" do
