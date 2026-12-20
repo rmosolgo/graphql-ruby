@@ -244,6 +244,9 @@ module GraphQL
             if validate && type.one_of? && value_node.arguments.size != 1 # rubocop:disable Development/ContextIsPassedCop
               raise InvalidLiteralError, "`#{type.graphql_name}` is a OneOf type, so only one argument may be given (instead of #{value_node.arguments.size})" # rubocop:disable Development/ContextIsPassedCop
             end
+            if validate && type.one_of? && value_node.arguments.first.value.is_a?(Language::Nodes::NullValue) # rubocop:disable Development/ContextIsPassedCop
+              raise InvalidLiteralError, "Argument '#{type.graphql_name}.#{value_node.arguments.first.name}' must be non-null." # rubocop:disable Development/ContextIsPassedCop
+            end
             arg_nodes_by_name = value_node.arguments.each_with_object({}) do |arg_node, acc| # rubocop:disable Development/ContextIsPassedCop
               acc[arg_node.name] = arg_node
             end
