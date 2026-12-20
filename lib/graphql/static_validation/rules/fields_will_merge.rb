@@ -455,7 +455,7 @@ module GraphQL
         if args.empty?
           [node.name, defn.object_id]
         else
-          [node.name, defn.object_id, args.map { |a| [a.name, serialize_arg(a.value)] }]
+          [node.name, defn.object_id, args.map { |a| [a.name, comparable_arg(a.value)] }]
         end
       end
 
@@ -681,7 +681,19 @@ module GraphQL
           argument2 = arguments2.find { |argument| argument.name == argument1.name }
           return false if argument2.nil?
 
-          serialize_arg(argument1.value) == serialize_arg(argument2.value)
+          comparable_arg(argument1.value) == comparable_arg(argument2.value)
+        end
+      end
+
+      # Like `serialize_arg`, but with input object fields in a fixed order, because their order doesn't change the value
+      def comparable_arg(arg_value)
+        case arg_value
+        when GraphQL::Language::Nodes::InputObject
+          "{#{arg_value.arguments.sort_by(&:name).map { |a| "#{a.name}: #{comparable_arg(a.value)}" }.join(", ")}}"
+        when Array
+          "[#{arg_value.map { |a| comparable_arg(a) }.join(", ")}]"
+        else
+          serialize_arg(arg_value)
         end
       end
 
