@@ -925,6 +925,38 @@ SCHEMA
     end
   end
 
+  it "escapes triple quotes in descriptions" do
+    query_type = Class.new(GraphQL::Schema::Object) do
+      graphql_name "Query"
+      description 'Python docstrings look like """this"""'
+      field :int, Integer do
+        argument :arg, Integer, required: false, description: 'An """argument"""'
+      end
+    end
+    schema = Class.new(GraphQL::Schema) { query(query_type) }
+
+    expected = <<SCHEMA
+"""
+Python docstrings look like \\"""this\\"""
+"""
+type Query {
+  int(
+    """
+    An \\"""argument\\"""
+    """
+    arg: Int
+  ): Int
+}
+SCHEMA
+
+    str = schema.to_definition
+    assert_equal expected, str
+
+    reparsed_schema = GraphQL::Schema.from_definition(str)
+    assert_equal 'Python docstrings look like """this"""', reparsed_schema.query.description
+    assert_equal str, reparsed_schema.to_definition
+  end
+
   it "prints schemas from class" do
     class TestPrintSchema < GraphQL::Schema
       class OddlyNamedQuery < GraphQL::Schema::Object
