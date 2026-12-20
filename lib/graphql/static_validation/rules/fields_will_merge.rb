@@ -586,14 +586,15 @@ module GraphQL
         # Prevent infinite recursion from cyclic fragments
         return if node1.equal?(node2)
 
-        inner = @compared_sub_selections[node1]
-        if inner
-          return if inner.key?(node2)
-          inner[node2] = true
+        # Like `field_groups_already_compared?`, a mutually exclusive comparison doesn't cover a non-exclusive one
+        inner = (@compared_sub_selections[node1] ||= {}.compare_by_identity)
+        comparison_state = inner[node2]
+        if mutually_exclusive
+          return if comparison_state
+          inner[node2] = EXCLUSIVE_COMPARISON
         else
-          inner = {}.compare_by_identity
-          inner[node2] = true
-          @compared_sub_selections[node1] = inner
+          return if comparison_state == NONEXCLUSIVE_COMPARISON
+          inner[node2] = NONEXCLUSIVE_COMPARISON
         end
 
         return_type1 = field1.unwrapped_return_type

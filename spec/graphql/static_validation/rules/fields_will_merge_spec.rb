@@ -823,6 +823,63 @@ describe GraphQL::StaticValidation::FieldsWillMerge do
     end
   end
 
+  describe "a conflict in sub-selections which were already compared under mutually exclusive parents" do
+    let(:schema) {
+      GraphQL::Schema.from_definition <<-GRAPHQL
+      type Query {
+        human: Human
+        catOrDog: CatOrDog
+      }
+
+      type Human {
+        pets: [Pet!]!
+      }
+
+      interface Pet {
+        name: String
+      }
+
+      type Dog implements Pet {
+        name: String
+        nickname: String
+        owner: Human
+      }
+
+      type Cat implements Pet {
+        name: String
+        owner: Human
+      }
+
+      union CatOrDog = Cat | Dog
+      GRAPHQL
+    }
+
+    let(:query_string) {%|
+      query A {
+        catOrDog {
+          ... on Dog { k: owner { ...F } }
+          ... on Cat { k: owner { ...G } }
+        }
+      }
+
+      query B {
+        human { ...F ...G }
+      }
+
+      fragment F on Human { p: pets { ... on Dog { x: name } } }
+      fragment G on Human { p: pets { ... on Dog { x: nickname } } }
+    |}
+
+    it "fails rule" do
+      assert_equal ["Field 'x' has a field conflict: name or nickname?"], error_messages
+    end
+
+    it "fails rule with the spec check" do
+      schema.allow_legacy_invalid_field_conflicts(false)
+      assert_equal ["Field 'x' has a field conflict: name or nickname?"], error_messages
+    end
+  end
+
   describe "arguments that are a list of enums, in fragments" do
     let(:schema) {
       GraphQL::Schema.from_definition <<-GRAPHQL
