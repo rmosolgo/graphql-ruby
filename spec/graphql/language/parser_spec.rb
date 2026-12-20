@@ -193,6 +193,15 @@ describe GraphQL::Language::Parser do
       assert_equal [2, 5], document.definitions.map(&:definition_line)
     end
 
+    it "reports positions of null, keyword-named enum values, and non-null types" do
+      document = subject.parse("query($a: Int!) {\n  f(a: null,\n    b: query, c: on, d: [extend])\n}")
+      operation = document.definitions.first
+      values = operation.selections.first.arguments.map(&:value)
+
+      assert_equal [[2, 8], [3, 8], [3, 18], [3, 26]], [*values[0, 3], values[3].first].map(&:position)
+      assert_equal [1, 11], operation.variables.first.type.position
+    end
+
     it "counts UTF-8 characters in binary input without changing its encoding" do
       query_string = '{ __type(name: "日本語😀") { name } missing }'.b.freeze
       document = GraphQL::Language::Parser.parse(query_string)
