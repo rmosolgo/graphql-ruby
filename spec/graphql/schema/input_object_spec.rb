@@ -1525,6 +1525,11 @@ describe GraphQL::Schema::InputObject do
       assert_equal true, res["data"]["__type"]["isOneOf"]
     end
 
+    it "is null in introspection for types other than input objects" do
+      res = OneOfSchema.execute("{ query: __type(name: \"Query\") { isOneOf } int: __type(name: \"Int\") { isOneOf } }")
+      assert_equal({ "query" => { "isOneOf" => nil }, "int" => { "isOneOf" => nil } }, res["data"])
+    end
+
     it "is inherited" do
       subclass = Class.new(OneOfSchema::OneOfInput)
       assert subclass.one_of?
