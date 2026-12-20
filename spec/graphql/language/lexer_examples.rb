@@ -169,7 +169,7 @@ module LexerExamples
           let(:query_string) { %|{ a(b: """\nc\n \\""" d\n""" """""e""""")}|}
 
           it "tokenizes them" do
-            assert_equal "c\n \\\"\"\" d", tokens[5].value
+            assert_equal "c\n \"\"\" d", tokens[5].value
             assert_equal "\"\"e\"\"", tokens[6].value
           end
 
@@ -306,7 +306,7 @@ string with \\"""
           tokens = subject.tokenize doc
           token = tokens.first
           assert_equal :STRING, token.name
-          assert_equal 'string with \"""', token.value
+          assert_equal 'string with """', token.value
         end
 
         it "counts block string line properly" do
