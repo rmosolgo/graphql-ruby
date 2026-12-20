@@ -170,11 +170,7 @@ module GraphQL
           if !str.valid_encoding? || !str.match?(VALID_STRING)
             raise_parse_error("Bad unicode escape in #{str.inspect}")
           else
-            begin
-              Lexer.replace_escaped_characters_in_place(str)
-            rescue RangeError
-              raise_parse_error("Bad unicode escape in #{str.inspect}")
-            end
+            Lexer.replace_escaped_characters_in_place(str)
 
             if !str.valid_encoding?
               raise_parse_error("Bad unicode escape in #{str.inspect}")
@@ -376,6 +372,9 @@ module GraphQL
           else
             ESCAPES_REPLACE[matched_str]
           end
+        rescue RangeError
+          # The code point can't be encoded; leave invalid UTF-8 so callers report a bad unicode escape
+          "\xFF"
         end
         nil
       end
