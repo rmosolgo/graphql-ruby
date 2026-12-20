@@ -71,7 +71,10 @@ module GraphQL
             end
             args_hash
           when Array
-            ast_arg_or_hash_or_value.map { |v| prepare_args_hash(query, v) }
+            ast_arg_or_hash_or_value.map do |v|
+              v = prepare_args_hash(query, v)
+              v == NO_VALUE_GIVEN ? nil : v
+            end
           when GraphQL::Language::Nodes::Field, GraphQL::Language::Nodes::InputObject, GraphQL::Language::Nodes::Directive
             if ast_arg_or_hash_or_value.arguments.empty? # rubocop:disable Development/ContextIsPassedCop -- AST-related
               return NO_ARGUMENTS
