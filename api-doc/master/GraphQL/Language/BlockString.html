@@ -521,7 +521,7 @@
 
 
           <div class="method-source-code" id="method-c-break_line-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 94</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 96</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">break_line</span>(<span class="ruby-identifier">line</span>, <span class="ruby-identifier">length</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
   <span class="ruby-keyword">return</span> <span class="ruby-keyword">yield</span>(<span class="ruby-identifier">line</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">line</span>.<span class="ruby-identifier">length</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">length</span> <span class="ruby-operator">+</span> <span class="ruby-value">5</span>
 
@@ -587,7 +587,7 @@
 
 
           <div class="method-source-code" id="method-c-contains_only_whitespace-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 113</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 115</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">contains_only_whitespace?</span>(<span class="ruby-identifier">line</span>)
   <span class="ruby-identifier">line</span>.<span class="ruby-identifier">match?</span>(<span class="ruby-regexp">/^\s*$/</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -639,9 +639,10 @@
 
 
           <div class="method-source-code" id="method-c-print-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 60</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 61</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">print</span>(<span class="ruby-identifier">str</span>, <span class="ruby-value">indent:</span> <span class="ruby-string">&#39;</span><span class="ruby-string">&#39;</span>)
   <span class="ruby-identifier">line_length</span> = <span class="ruby-value">120</span> <span class="ruby-operator">-</span> <span class="ruby-identifier">indent</span>.<span class="ruby-identifier">length</span>
+  <span class="ruby-identifier">str</span> = <span class="ruby-identifier">str</span>.<span class="ruby-identifier">gsub</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>, <span class="ruby-string">&#39;</span><span class="ruby-string">\&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">str</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>)
   <span class="ruby-identifier">block_str</span> = <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>.<span class="ruby-identifier">dup</span>
   <span class="ruby-identifier">triple_quotes</span> = <span class="ruby-string">&quot;</span><span class="ruby-string">\&quot;\&quot;\&quot;\n</span><span class="ruby-string">&quot;</span>
   <span class="ruby-identifier">block_str</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">indent</span>
@@ -720,6 +721,7 @@
           <div class="method-source-code" id="method-c-trim_whitespace-source">
             <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/block_string.rb, line 10</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">trim_whitespace</span>(<span class="ruby-identifier">str</span>)
+  <span class="ruby-identifier">str</span> = <span class="ruby-identifier">str</span>.<span class="ruby-identifier">gsub</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">\&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>, <span class="ruby-string">&#39;</span><span class="ruby-string">&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">str</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&#39;</span><span class="ruby-string">\&quot;&quot;&quot;</span><span class="ruby-string">&#39;</span>)
   <span class="ruby-comment"># Early return for the most common cases:</span>
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">str</span> <span class="ruby-operator">==</span> <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>
     <span class="ruby-keyword">return</span> <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>.<span class="ruby-identifier">dup</span>
