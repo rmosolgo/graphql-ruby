@@ -10,6 +10,8 @@
 
 ### Bug fixes
 
+- Parser: reject type extensions that don't add anything to the type (for example, `extend type Foo`)
+
 # 2.6.16 (17 Nov 2026)
 
 ## Security
