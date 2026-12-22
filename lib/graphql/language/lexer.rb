@@ -347,7 +347,8 @@ module GraphQL
 
       # Replace any escaped unicode or whitespace with the _actual_ characters
       # To avoid allocating more strings, this modifies the string passed into it
-      # @return [Boolean] false if an escape couldn't be encoded (and `raw_string` was left unmodified)
+      # Returns false if an escape couldn't be encoded, leaving `raw_string` unmodified
+      #: (String raw_string) -> bool
       def self.replace_escaped_characters_in_place(raw_string)
         raw_string.gsub!(ESCAPED) do |matched_str|
           if (point_str_1 = $1 || $2)
