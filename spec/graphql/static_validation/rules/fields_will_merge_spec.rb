@@ -1997,11 +1997,21 @@ describe GraphQL::StaticValidation::FieldsWillMerge do
       }
     |}
 
-    # Known limitation: serialize_arg uses to_query_string which preserves AST
-    # key order for input objects. graphql-js treats different key orders as
-    # equivalent, but graphql-ruby currently does not.
-    it "reports a false positive argument conflict" do
-      assert error_messages.any? { |m| m.include?("argument conflict") }
+    it "passes rule" do
+      assert_equal [], errors
+    end
+
+    it "ignores the order of nested input object fields, but not the order of list items" do
+      nested_schema = GraphQL::Schema.from_definition <<~GRAPHQL
+        type Query { f(inputs: [In]): Int }
+        input In { a: Int b: Int nested: In }
+      GRAPHQL
+
+      res = nested_schema.validate("{ f(inputs: [{ a: 1, nested: { a: 1, b: 2 } }]) f(inputs: [{ nested: { b: 2, a: 1 }, a: 1 }]) }")
+      assert_equal [], res
+
+      res = nested_schema.validate("{ f(inputs: [{ a: 1 }, { b: 2 }]) f(inputs: [{ b: 2 }, { a: 1 }]) }")
+      assert_equal ["Field 'f' has an argument conflict: {inputs:\"[{a: 1}, {b: 2}]\"} or {inputs:\"[{b: 2}, {a: 1}]\"}?"], res.map(&:message)
     end
   end
 
