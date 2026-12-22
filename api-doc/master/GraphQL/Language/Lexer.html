@@ -905,6 +905,8 @@
 
 
 
+            <pre class="method-type-signature"><code>(<a href="../Types/String.html" class="rbs-type">String</a> raw_string) &rarr; bool</code></pre>
+
           </div>
 
 
@@ -918,7 +920,7 @@
 
 
           <div class="method-source-code" id="method-c-replace_escaped_characters_in_place-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 358</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 352</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">replace_escaped_characters_in_place</span>(<span class="ruby-identifier">raw_string</span>)
   <span class="ruby-identifier">raw_string</span>.<span class="ruby-identifier">gsub!</span>(<span class="ruby-constant">ESCAPED</span>) <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">matched_str</span><span class="ruby-operator">|</span>
     <span class="ruby-keyword">if</span> (<span class="ruby-identifier">point_str_1</span> = <span class="ruby-identifier">$1</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">$2</span>)
@@ -941,7 +943,11 @@
       <span class="ruby-constant">ESCAPES_REPLACE</span>[<span class="ruby-identifier">matched_str</span>]
     <span class="ruby-keyword">end</span>
   <span class="ruby-keyword">end</span>
-  <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">true</span>
+<span class="ruby-keyword">rescue</span> <span class="ruby-constant">RangeError</span>
+  <span class="ruby-comment"># A code point was too large to encode. `gsub!` leaves `raw_string` unmodified when its block raises,</span>
+  <span class="ruby-comment"># so callers can report the original escape sequence.</span>
+  <span class="ruby-keyword">false</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -950,7 +956,7 @@
         <div class="method-description">
 
 
-          <p>Replace any escaped unicode or whitespace with the <em>actual</em> characters To avoid allocating more strings, this modifies the string passed into it</p>
+          <p>Replace any escaped unicode or whitespace with the <em>actual</em> characters To avoid allocating more strings, this modifies the string passed into it Returns false if an escape couldn’t be encoded, leaving <code>raw_string</code> unmodified</p>
 
 
         </div>
@@ -989,7 +995,7 @@
 
 
           <div class="method-source-code" id="method-c-tokenize-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 385</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 383</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">tokenize</span>(<span class="ruby-identifier">string</span>)
   <span class="ruby-identifier">lexer</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Lexer</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">string</span>)
   <span class="ruby-identifier">tokens</span> = []
@@ -1066,7 +1072,7 @@
 
 
           <div class="method-source-code" id="method-i-_hash-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 278</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 270</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">_hash</span> <span class="ruby-identifier">key</span>
   (<span class="ruby-identifier">key</span> <span class="ruby-operator">*</span> <span class="ruby-value">18592990</span>) <span class="ruby-operator">&gt;&gt;</span> <span class="ruby-value">27</span> <span class="ruby-operator">&amp;</span> <span class="ruby-value">0x1f</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1251,7 +1257,7 @@
 
 
           <div class="method-source-code" id="method-i-column_number-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 199</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 191</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">column_number</span>
   <span class="ruby-identifier">line_prefix</span> = <span class="ruby-ivar">@scanner</span>.<span class="ruby-identifier">string</span>.<span class="ruby-identifier">byteslice</span>(<span class="ruby-value">0</span>, <span class="ruby-ivar">@pos</span>)
   <span class="ruby-identifier">line_prefix</span> = <span class="ruby-identifier">line_prefix</span>.<span class="ruby-identifier">b</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">line_prefix</span>.<span class="ruby-identifier">valid_encoding?</span>
@@ -1470,7 +1476,7 @@
 
 
           <div class="method-source-code" id="method-i-line_number-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 188</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 180</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">line_number</span>
   <span class="ruby-identifier">line_prefix</span> = <span class="ruby-ivar">@scanner</span>.<span class="ruby-identifier">string</span>.<span class="ruby-identifier">byteslice</span>(<span class="ruby-value">0</span>, <span class="ruby-ivar">@pos</span>).<span class="ruby-identifier">b</span>
   <span class="ruby-identifier">line_number</span> = <span class="ruby-identifier">line_prefix</span>.<span class="ruby-identifier">count</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">\r</span><span class="ruby-string">&quot;</span>) <span class="ruby-operator">+</span> <span class="ruby-identifier">line_prefix</span>.<span class="ruby-identifier">count</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">\n</span><span class="ruby-string">&quot;</span>) <span class="ruby-operator">+</span> <span class="ruby-value">1</span>
@@ -1527,7 +1533,7 @@
 
 
           <div class="method-source-code" id="method-i-raise_parse_error-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 206</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/lexer.rb, line 198</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">raise_parse_error</span>(<span class="ruby-identifier">message</span>, <span class="ruby-identifier">line</span> = <span class="ruby-identifier">line_number</span>, <span class="ruby-identifier">col</span> = <span class="ruby-identifier">column_number</span>)
   <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">ParseError</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">message</span>, <span class="ruby-identifier">line</span>, <span class="ruby-identifier">col</span>, <span class="ruby-ivar">@string</span>, <span class="ruby-value">filename</span><span class="ruby-value">:</span> <span class="ruby-ivar">@filename</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -1589,18 +1595,10 @@
 
     <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">valid_encoding?</span> <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">match?</span>(<span class="ruby-constant">VALID_STRING</span>)
       <span class="ruby-identifier">raise_parse_error</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">Bad unicode escape in </span><span class="ruby-string">#{</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>)
+    <span class="ruby-keyword">elsif</span> <span class="ruby-operator">!</span><span class="ruby-constant">Lexer</span>.<span class="ruby-identifier">replace_escaped_characters_in_place</span>(<span class="ruby-identifier">str</span>) <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">valid_encoding?</span>
+      <span class="ruby-identifier">raise_parse_error</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">Bad unicode escape in </span><span class="ruby-string">#{</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>)
     <span class="ruby-keyword">else</span>
-      <span class="ruby-keyword">begin</span>
-        <span class="ruby-constant">Lexer</span>.<span class="ruby-identifier">replace_escaped_characters_in_place</span>(<span class="ruby-identifier">str</span>)
-      <span class="ruby-keyword">rescue</span> <span class="ruby-constant">RangeError</span>
-        <span class="ruby-identifier">raise_parse_error</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">Bad unicode escape in </span><span class="ruby-string">#{</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>)
-      <span class="ruby-keyword">end</span>
-
-      <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">valid_encoding?</span>
-        <span class="ruby-identifier">raise_parse_error</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">Bad unicode escape in </span><span class="ruby-string">#{</span><span class="ruby-identifier">str</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>)
-      <span class="ruby-keyword">else</span>
-        <span class="ruby-identifier">str</span>
-      <span class="ruby-keyword">end</span>
+      <span class="ruby-identifier">str</span>
     <span class="ruby-keyword">end</span>
   <span class="ruby-keyword">end</span>
 <span class="ruby-keyword">end</span></pre>
