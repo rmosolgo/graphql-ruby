@@ -133,8 +133,6 @@ module GraphQL
             end
           end
 
-          validate_type_directives(definitions, type_resolver)
-
           # In case any directives referenced built-in types for their arguments:
           replace_late_bound_types_with_built_in(types)
 
@@ -199,10 +197,15 @@ module GraphQL
 
           raise InvalidDocumentError.new('Must provide schema definition with query type or a type named Query.') unless query_root_type
 
+          # Directive applications on types with extensions, for `validate_extension_directives`
+          extension_directives = nil
           schema_extensions&.each do |ext|
             next if ext.is_a?(GraphQL::Language::Nodes::SchemaExtension)
 
             built_type = types[ext.name]
+            if !ext.directives.empty?
+              validate_extension_directives(ext, built_type.respond_to?(:ast_node) ? built_type.ast_node : nil, extension_directives ||= {}, type_resolver)
+            end
 
             case ext
             when GraphQL::Language::Nodes::ScalarTypeExtension
@@ -312,6 +315,7 @@ module GraphQL
 
           schema_extensions&.each do |ext|
             if ext.is_a?(GraphQL::Language::Nodes::SchemaExtension)
+              validate_extension_directives(ext, schema_definition, extension_directives ||= {}, type_resolver)
               build_directives(schema_class, ext, type_resolver)
             end
           end
@@ -492,7 +496,7 @@ module GraphQL
           return if ast_node.directives.empty?
 
           if ast_node.directives.size > 1
-            validate_unique_directives(ast_node.directives, {}, type_resolver)
+            validate_unique_directives_on_node(ast_node.directives, type_resolver)
           end
 
           if ast_node.directives.all? { |dir_node| dir_node.name == "deprecated" || type_resolver.directive_without_arguments?(dir_node.name) }
@@ -527,59 +531,70 @@ module GraphQL
           end
         end
 
+        EXTENSION_LOCATION_KINDS = {
+          GraphQL::Language::Nodes::ScalarTypeExtension => "scalar",
+          GraphQL::Language::Nodes::ObjectTypeExtension => "type",
+          GraphQL::Language::Nodes::InterfaceTypeExtension => "interface",
+          GraphQL::Language::Nodes::UnionTypeExtension => "union",
+          GraphQL::Language::Nodes::EnumTypeExtension => "enum",
+          GraphQL::Language::Nodes::InputObjectTypeExtension => "input",
+        }.freeze
+
         # A type definition and its extensions are a single directive location, so a non-repeatable directive
         # may be applied to only one of them. Extensions are built after definitions, so without this check,
         # an extension's application would silently replace the definition's.
-        def validate_type_directives(definitions, type_resolver)
-          # Directive applications by location and directive name.
-          # Each location has its own description here: a kind and a name, or the schema.
-          applications = {}
-          definitions.each do |definition|
-            # Most definitions don't have directives of their own; skip them before working out their location
-            next if !definition.respond_to?(:directives) || definition.directives.empty?
-
-            location = case definition
-            when GraphQL::Language::Nodes::SchemaDefinition, GraphQL::Language::Nodes::SchemaExtension
-              "the schema"
-            when GraphQL::Language::Nodes::ScalarTypeDefinition, GraphQL::Language::Nodes::ScalarTypeExtension
-              "scalar #{definition.name}"
-            when GraphQL::Language::Nodes::ObjectTypeDefinition, GraphQL::Language::Nodes::ObjectTypeExtension
-              "type #{definition.name}"
-            when GraphQL::Language::Nodes::InterfaceTypeDefinition, GraphQL::Language::Nodes::InterfaceTypeExtension
-              "interface #{definition.name}"
-            when GraphQL::Language::Nodes::UnionTypeDefinition, GraphQL::Language::Nodes::UnionTypeExtension
-              "union #{definition.name}"
-            when GraphQL::Language::Nodes::EnumTypeDefinition, GraphQL::Language::Nodes::EnumTypeExtension
-              "enum #{definition.name}"
-            when GraphQL::Language::Nodes::InputObjectTypeDefinition, GraphQL::Language::Nodes::InputObjectTypeExtension
-              "input #{definition.name}"
-            else
-              next
-            end
-            validate_unique_directives(definition.directives, applications[location] ||= {}, type_resolver, location)
+        #
+        # This is called for each extension with directives, so documents without them pay nothing.
+        # `applications` holds directive applications by location (type name, or `nil` for the schema);
+        # each location starts with the applications on its definition (`definition_node`), if there is one.
+        def validate_extension_directives(ext, definition_node, applications, type_resolver)
+          return if ext.directives.empty?
+          key = ext.is_a?(GraphQL::Language::Nodes::SchemaExtension) ? nil : ext.name
+          applied = applications[key] ||= begin
+            seed = {}
+            definition_node&.directives&.each { |dir_node| seed[dir_node.name] ||= dir_node }
+            seed
           end
-          nil
-        end
-
-        # Raise if a non-repeatable directive is applied more than once at a location.
-        #
-        # `applied` contains the applications at that location: directive name => the node where it was first applied.
-        # Unknown directives are skipped here; they're reported when they're applied.
-        #
-        # `location` describes the location in the error message, for example, `scalar T`.
-        def validate_unique_directives(dir_nodes, applied, type_resolver, location = nil)
-          dir_nodes.each do |dir_node|
+          ext.directives.each do |dir_node|
             if (prev_node = applied[dir_node.name])
-              dir_class = type_resolver.directive_class(dir_node.name)
-              if dir_class && !dir_class.repeatable?
-                to_location = location ? " to #{location}" : ""
-                raise InvalidDocumentError.new("Directive @#{dir_node.name} is not repeatable, but it is applied#{to_location} more than once (at #{prev_node.line}:#{prev_node.col} and #{dir_node.line}:#{dir_node.col}).")
-              end
+              location = key.nil? ? "the schema" : "#{EXTENSION_LOCATION_KINDS[ext.class]} #{key}"
+              raise_if_not_repeatable(prev_node, dir_node, type_resolver, location)
             else
               applied[dir_node.name] = dir_node
             end
           end
           nil
+        end
+
+        # Raise if a non-repeatable directive is applied more than once in `dir_nodes`, the directives of one AST node.
+        # These lists are short, so compare each pair rather than allocating a Hash.
+        def validate_unique_directives_on_node(dir_nodes, type_resolver)
+          i = 1
+          while i < dir_nodes.size
+            dir_node = dir_nodes[i]
+            j = 0
+            while j < i
+              if dir_nodes[j].name == dir_node.name
+                raise_if_not_repeatable(dir_nodes[j], dir_node, type_resolver)
+                break
+              end
+              j += 1
+            end
+            i += 1
+          end
+          nil
+        end
+
+        # `prev_node` and `dir_node` apply the same directive to one location. Raise if it isn't repeatable.
+        # Unknown directives are skipped here; they're reported when they're applied.
+        #
+        # `location` describes the location in the error message, for example, `scalar T`.
+        def raise_if_not_repeatable(prev_node, dir_node, type_resolver, location = nil)
+          dir_class = type_resolver.directive_class(dir_node.name)
+          if dir_class && !dir_class.repeatable?
+            to_location = location ? " to #{location}" : ""
+            raise InvalidDocumentError.new("Directive @#{dir_node.name} is not repeatable, but it is applied#{to_location} more than once (at #{prev_node.line}:#{prev_node.col} and #{dir_node.line}:#{dir_node.col}).")
+          end
         end
 
         def args_to_kwargs(arg_owner, node, type_resolver)
