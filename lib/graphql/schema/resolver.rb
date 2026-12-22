@@ -76,7 +76,7 @@ module GraphQL
       def call
         q = context.query
         trace_objs = [object]
-        q.current_trace.begin_execute_field(field, @prepared_arguments, trace_objs, q)
+        q.current_trace.begin_execute_field(field, trace_objs, @prepared_arguments, q)
         is_ready = ready?(**@prepared_arguments)
         runner = @field_resolve_step.runner
         if runner.resolves_lazies && runner.schema.lazy?(is_ready)
@@ -115,7 +115,7 @@ module GraphQL
           new_return_value
         end
         q = context.query
-        q.current_trace.end_execute_field(field, @prepared_arguments, trace_objs, q, [result])
+        q.current_trace.end_execute_field(field, trace_objs, @prepared_arguments, q, [result])
         exec_result[exec_index] = result
       rescue GraphQL::UnauthorizedError => auth_err
         exec_result[exec_index] = begin

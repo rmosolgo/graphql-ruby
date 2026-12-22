@@ -88,6 +88,12 @@ module GraphQL
               end
             end
           end
+          # Built-in scalars are shared by every schema, so extending one here would also change the others.
+          definitions.each do |d|
+            if d.is_a?(GraphQL::Language::Nodes::ScalarTypeExtension) && !type_classes.key?(d.name) && GraphQL::Schema::BUILT_IN_TYPES.key?(d.name)
+              raise InvalidDocumentError, "Built-in scalar \"#{d.name}\" can't be extended."
+            end
+          end
           type_resolver = TypeResolver.new(types, directives, queued_directives, type_classes) { |type_name|
             types[type_name] ||= if (type_class = type_classes[type_name])
               type_class
@@ -164,43 +170,60 @@ module GraphQL
 
           replace_late_bound_types_with_built_in(types)
 
-          if schema_definition
-            if schema_definition.query
-              raise InvalidDocumentError.new("Specified query type \"#{schema_definition.query}\" not found in document.") unless types[schema_definition.query]
-              query_root_type = types[schema_definition.query]
-            end
+          # Root operation types may be declared in `schema { ... }` or in `extend schema { ... }`.
+          # Collect those declarations; a root operation type may only be declared once
+          # (repeating the same type name is harmless).
+          root_type_names = { query: nil, mutation: nil, subscription: nil }
+          root_type_defns = [schema_definition, *definitions.select { |d| d.is_a?(GraphQL::Language::Nodes::SchemaExtension) }].compact
+          root_type_defns.each do |root_type_defn|
+            root_type_names.each_key do |op_type|
+              type_name = root_type_defn.public_send(op_type)
+              next if type_name.nil?
 
-            if schema_definition.mutation
-              raise InvalidDocumentError.new("Specified mutation type \"#{schema_definition.mutation}\" not found in document.") unless types[schema_definition.mutation]
-              mutation_root_type = types[schema_definition.mutation]
+              prev_type_name = root_type_names[op_type]
+              if prev_type_name && prev_type_name != type_name
+                raise InvalidDocumentError.new("Must provide only one #{op_type} type in schema definition or extensions, found \"#{prev_type_name}\" and \"#{type_name}\".")
+              end
+              root_type_names[op_type] = type_name
             end
-
-            if schema_definition.subscription
-              raise InvalidDocumentError.new("Specified subscription type \"#{schema_definition.subscription}\" not found in document.") unless types[schema_definition.subscription]
-              subscription_root_type = types[schema_definition.subscription]
-            end
-
-            if schema_definition.query.nil? &&
-                schema_definition.mutation.nil? &&
-                schema_definition.subscription.nil?
-              # This schema may have been given with directives only,
-              # check for defaults:
-              query_root_type = types['Query']
-              mutation_root_type = types['Mutation']
-              subscription_root_type = types['Subscription']
-            end
-          else
-            query_root_type = types['Query']
-            mutation_root_type = types['Mutation']
-            subscription_root_type = types['Subscription']
           end
+
+          if schema_definition &&
+              (schema_definition.query || schema_definition.mutation || schema_definition.subscription)
+            # Only the declared root operation types are root types here;
+            # types named `Query`, `Mutation` or `Subscription` are regular types.
+            default_root_type_names = {}
+          else
+            # This schema definition was omitted or may have been given with directives only,
+            # check for defaults:
+            default_root_type_names = { query: 'Query', mutation: 'Mutation', subscription: 'Subscription' }
+          end
+
+          root_types = {}
+          root_type_names.each do |op_type, declared_type_name|
+            if declared_type_name
+              raise InvalidDocumentError.new("Specified #{op_type} type \"#{declared_type_name}\" not found in document.") unless types[declared_type_name]
+              root_types[op_type] = types[declared_type_name]
+            elsif (default_type_name = default_root_type_names[op_type])
+              # Unlike a declared root type, a default one is _optional_:
+              root_types[op_type] = types[default_type_name]
+            end
+          end
+          query_root_type = root_types[:query]
+          mutation_root_type = root_types[:mutation]
+          subscription_root_type = root_types[:subscription]
 
           raise InvalidDocumentError.new('Must provide schema definition with query type or a type named Query.') unless query_root_type
 
+          # Directive applications on types with extensions, for `validate_extension_directives`
+          extension_directives = nil #: Hash[String?, Hash[String, untyped]]?
           schema_extensions&.each do |ext|
             next if ext.is_a?(GraphQL::Language::Nodes::SchemaExtension)
 
             built_type = types[ext.name]
+            if !ext.directives.empty?
+              validate_extension_directives(ext, built_type.respond_to?(:ast_node) ? built_type.ast_node : nil, extension_directives ||= {}, type_resolver)
+            end
 
             case ext
             when GraphQL::Language::Nodes::ScalarTypeExtension
@@ -277,6 +300,7 @@ module GraphQL
 
             if schema_definition
               ast_node(schema_definition)
+              description(schema_definition.description)
               builder.build_directives(self, schema_definition, type_resolver)
               builder.apply_queued_directives(queued_directives)
             end
@@ -310,6 +334,7 @@ module GraphQL
 
           schema_extensions&.each do |ext|
             if ext.is_a?(GraphQL::Language::Nodes::SchemaExtension)
+              validate_extension_directives(ext, schema_definition, extension_directives ||= {}, type_resolver)
               build_directives(schema_class, ext, type_resolver)
             end
           end
@@ -489,6 +514,10 @@ module GraphQL
         def build_directives(definition, ast_node, type_resolver)
           return if ast_node.directives.empty?
 
+          if ast_node.directives.size > 1
+            validate_unique_directives_on_node(ast_node.directives, type_resolver)
+          end
+
           if ast_node.directives.all? { |dir_node| dir_node.name == "deprecated" || type_resolver.directive_without_arguments?(dir_node.name) }
             apply_directives(definition, ast_node, type_resolver)
           else
@@ -518,6 +547,72 @@ module GraphQL
             else
               definition.directive(dir_class, **options)
             end
+          end
+        end
+
+        EXTENSION_LOCATION_KINDS = {
+          GraphQL::Language::Nodes::ScalarTypeExtension => "scalar",
+          GraphQL::Language::Nodes::ObjectTypeExtension => "type",
+          GraphQL::Language::Nodes::InterfaceTypeExtension => "interface",
+          GraphQL::Language::Nodes::UnionTypeExtension => "union",
+          GraphQL::Language::Nodes::EnumTypeExtension => "enum",
+          GraphQL::Language::Nodes::InputObjectTypeExtension => "input",
+        }.freeze
+
+        # A type definition and its extensions are a single directive location, so a non-repeatable directive
+        # may be applied to only one of them. Extensions are built after definitions, so without this check,
+        # an extension's application would silently replace the definition's.
+        #
+        # This is called for each extension with directives, so documents without them pay nothing.
+        # `applications` holds directive applications by location (type name, or `nil` for the schema);
+        # each location starts with the applications on its definition (`definition_node`), if there is one.
+        def validate_extension_directives(ext, definition_node, applications, type_resolver)
+          return if ext.directives.empty?
+          key = ext.is_a?(GraphQL::Language::Nodes::SchemaExtension) ? nil : ext.name
+          applied = applications[key] ||= begin
+            seed = {}
+            definition_node&.directives&.each { |dir_node| seed[dir_node.name] ||= dir_node }
+            seed
+          end
+          ext.directives.each do |dir_node|
+            if (prev_node = applied[dir_node.name])
+              location = key.nil? ? "the schema" : "#{EXTENSION_LOCATION_KINDS[ext.class]} #{key}"
+              raise_if_not_repeatable(prev_node, dir_node, type_resolver, location)
+            else
+              applied[dir_node.name] = dir_node
+            end
+          end
+          nil
+        end
+
+        # Raise if a non-repeatable directive is applied more than once in `dir_nodes`, the directives of one AST node.
+        # These lists are short, so compare each pair rather than allocating a Hash.
+        def validate_unique_directives_on_node(dir_nodes, type_resolver)
+          i = 1
+          while i < dir_nodes.size
+            dir_node = dir_nodes[i]
+            j = 0
+            while j < i
+              if dir_nodes[j].name == dir_node.name
+                raise_if_not_repeatable(dir_nodes[j], dir_node, type_resolver)
+                break
+              end
+              j += 1
+            end
+            i += 1
+          end
+          nil
+        end
+
+        # `prev_node` and `dir_node` apply the same directive to one location. Raise if it isn't repeatable.
+        # Unknown directives are skipped here; they're reported when they're applied.
+        #
+        # `location` describes the location in the error message, for example, `scalar T`.
+        def raise_if_not_repeatable(prev_node, dir_node, type_resolver, location = nil)
+          dir_class = type_resolver.directive_class(dir_node.name)
+          if dir_class && !dir_class.repeatable?
+            to_location = location ? " to #{location}" : ""
+            raise InvalidDocumentError.new("Directive @#{dir_node.name} is not repeatable, but it is applied#{to_location} more than once (at #{prev_node.line}:#{prev_node.col} and #{dir_node.line}:#{dir_node.col}).")
           end
         end
 

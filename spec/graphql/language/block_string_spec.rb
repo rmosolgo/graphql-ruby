@@ -83,6 +83,14 @@ describe GraphQL::Language::BlockString do
         assert_equal(after, transformed_str, "Example ##{idx + 1}")
       end
     end
+
+    it "splits lines on any line terminator and removes tab indentation" do
+      assert_equal "Hello\nWorld", trim_whitespace("\r\n  Hello\r\n  World\r\n")
+      assert_equal "Hello\nWorld", trim_whitespace("\r  Hello\r  World\r")
+      assert_equal "Hello\n World", trim_whitespace("\n\tHello\n\t World\n")
+      assert_equal "Hello\nWorld", trim_whitespace("\n \tHello\n\t World\n")
+      assert_equal "", trim_whitespace("\t")
+    end
   end
 
   describe "printing" do

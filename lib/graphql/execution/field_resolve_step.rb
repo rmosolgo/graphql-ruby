@@ -37,6 +37,11 @@ module GraphQL
 
       attr_accessor :pending_steps, :arguments, :static_type
 
+      # A list can have one pending step per item. Deleting each from an Array scans the whole list.
+      def add_pending_step(step)
+        (@pending_steps ||= {}.compare_by_identity)[step] = true
+      end
+
       def path
         @path ||= [*@selections_step.path, @key].freeze
       end
@@ -119,7 +124,7 @@ module GraphQL
         set_current_field(nil)
       end
 
-      def add_graphql_error(result, key, err, return_type: @field_definition.type)
+      def add_graphql_error(result, key, err, return_type: @field_definition.type, is_from_array: false)
         err.path = path
         if err.ast_node.nil?
           err.ast_nodes = ast_nodes
@@ -128,7 +133,9 @@ module GraphQL
         if !err.is_a?(GraphQL::Execution::Skip)
           field_type = return_type
           should_propagate_null = field_type.non_null? #: bool
-          while (should_propagate_null == false && field_type.kind.wraps?)
+          # An error on the field itself only depends on the field's own nullability.
+          # Only an error on a list item looks through the list's wrappers for a non-null item type.
+          while (is_from_array && should_propagate_null == false && field_type.kind.wraps?)
             field_type = field_type.of_type
             should_propagate_null = field_type.non_null?
           end
@@ -411,7 +418,7 @@ module GraphQL
           end
         elsif field_result.is_a?(Finalizer)
           if field_result.is_a?(GraphQL::RuntimeError)
-            add_graphql_error(result_h, result_key, field_result, return_type: return_type)
+            add_graphql_error(result_h, result_key, field_result, return_type: return_type, is_from_array: is_from_array)
           else
             field_result.path = path
             @runner.add_finalizer(ctx.query, result_h, key, field_result)
@@ -731,7 +738,7 @@ module GraphQL
           end
         elsif field_result.is_a?(Finalizer)
           graphql_result[key] = if field_result.is_a?(GraphQL::RuntimeError)
-            add_graphql_error(graphql_result, key, field_result)
+            add_graphql_error(graphql_result, key, field_result, is_from_array: is_from_array)
           else
             field_result.path = path
             @runner.add_finalizer(@selections_step.query, graphql_result, key, field_result)
@@ -764,7 +771,7 @@ module GraphQL
                 @static_type.kind.object? ?
                   @runner.authorizes?(@static_type, @selections_step.query.context) :
                   (
-                    (runtime_type, _ignored_new_value = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
+                    (runtime_type, resolved_object = ResolveTypeStep.resolve_type(@static_type, field_result, @selections_step.query)) &&
                     runtime_type &&
                     @runner.authorizes?(runtime_type, @selections_step.query.context)
                   ))
@@ -779,13 +786,18 @@ module GraphQL
             key: key,
             is_from_array: is_from_array,
           )
-          ps = @pending_steps ||= []
-          ps << obj_step
+          add_pending_step(obj_step)
           @runner.add_step(obj_step)
         else
           next_result_h = {}.compare_by_identity
           @all_next_results << next_result_h
           @directive_finalizers&.each { |f| @runner.add_finalizer(@selections_step.query, next_result_h, nil, f) }
+          # Leave nil replacements to enqueue_next_steps, which compacts the object list first.
+          if runtime_type && !resolved_object.nil?
+            field_result = resolved_object
+            ResolveTypeStep.assert_valid_resolved_type(@static_type, runtime_type, field_result, self)
+            @runner.runtime_type_at[next_result_h] = runtime_type
+          end
           @all_next_objects << field_result
           @runner.static_type_at[next_result_h] = @static_type
           graphql_result[key] = next_result_h
@@ -882,10 +894,9 @@ module GraphQL
           end
         when :resolver_class
           results = Array.new(objects.size, nil)
-          ps = @pending_steps ||= []
           objects.each_with_index do |o, idx|
             resolver_inst = @field_definition.resolver.new(object: o, context: context, field: @field_definition)
-            ps << resolver_inst
+            add_pending_step(resolver_inst)
             resolver_inst.field_resolve_step = self
             resolver_inst.prepared_arguments = args_hash
             resolver_inst.exec_result = results

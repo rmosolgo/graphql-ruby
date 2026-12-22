@@ -823,6 +823,63 @@ describe GraphQL::StaticValidation::FieldsWillMerge do
     end
   end
 
+  describe "a conflict in sub-selections which were already compared under mutually exclusive parents" do
+    let(:schema) {
+      GraphQL::Schema.from_definition <<-GRAPHQL
+      type Query {
+        human: Human
+        catOrDog: CatOrDog
+      }
+
+      type Human {
+        pets: [Pet!]!
+      }
+
+      interface Pet {
+        name: String
+      }
+
+      type Dog implements Pet {
+        name: String
+        nickname: String
+        owner: Human
+      }
+
+      type Cat implements Pet {
+        name: String
+        owner: Human
+      }
+
+      union CatOrDog = Cat | Dog
+      GRAPHQL
+    }
+
+    let(:query_string) {%|
+      query A {
+        catOrDog {
+          ... on Dog { k: owner { ...F } }
+          ... on Cat { k: owner { ...G } }
+        }
+      }
+
+      query B {
+        human { ...F ...G }
+      }
+
+      fragment F on Human { p: pets { ... on Dog { x: name } } }
+      fragment G on Human { p: pets { ... on Dog { x: nickname } } }
+    |}
+
+    it "fails rule" do
+      assert_equal ["Field 'x' has a field conflict: name or nickname?"], error_messages
+    end
+
+    it "fails rule with the spec check" do
+      schema.allow_legacy_invalid_field_conflicts(false)
+      assert_equal ["Field 'x' has a field conflict: name or nickname?"], error_messages
+    end
+  end
+
   describe "arguments that are a list of enums, in fragments" do
     let(:schema) {
       GraphQL::Schema.from_definition <<-GRAPHQL
@@ -1997,11 +2054,21 @@ describe GraphQL::StaticValidation::FieldsWillMerge do
       }
     |}
 
-    # Known limitation: serialize_arg uses to_query_string which preserves AST
-    # key order for input objects. graphql-js treats different key orders as
-    # equivalent, but graphql-ruby currently does not.
-    it "reports a false positive argument conflict" do
-      assert error_messages.any? { |m| m.include?("argument conflict") }
+    it "passes rule" do
+      assert_equal [], errors
+    end
+
+    it "ignores the order of nested input object fields, but not the order of list items" do
+      nested_schema = GraphQL::Schema.from_definition <<~GRAPHQL
+        type Query { f(inputs: [In]): Int }
+        input In { a: Int b: Int nested: In }
+      GRAPHQL
+
+      res = nested_schema.validate("{ f(inputs: [{ a: 1, nested: { a: 1, b: 2 } }]) f(inputs: [{ nested: { b: 2, a: 1 }, a: 1 }]) }")
+      assert_equal [], res
+
+      res = nested_schema.validate("{ f(inputs: [{ a: 1 }, { b: 2 }]) f(inputs: [{ b: 2 }, { a: 1 }]) }")
+      assert_equal ["Field 'f' has an argument conflict: {inputs:\"[{a: 1}, {b: 2}]\"} or {inputs:\"[{b: 2}, {a: 1}]\"}?"], res.map(&:message)
     end
   end
 

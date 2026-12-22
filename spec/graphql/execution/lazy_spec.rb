@@ -229,6 +229,36 @@ describe GraphQL::Execution::Lazy do
     end
   end
 
+  describe "Schema.resolves_lazies?" do
+    it "is true when the schema registered a lazy class" do
+      schema = Class.new(GraphQL::Schema)
+      assert_equal false, schema.resolves_lazies?
+
+      schema.lazy_resolve(LazyHelpers::Wrapper, :item)
+      assert_equal true, schema.resolves_lazies?
+      assert_equal true, Class.new(schema).resolves_lazies?
+      assert_equal false, Class.new(GraphQL::Schema).resolves_lazies?
+
+      # Registering the same class again doesn't count twice:
+      schema = Class.new(GraphQL::Schema)
+      schema.lazy_resolve(GraphQL::Execution::Lazy, :value)
+      assert_equal false, schema.resolves_lazies?
+    end
+
+    it "doesn't depend on which values the schema has checked" do
+      schema = Class.new(GraphQL::Schema)
+      # These lookups are remembered in the same map as the registered classes:
+      assert_equal false, schema.lazy?(Object.new)
+      assert_equal false, schema.lazy?("a string")
+      assert_equal true, schema.lazy?(Class.new(GraphQL::Execution::Lazy).new { 1 })
+      assert_equal false, schema.resolves_lazies?
+
+      schema.lazy_resolve(LazyHelpers::Wrapper, :item)
+      assert_equal true, schema.lazy?(LazyHelpers::Wrapper.new(1))
+      assert_equal true, schema.resolves_lazies?
+    end
+  end
+
   describe "LazyMethodMap" do
     class SubWrapper < LazyHelpers::Wrapper; end
 
@@ -243,6 +273,23 @@ describe GraphQL::Execution::Lazy do
       assert_equal(:item, map.get(b))
       assert_equal(:item, map.get(sub_b))
       assert_equal(:value, map.get(s))
+    end
+
+    it "counts the registered classes, but not the classes it looked up" do
+      assert_equal 0, map.registered_size
+      map.set(LazyHelpers::Wrapper, :item)
+      map.set(LazyHelpers::SumAll, :value)
+      map.set(LazyHelpers::Wrapper, :item)
+      assert_equal 2, map.registered_size
+
+      assert_equal :item, map.get(SubWrapper.new(1))
+      assert_nil map.get(Object.new)
+      assert_equal 2, map.registered_size
+
+      copy = map.dup
+      copy.set(String, :to_s)
+      assert_equal 3, copy.registered_size
+      assert_equal 2, map.registered_size
     end
   end
 

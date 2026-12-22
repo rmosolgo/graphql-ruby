@@ -16537,112 +16537,6 @@
       "trustedPacketSequenceId": 101010101010,
       "trackEvent": {
         "categories": [
-          "Resolve Type"
-        ],
-        "categoryIids": [
-          "10101010101010"
-        ],
-        "debugAnnotations": [
-          {
-            "nameIid": "10101010101010",
-            "stringValueIid": "10101010101010",
-            "name": "resolved_type",
-            "stringValue": null
-          }
-        ],
-        "type": "TYPE_SLICE_BEGIN",
-        "nameIid": "10101010101010",
-        "trackUuid": "10101010101010",
-        "extraCounterValues": [
-          "10101010101010"
-        ],
-        "extraCounterTrackUuids": [
-          "10101010101010"
-        ],
-        "name": "Resolve Type: Thing"
-      },
-      "internedData": {
-        "debugAnnotationNames": [
-          {
-            "iid": "10101010101010",
-            "name": "resolved_type"
-          }
-        ],
-        "debugAnnotationStringValues": [
-          {
-            "iid": "10101010101010",
-            "str": "UGVyZmV0dG9TY2hlbWE6OkJvb2s=\n"
-          }
-        ]
-      },
-      "sequenceFlags": 101010101010
-    },
-    {
-      "timestamp": "10101010101010",
-      "trustedPacketSequenceId": 101010101010,
-      "trackEvent": {
-        "categories": [
-          "Resolve Type"
-        ],
-        "categoryIids": [
-          "10101010101010"
-        ],
-        "debugAnnotations": [
-          {
-            "nameIid": "10101010101010",
-            "stringValueIid": "10101010101010",
-            "name": "resolved_type",
-            "stringValue": null
-          }
-        ],
-        "type": "TYPE_SLICE_BEGIN",
-        "nameIid": "10101010101010",
-        "trackUuid": "10101010101010",
-        "extraCounterValues": [
-          "10101010101010"
-        ],
-        "extraCounterTrackUuids": [
-          "10101010101010"
-        ],
-        "name": "Resolve Type: Thing"
-      },
-      "sequenceFlags": 101010101010
-    },
-    {
-      "timestamp": "10101010101010",
-      "trustedPacketSequenceId": 101010101010,
-      "trackEvent": {
-        "type": "TYPE_SLICE_END",
-        "trackUuid": "10101010101010",
-        "extraCounterValues": [
-          "10101010101010"
-        ],
-        "extraCounterTrackUuids": [
-          "10101010101010"
-        ]
-      },
-      "sequenceFlags": 101010101010
-    },
-    {
-      "timestamp": "10101010101010",
-      "trustedPacketSequenceId": 101010101010,
-      "trackEvent": {
-        "type": "TYPE_SLICE_END",
-        "trackUuid": "10101010101010",
-        "extraCounterValues": [
-          "10101010101010"
-        ],
-        "extraCounterTrackUuids": [
-          "10101010101010"
-        ]
-      },
-      "sequenceFlags": 101010101010
-    },
-    {
-      "timestamp": "10101010101010",
-      "trustedPacketSequenceId": 101010101010,
-      "trackEvent": {
-        "categories": [
           "Authorized"
         ],
         "categoryIids": [
@@ -16657,6 +16551,18 @@
         "name": "Authorize: Review"
       },
       "internedData": {
+        "debugAnnotationNames": [
+          {
+            "iid": "10101010101010",
+            "name": "resolved_type"
+          }
+        ],
+        "debugAnnotationStringValues": [
+          {
+            "iid": "10101010101010",
+            "str": "UGVyZmV0dG9TY2hlbWE6OkJvb2s=\n"
+          }
+        ],
         "eventNames": [
           {
             "iid": "10101010101010",

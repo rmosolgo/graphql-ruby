@@ -8,14 +8,15 @@ module GraphQL
       # See "Block Strings" in https://github.com/facebook/graphql/blob/master/spec/Section%202%20--%20Language.md
       #: (String str) -> String
       def self.trim_whitespace(str)
+        str = str.gsub('\"""', '"""') if str.include?('\"""')
         # Early return for the most common cases:
         if str == ""
           return "".dup
-        elsif !(has_newline = str.include?("\n")) && !(str.start_with?(" "))
+        elsif !(has_newline = str.include?("\n") || str.include?("\r")) && !(str.start_with?(" ", "\t"))
           return str
         end
 
-        lines = has_newline ? str.split("\n") : [str]
+        lines = has_newline ? str.split(str.include?("\r") ? /\r\n|[\r\n]/ : "\n") : [str]
         common_indent = nil #: Integer?
 
         # find the common whitespace
@@ -25,7 +26,7 @@ module GraphQL
           end
           line_length = line.size
           leading = 0
-          while leading < line_length && line.getbyte(leading) == 32
+          while leading < line_length && ((byte = line.getbyte(leading)) == 32 || byte == 9)
             leading += 1
           end
           if leading < line_length && (common_indent.nil? || leading < common_indent)
@@ -62,6 +63,7 @@ module GraphQL
       # a Markdown code block).
       #: (String str, ?indent: String) -> String
       def self.print(str, indent: '')
+        str = str.gsub('"""', '\"""') if str.include?('"""')
         block_str = "".dup
         triple_quotes = "\"\"\"\n"
         block_str << indent

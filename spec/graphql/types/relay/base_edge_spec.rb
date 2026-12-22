@@ -57,4 +57,66 @@ describe GraphQL::Types::Relay::BaseEdge do
     assert_equal true, edge_type.default_relay?
     assert_equal true, GraphQL::Types::Relay::BaseEdge.default_relay?
   end
+
+  describe "authorization" do
+    module EdgeAuthorization
+      class Thing < GraphQL::Schema::Object
+        field :name, String, hash_key: :name
+      end
+
+      class CheckedThingEdge < GraphQL::Types::Relay::BaseEdge
+        node_type(Thing)
+
+        def self.authorized?(edge, context)
+          context[:checked_edges] << edge.node[:name]
+          edge.node[:name] != "hidden"
+        end
+      end
+
+      class CheckedThingConnection < GraphQL::Types::Relay::BaseConnection
+        edge_type(CheckedThingEdge)
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :checked_things, CheckedThingConnection, hash_key: :things
+        field :things, Thing.connection_type, hash_key: :things
+      end
+
+      module AuthorizedTypesTrace
+        def begin_authorized(type, object, context)
+          context[:authorized_types] << type.graphql_name
+          super
+        end
+      end
+
+      class Schema < GraphQL::Schema
+        query(Query)
+        trace_with(AuthorizedTypesTrace)
+      end
+    end
+
+    def exec_edge_authorization(query_str)
+      context = { checked_edges: [], authorized_types: [] }
+      root_value = { things: [{ name: "a" }, { name: "hidden" }, { name: "c" }] }
+      [EdgeAuthorization::Schema.execute(query_str, root_value: root_value, context: context).to_h, context]
+    end
+
+    it "calls authorized? when an edge class implements it" do
+      result, context = exec_edge_authorization("{ checkedThings { edges { node { name } } } }")
+      expected_edges = [{ "node" => { "name" => "a" } }, nil, { "node" => { "name" => "c" } }]
+      assert_equal({ "data" => { "checkedThings" => { "edges" => expected_edges } } }, result)
+      assert_equal ["a", "hidden", "c"], context[:checked_edges]
+      assert_equal 3, context[:authorized_types].count("CheckedThingEdge")
+    end
+
+    it "returns edges of types which don't implement authorized?" do
+      result, context = exec_edge_authorization("{ things { edges { cursor node { name } } nodes { name } } }")
+      assert_equal ["a", "hidden", "c"], result["data"]["things"]["edges"].map { |e| e["node"]["name"] }
+      assert_equal ["MQ", "Mg", "Mw"], result["data"]["things"]["edges"].map { |e| e["cursor"] }
+      assert_equal ["a", "hidden", "c"], result["data"]["things"]["nodes"].map { |n| n["name"] }
+      # The built-in `authorized?` methods always return true, so the new runtime doesn't call them.
+      expected_types = if_exec_next([], ["Query", "ThingConnection", "ThingEdge", "Thing", "ThingEdge", "Thing", "ThingEdge", "Thing", "Thing", "Thing", "Thing"])
+      assert_equal expected_types, context[:authorized_types]
+    end
+  end
 end

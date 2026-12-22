@@ -750,6 +750,83 @@ describe GraphQL::Schema::InputObject do
     end
   end
 
+  describe "overriding validate_non_null_input" do
+    class CustomValidationSchema < GraphQL::Schema
+      class LineItemInput < GraphQL::Schema::InputObject
+        argument :units, String, required: false
+        argument :count, Integer, required: false
+
+        def self.validate_non_null_input(input, ctx, max_errors: nil)
+          result = super
+          return result if result && !result.valid?
+
+          units = input["units"]
+          return result if units.nil? || units.match?(/\A\d+(\.\d+)?\z/)
+
+          result = GraphQL::Query::InputValidationResult.new
+          result.add_problem("'#{units}' is not a decimal number", ["units"])
+          result
+        end
+      end
+
+      class OrderInput < GraphQL::Schema::InputObject
+        argument :items, [LineItemInput]
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :add_line_item, String, resolve_static: true do
+          argument :item, LineItemInput
+        end
+
+        def self.add_line_item(context, item:)
+          "units=#{item[:units].inspect}"
+        end
+
+        def add_line_item(item:)
+          self.class.add_line_item(context, item: item)
+        end
+
+        field :add_order, Integer, resolve_static: true do
+          argument :order, OrderInput
+        end
+
+        def self.add_order(context, order:)
+          order[:items].size
+        end
+
+        def add_order(order:)
+          self.class.add_order(context, order: order)
+        end
+      end
+
+      query(Query)
+    end
+
+    it "runs the override for input object variables" do
+      res = CustomValidationSchema.execute("query($item: LineItemInput!) { addLineItem(item: $item) }", variables: { "item" => { "units" => "two" } })
+      assert_nil res["data"]
+      err = res["errors"].first
+      assert_equal "Variable $item of type LineItemInput! was provided invalid value for units ('two' is not a decimal number)", err["message"]
+      assert_equal [{ "path" => ["units"], "explanation" => "'two' is not a decimal number" }], err["extensions"]["problems"]
+
+      res = CustomValidationSchema.execute("query($item: LineItemInput!) { addLineItem(item: $item) }", variables: { "item" => { "units" => "2.5" } })
+      assert_equal({ "addLineItem" => "units=\"2.5\"" }, res["data"])
+    end
+
+    it "runs the override for nested input objects with their path" do
+      res = CustomValidationSchema.execute("query($order: OrderInput!) { addOrder(order: $order) }", variables: { "order" => { "items" => [{ "units" => "1" }, { "units" => "two" }] } })
+      assert_nil res["data"]
+      assert_equal [{ "path" => ["items", 1, "units"], "explanation" => "'two' is not a decimal number" }], res["errors"].first["extensions"]["problems"]
+    end
+
+    it "doesn't run the override when the fields are invalid" do
+      res = CustomValidationSchema.execute("query($item: LineItemInput!) { addLineItem(item: $item) }", variables: { "item" => { "units" => "two", "count" => "three" } })
+      problems = res["errors"].first["extensions"]["problems"]
+      assert_equal 1, problems.size
+      assert_equal ["count"], problems.first["path"]
+    end
+  end
+
   describe "when used with default_value" do
     it "comes as an instance" do
       res = Jazz::Schema.execute("{ defaultValueTest }")

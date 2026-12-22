@@ -169,18 +169,10 @@ module GraphQL
 
           if !str.valid_encoding? || !str.match?(VALID_STRING)
             raise_parse_error("Bad unicode escape in #{str.inspect}")
+          elsif !Lexer.replace_escaped_characters_in_place(str) || !str.valid_encoding?
+            raise_parse_error("Bad unicode escape in #{str.inspect}")
           else
-            begin
-              Lexer.replace_escaped_characters_in_place(str)
-            rescue RangeError
-              raise_parse_error("Bad unicode escape in #{str.inspect}")
-            end
-
-            if !str.valid_encoding?
-              raise_parse_error("Bad unicode escape in #{str.inspect}")
-            else
-              str
-            end
+            str
           end
         end
       end
@@ -355,6 +347,8 @@ module GraphQL
 
       # Replace any escaped unicode or whitespace with the _actual_ characters
       # To avoid allocating more strings, this modifies the string passed into it
+      # Returns false if an escape couldn't be encoded, leaving `raw_string` unmodified
+      #: (String raw_string) -> bool
       def self.replace_escaped_characters_in_place(raw_string)
         raw_string.gsub!(ESCAPED) do |matched_str|
           if (point_str_1 = $1 || $2)
@@ -377,7 +371,11 @@ module GraphQL
             ESCAPES_REPLACE[matched_str]
           end
         end
-        nil
+        true
+      rescue RangeError
+        # A code point was too large to encode. `gsub!` leaves `raw_string` unmodified when its block raises,
+        # so callers can report the original escape sequence.
+        false
       end
 
       # This is not used during parsing because the parser

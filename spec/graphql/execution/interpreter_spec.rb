@@ -1040,6 +1040,76 @@ describe GraphQL::Execution::Interpreter do
     end
   end
 
+  describe "list arguments with missing variables" do
+    class MissingListVariableSchema < GraphQL::Schema
+      class Item < GraphQL::Schema::InputObject
+        argument :name, String, required: false
+      end
+
+      class Slug < GraphQL::Schema::Scalar
+        def self.coerce_input(value, _ctx)
+          value.downcase
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :items, String, resolve_legacy_instance_method: true do
+          argument :list, [Item, null: true]
+        end
+
+        def items(list:)
+          list.map { |i| i&.to_h }.inspect
+        end
+
+        field :slugs, String, resolve_legacy_instance_method: true do
+          argument :list, [Slug, null: true]
+        end
+
+        def slugs(list:)
+          list.inspect
+        end
+
+        field :json, String, resolve_legacy_instance_method: true do
+          argument :list, [GraphQL::Types::JSON, null: true]
+        end
+
+        def json(list:)
+          list.inspect
+        end
+
+        field :matrix, String, resolve_legacy_instance_method: true do
+          argument :list, [[Int, null: true], null: true]
+        end
+
+        def matrix(list:)
+          list.inspect
+        end
+      end
+
+      query(Query)
+    end
+
+    it "uses null for list items that are missing variables" do
+      query_str = <<~GRAPHQL
+        query($item: Item, $slug: Slug, $json: JSON, $ints: [Int]) {
+          items(list: [{ name: "a" }, $item])
+          slugs(list: ["Home", $slug])
+          json(list: [1, $json])
+          matrix(list: [$ints])
+        }
+      GRAPHQL
+
+      res = MissingListVariableSchema.execute(query_str, variables: {})
+      expected_data = {
+        "items" => [{ name: "a" }, nil].inspect,
+        "slugs" => ["home", nil].inspect,
+        "json" => [1, nil].inspect,
+        "matrix" => [nil].inspect,
+      }
+      assert_equal expected_data, res["data"]
+    end
+  end
+
   describe "multiplex queries" do
     def exec_multiplex(...)
       InterpreterTest::Schema.multiplex(...)
