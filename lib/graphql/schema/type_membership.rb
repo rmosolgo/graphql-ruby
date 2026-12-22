@@ -36,7 +36,7 @@ module GraphQL
       def initialize(abstract_type, object_type, **options)
         @abstract_type = abstract_type
         @object_type = object_type
-        @options = options
+        @options = options.empty? ? EmptyObjects::EMPTY_HASH : options
       end
 
       # **Returns**
