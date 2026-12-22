@@ -1212,6 +1212,8 @@ module GraphQL
         end
 
         #: String?
+        attr_reader :description
+        #: String?
         attr_reader :query
         #: String?
         attr_reader :mutation
@@ -1231,13 +1233,14 @@ module GraphQL
 
         alias :children directives
 
-        #: (?query: untyped, ?mutation: untyped, ?subscription: untyped, ?directives: Array[Directive], ?line: Integer?, ?col: Integer?, ?pos: Integer?, ?filename: String?, ?source: untyped, ?definition_pos: Integer?) -> void
-        def initialize(query: nil, mutation: nil, subscription: nil, directives: NO_CHILDREN, line: nil, col: nil, pos: nil, filename: nil, source: nil, definition_pos: nil)
+        #: (?description: untyped, ?query: untyped, ?mutation: untyped, ?subscription: untyped, ?directives: Array[Directive], ?line: Integer?, ?col: Integer?, ?pos: Integer?, ?filename: String?, ?source: untyped, ?definition_pos: Integer?) -> void
+        def initialize(description: nil, query: nil, mutation: nil, subscription: nil, directives: NO_CHILDREN, line: nil, col: nil, pos: nil, filename: nil, source: nil, definition_pos: nil)
           @line = line
           @col = col
           @pos = pos
           @filename = filename
           @source = source
+          @description = description && -description
           @query = query
           @mutation = mutation
           @subscription = subscription
@@ -1245,8 +1248,8 @@ module GraphQL
           @definition_pos = definition_pos
         end
 
-        def self.from_a(filename, line, col, query, mutation, subscription, directives, comment: nil) # rubocop:disable Metrics/ParameterLists
-          self.new(filename: filename, line: line, col: col, query: query, mutation: mutation, subscription: subscription, directives: directives)
+        def self.from_a(filename, line, col, query, mutation, subscription, directives, description = nil, comment: nil) # rubocop:disable Metrics/ParameterLists
+          self.new(filename: filename, line: line, col: col, description: description, query: query, mutation: mutation, subscription: subscription, directives: directives)
         end
 
         def marshal_dump
@@ -1257,11 +1260,12 @@ module GraphQL
             @mutation,
             @subscription,
             @directives,
+            @description,
           ]
         end
 
         def marshal_load(values)
-          @line, @col, @filename, @query, @mutation, @subscription, @directives = values
+          @line, @col, @filename, @query, @mutation, @subscription, @directives, @description = values
         end
 
         @children_methods = {

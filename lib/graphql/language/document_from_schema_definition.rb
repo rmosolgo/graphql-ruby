@@ -36,8 +36,9 @@ module GraphQL
       end
 
       def build_schema_node
-        if !schema_respects_root_name_conventions?(@schema)
+        if !schema_respects_root_name_conventions?(@schema) || @schema.description
           GraphQL::Language::Nodes::SchemaDefinition.new(
+            description: @schema.description,
             query:  @types.query_root&.graphql_name,
             mutation: @types.mutation_root&.graphql_name,
             subscription: @types.subscription_root&.graphql_name,
@@ -333,7 +334,8 @@ module GraphQL
       def include_schema_node?
         always_include_schema ||
           !schema_respects_root_name_conventions?(schema) ||
-          !schema.schema_directives.empty?
+          !schema.schema_directives.empty? ||
+          !schema.description.nil?
       end
 
       def schema_respects_root_name_conventions?(schema)
