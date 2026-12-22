@@ -636,7 +636,7 @@
 
 
           <div class="method-source-code" id="method-c-new-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 824</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 830</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">lookup_hash</span>, <span class="ruby-identifier">directives</span>, <span class="ruby-identifier">queued_directives</span>, <span class="ruby-identifier">type_classes</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">missing_type_handler</span>)
   <span class="ruby-ivar">@lookup_hash</span> = <span class="ruby-identifier">lookup_hash</span>
   <span class="ruby-ivar">@directives</span> = <span class="ruby-identifier">directives</span>
@@ -706,7 +706,7 @@
 
 
           <div class="method-source-code" id="method-i-build_interface_now-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 848</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 854</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">build_interface_now</span>(<span class="ruby-identifier">interface_name</span>)
   <span class="ruby-ivar">@build_interface</span>&amp;.<span class="ruby-identifier">call</span>(<span class="ruby-identifier">interface_name</span>, <span class="ruby-keyword">self</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -756,7 +756,7 @@
 
 
           <div class="method-source-code" id="method-i-call-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 892</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 898</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">call</span>(<span class="ruby-identifier">ast_node</span>)
   <span class="ruby-keyword">case</span> <span class="ruby-identifier">ast_node</span>
   <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">TypeName</span>
@@ -822,7 +822,7 @@
 
 
           <div class="method-source-code" id="method-i-directive_class-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 877</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 883</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">directive_class</span>(<span class="ruby-identifier">name</span>)
   <span class="ruby-ivar">@directives</span>[<span class="ruby-identifier">name</span>]
 <span class="ruby-keyword">end</span></pre>
@@ -872,7 +872,7 @@
 
 
           <div class="method-source-code" id="method-i-directive_without_arguments-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 881</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 887</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">directive_without_arguments?</span>(<span class="ruby-identifier">name</span>)
   <span class="ruby-ivar">@directives_without_arguments</span> ||= {}
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@directives_without_arguments</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">name</span>)
@@ -929,7 +929,7 @@
 
 
           <div class="method-source-code" id="method-i-field_resolve_methods-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 867</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 873</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">field_resolve_methods</span>
   <span class="ruby-ivar">@field_resolve_methods</span> ||= <span class="ruby-constant">FieldResolveMethods</span>.<span class="ruby-identifier">new</span>
 <span class="ruby-keyword">end</span></pre>
@@ -979,7 +979,7 @@
 
 
           <div class="method-source-code" id="method-i-get_argument-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 857</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 863</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">get_argument</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">argument_name</span>)
   <span class="ruby-ivar">@arguments_by_owner</span> ||= {}.<span class="ruby-identifier">compare_by_identity</span>
   <span class="ruby-identifier">owner_arguments</span> = <span class="ruby-ivar">@arguments_by_owner</span>[<span class="ruby-identifier">owner</span>] ||= {}
@@ -1035,7 +1035,7 @@
 
 
           <div class="method-source-code" id="method-i-interface_module-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 840</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 846</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">interface_module</span>(<span class="ruby-identifier">type_name</span>, <span class="ruby-identifier">base_type</span>)
   <span class="ruby-ivar">@type_classes</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">type_name</span>) <span class="ruby-operator">||</span> <span class="ruby-constant">Builder</span>.<span class="ruby-identifier">new_interface_module</span>(<span class="ruby-identifier">type_name</span>, <span class="ruby-identifier">base_type</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -1085,7 +1085,7 @@
 
 
           <div class="method-source-code" id="method-i-register-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 872</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 878</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">register</span>(<span class="ruby-identifier">type</span>)
   <span class="ruby-ivar">@lookup_hash</span>[<span class="ruby-identifier">type</span>.<span class="ruby-identifier">graphql_name</span>] = <span class="ruby-identifier">type</span>
 <span class="ruby-keyword">end</span></pre>
@@ -1135,7 +1135,7 @@
 
 
           <div class="method-source-code" id="method-i-type_class-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 833</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/build_from_definition.rb, line 839</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">type_class</span>(<span class="ruby-identifier">type_name</span>, <span class="ruby-identifier">base_type</span>)
   <span class="ruby-ivar">@type_classes</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">type_name</span>) <span class="ruby-operator">||</span> <span class="ruby-constant">Class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">base_type</span>) {
     <span class="ruby-comment">#: self as singleton(GraphQL::Schema::Member)</span>
