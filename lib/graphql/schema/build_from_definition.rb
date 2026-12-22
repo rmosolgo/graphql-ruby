@@ -743,17 +743,21 @@ module GraphQL
               GraphQL::Language::Nodes::InputObjectTypeDefinition
               previous_definition = type_definitions[definition.name]
               type_definitions[definition.name] = definition
-              kind_and_name = "Type \"#{definition.name}\""
             when GraphQL::Language::Nodes::DirectiveDefinition
               previous_definition = directive_definitions[definition.name]
               directive_definitions[definition.name] = definition
-              kind_and_name = "Directive \"@#{definition.name}\""
             else
               # Schema definitions, extensions and executable definitions don't define a type or directive name
               next
             end
 
             if previous_definition
+              # Only build this string when there's an error to report
+              kind_and_name = if definition.is_a?(GraphQL::Language::Nodes::DirectiveDefinition)
+                "Directive \"@#{definition.name}\""
+              else
+                "Type \"#{definition.name}\""
+              end
               first_location = node_location(previous_definition)
               second_location = node_location(definition)
               location_details = if first_location && second_location
