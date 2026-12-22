@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Schema::Resolver::HasPayloadType - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Schema::Resolver::HasPayloadType"
+  >
+
+    <meta
+      name="description"
+      content="module GraphQL::Schema::Resolver::HasPayloadType: Adds field(...) helper to resolvers so that they can generate payload types. Or, an already-defined one can be attached with payload_type(...) ."
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Schema::Resolver::HasPayloadType - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="Adds field(...) helper to resolvers so that they can generate payload types. Or, an already-defined one can be attached with payload_type(...) .">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Schema::Resolver::HasPayloadType - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="Adds field(...) helper to resolvers so that they can generate payload types. Or, an already-defined one can be attached with payload_type(...) .">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../";
+  var index_rel_prefix = "../../../";
+</script>
+
+<script
+  src="../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../css/graphql_highlighter.css">
+<script src="../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li class="calls-super" ><a href="#method-i-field">field</a></li>
+
+        <li ><a href="#method-i-field_class">field_class</a></li>
+
+        <li ><a href="#method-i-object_class">object_class</a></li>
+
+        <li ><a href="#method-i-payload_type">payload_type</a></li>
+
+        <li class="calls-super" ><a href="#method-i-type">type</a></li>
+
+        <li ><a href="#method-i-type_expr">type_expr</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-schema-resolver-haspayloadtype">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema/Resolver.html">Resolver</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>HasPayloadType</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Schema::Resolver::HasPayloadType" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-schema-resolver-haspayloadtype" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Schema::Resolver::HasPayloadType</span>
+  </h1>
+
+  <section class="description">
+    
+<p>Adds <code>field(...)</code> helper to resolvers so that they can generate payload types.</p>
+
+<p>Or, an already-defined one can be attached with <code>payload_type(...)</code>.</p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="NO_INTERFACES" class="anchor-link">NO_INTERFACES</dt>
+
+        <dd>
+
+          
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-field" title="Link to this method">
+                  <span class="method-name">field</span>
+                  <span class="method-args">(*args, **kwargs, &amp;block)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/resolver/has_payload_type.rb, line 85</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">field</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">args</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
+  <span class="ruby-identifier">pt</span> = <span class="ruby-identifier">payload_type</span> <span class="ruby-comment"># make sure it&#39;s initialized with any inherited fields</span>
+  <span class="ruby-identifier">field_defn</span> = <span class="ruby-keyword">super</span>
+
+  <span class="ruby-comment"># Remove any inherited fields to avoid false conflicts at runtime</span>
+  <span class="ruby-identifier">prev_fields</span> = <span class="ruby-identifier">pt</span>.<span class="ruby-identifier">own_fields</span>[<span class="ruby-identifier">field_defn</span>.<span class="ruby-identifier">graphql_name</span>]
+  <span class="ruby-keyword">case</span> <span class="ruby-identifier">prev_fields</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Field</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">prev_fields</span>.<span class="ruby-identifier">owner</span> <span class="ruby-operator">!=</span> <span class="ruby-keyword">self</span>
+      <span class="ruby-identifier">pt</span>.<span class="ruby-identifier">own_fields</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">field_defn</span>.<span class="ruby-identifier">graphql_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">Array</span>
+    <span class="ruby-identifier">prev_fields</span>.<span class="ruby-identifier">reject!</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span> <span class="ruby-identifier">f</span>.<span class="ruby-identifier">owner</span> <span class="ruby-operator">!=</span> <span class="ruby-keyword">self</span> }
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">prev_fields</span>.<span class="ruby-identifier">empty?</span>
+      <span class="ruby-identifier">pt</span>.<span class="ruby-identifier">own_fields</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">field_defn</span>.<span class="ruby-identifier">graphql_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">pt</span>.<span class="ruby-identifier">add_field</span>(<span class="ruby-identifier">field_defn</span>, <span class="ruby-value">method_conflict_warning</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>)
+  <span class="ruby-identifier">field_defn</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="field_class-instance_method" class="legacy-anchor"></span>
+<div id="method-i-field_class" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-field_class" title="Link to this method">
+                  <span class="method-name">field_class</span>
+                  <span class="method-args">(new_class = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-field_class-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/resolver/has_payload_type.rb, line 50</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">field_class</span>(<span class="ruby-identifier">new_class</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_class</span>
+    <span class="ruby-ivar">@field_class</span> = <span class="ruby-identifier">new_class</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@field_class</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@field_class</span>
+    <span class="ruby-ivar">@field_class</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">find_inherited_value</span>(<span class="ruby-value">:</span><span class="ruby-value">field_class</span>, <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Field</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="object_class-instance_method" class="legacy-anchor"></span>
+<div id="method-i-object_class" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-object_class" title="Link to this method">
+                    <span class="method-callseq">
+                      object_class(Class | nil new_class) &rarr; Class
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-object_class-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/resolver/has_payload_type.rb, line 72</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">object_class</span>(<span class="ruby-identifier">new_class</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_class</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@payload_type</span>)
+      <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Can&#39;t configure `object_class(...)` after the payload type has already been initialized. Move this configuration higher up the class definition.</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-ivar">@object_class</span> = <span class="ruby-identifier">new_class</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@object_class</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">find_inherited_value</span>(<span class="ruby-value">:</span><span class="ruby-value">object_class</span>, <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Object</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>An object class to use for deriving return types</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_class</code> (<code>Class, nil</code>) — Defaults to <a href="../Object.html"><code>GraphQL::Schema::Object</code></a></p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Class</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="payload_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-payload_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-payload_type" title="Link to this method">
+                    <span class="method-callseq">
+                      payload_type(Class | nil new_payload_type) &rarr; Class
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-payload_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/resolver/has_payload_type.rb, line 30</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">payload_type</span>(<span class="ruby-identifier">new_payload_type</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_payload_type</span>
+    <span class="ruby-ivar">@payload_type</span> = <span class="ruby-identifier">new_payload_type</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@payload_type</span> ||= <span class="ruby-identifier">generate_payload_type</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Call this method to get the derived return type of the mutation, or use it as a configuration method to assign a return type instead of generating one.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_payload_type</code> (<code>Class, nil</code>) — If a type definition class is provided, it will be used as the return type of the mutation field</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Class</code> — The object type which this mutation returns.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+        <div class="aliases">
+          Also aliased as: <a href="HasPayloadType.html#method-i-type_expr">type_expr</a>
+        </div>
+
+
+
+      </div>
+
+
+      <span id="type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-type" title="Link to this method">
+                  <span class="method-name">type</span>
+                  <span class="method-args">(new_type = nil, null: nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/resolver/has_payload_type.rb, line 37</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">type</span>(<span class="ruby-identifier">new_type</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-value">null:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_type</span>
+    <span class="ruby-identifier">payload_type</span>(<span class="ruby-identifier">new_type</span>)
+    <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">null</span>.<span class="ruby-identifier">nil?</span>
+      <span class="ruby-keyword">self</span>.<span class="ruby-identifier">null</span>(<span class="ruby-identifier">null</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">super</span>()
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="type_expr-instance_method" class="legacy-anchor"></span>
+<div id="method-i-type_expr" class="method-detail anchor-link method-alias">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-type_expr" title="Link to this method">
+                  <span class="method-name">type_expr</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <div class="aliases">
+          Alias for: <a href="HasPayloadType.html#method-i-payload_type">payload_type</a>
+        </div>
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

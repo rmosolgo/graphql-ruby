@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta name="keywords" content="ruby,documentation,GraphQL Ruby 2.6.17 API Documentation">
+
+    <meta
+      name="description"
+      content="GraphQL Ruby 2.6.17 API Documentation: graphql &lt;img src=“” height=“40” alt=“graphql-ruby”/&gt; …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="GraphQL Ruby 2.6.17 API Documentation">
+
+
+  <meta
+    property="og:description"
+    content="API documentation for GraphQL Ruby 2.6.17 API Documentation - Browse classes, modules, and methods"
+  >
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GraphQL Ruby 2.6.17 API Documentation">
+
+
+  <meta
+    name="twitter:description"
+    content="API documentation for GraphQL Ruby 2.6.17 API Documentation - Browse classes, modules, and methods"
+  >
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "./";
+  var index_rel_prefix = "./";
+</script>
+
+<script
+  src="./js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="./js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="./js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="./css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="css/graphql_highlighter.css">
+<script src="js/graphql_highlighter.js" defer></script>
+<body role="document" class="file has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="./index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main">
+
+  
+<span id="label-graphql+-3Cimg+src-3D-22https-3A-2F-2Fcloud.githubusercontent.com-2Fassets-2F2231765-2F9094460-2Fcb43861e-3b66-11e5-9fbf-71066ff3ab13.png-22+height-3D-2240-22+alt-3D-22graphql-ruby-22-2F-3E" class="legacy-anchor"></span>
+<h1 id="graphql-img-srchttpscloudgithubusercontentcomassets22317659094460cb43861e-3b66-11e5-9fbf-71066ff3ab13png-height40-altgraphql-ruby"><a href="#graphql-img-srchttpscloudgithubusercontentcomassets22317659094460cb43861e-3b66-11e5-9fbf-71066ff3ab13png-height40-altgraphql-ruby">graphql <img src="https://cloud.githubusercontent.com/assets/2231765/9094460/cb43861e-3b66-11e5-9fbf-71066ff3ab13.png" height="40" alt="graphql-ruby"></a></h1>
+
+<p><a href="https://github.com/rmosolgo/graphql-ruby/actions/workflows/ci.yaml"><img src="https://github.com/rmosolgo/graphql-ruby/actions/workflows/ci.yaml/badge.svg" alt="CI Suite"></a> <a href="https://rubygems.org/gems/graphql"><img src="https://badge.fury.io/rb/graphql.svg" alt="Gem Version"></a></p>
+
+<p>A Ruby implementation of <a href="https://graphql.org/">GraphQL</a>.</p>
+<ul><li>
+<p><a href="https://graphql-ruby.org/">Website</a></p>
+</li><li>
+<p><a href="https://www.rubydoc.info/github/rmosolgo/graphql-ruby">API Documentation</a></p>
+</li><li>
+<p><a href="https://buttondown.email/graphql-ruby">Newsletter</a></p>
+</li></ul>
+
+<span id="label-Installation" class="legacy-anchor"></span>
+<h2 id="installation"><a href="#installation">Installation</a></h2>
+
+<p>Install from RubyGems by adding it to your <code>Gemfile</code>, then bundling.</p>
+
+<pre class="ruby"><span class="ruby-comment"># Gemfile</span>
+<span class="ruby-identifier">gem</span> <span class="ruby-string">&#39;</span><span class="ruby-string">graphql</span><span class="ruby-string">&#39;</span>
+</pre>
+
+<pre>$ bundle install</pre>
+
+<span id="label-Getting+Started" class="legacy-anchor"></span>
+<h2 id="getting-started"><a href="#getting-started">Getting Started</a></h2>
+
+<pre>$ rails generate graphql:install</pre>
+
+<p>After this, you may need to run <code>bundle install</code> again, as by default graphiql-rails is added on installation.</p>
+
+<p>Or, see <a href="https://graphql-ruby.org/development/getting_started.html">“Getting Started”</a>.</p>
+
+<span id="label-Upgrade" class="legacy-anchor"></span>
+<h2 id="upgrade"><a href="#upgrade">Upgrade</a></h2>
+
+<p>I also sell <a href="https://graphql.pro">GraphQL::Pro</a> which provides several features on top of the <a href="GraphQL.html"><code>GraphQL</code></a> runtime, including:</p>
+<ul><li>
+<p><a href="https://graphql-ruby.org/operation_store/overview">Persisted queries</a></p>
+</li><li>
+<p><a href="https://graphql-ruby.org/changesets/overview">API versioning</a></p>
+</li><li>
+<p><a href="https://graphql-ruby.org/defer/overview">Streaming payloads</a></p>
+</li><li>
+<p><a href="https://graphql-ruby.org/object_cache/overview">Server-side caching</a></p>
+</li><li>
+<p><a href="https://graphql-ruby.org/limiters/overview">Rate limiters</a></p>
+</li><li>
+<p>Subscriptions backends for <a href="https://graphql-ruby.org/subscriptions/pusher_implementation">Pusher</a> and <a href="https://graphql-ruby.org/subscriptions/ably_implementation">Ably</a></p>
+</li><li>
+<p>Authorization plugins for <a href="https://graphql-ruby.org/authorization/pundit_integration">Pundit</a> and <a href="https://graphql-ruby.org/authorization/can_can_integration">CanCan</a></p>
+</li></ul>
+
+<p>Besides that, Pro customers get email support and an opportunity to support graphql-ruby’s development!</p>
+
+<span id="label-Goals" class="legacy-anchor"></span>
+<h2 id="goals"><a href="#goals">Goals</a></h2>
+<ul><li>
+<p>Implement the <a href="GraphQL.html"><code>GraphQL</code></a> spec &amp; support a Relay front end</p>
+</li><li>
+<p>Provide idiomatic, plain-Ruby API with similarities to reference implementation where possible</p>
+</li><li>
+<p>Support Ruby on Rails and Relay</p>
+</li></ul>
+
+<span id="label-Getting+Involved" class="legacy-anchor"></span>
+<h2 id="getting-involved"><a href="#getting-involved">Getting Involved</a></h2>
+<ul><li>
+<p><strong>Say hi &amp; ask questions</strong> in the #graphql-ruby channel on <a href="https://discord.com/invite/xud7bH9">Discord</a>.</p>
+</li><li>
+<p><strong>Report bugs</strong> by posting a description, full stack trace, and all relevant code in a <a href="https://github.com/rmosolgo/graphql-ruby/issues">GitHub issue</a>.</p>
+</li><li>
+<p><strong>Start hacking</strong> with the <a href="https://graphql-ruby.org/development">Development guide</a>.</p>
+</li></ul>
+
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

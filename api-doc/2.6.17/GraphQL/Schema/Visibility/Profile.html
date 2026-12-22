@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Schema::Visibility::Profile - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Schema::Visibility::Profile"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Schema::Visibility::Profile: This class filters the types, fields, arguments, enum values, and directives in a schema based on the given context . It’s like Warden , but has some differences: …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Schema::Visibility::Profile - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="This class filters the types, fields, arguments, enum values, and directives in a schema based on the given context . It’s like Warden , but has some differences: …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Schema::Visibility::Profile - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="This class filters the types, fields, arguments, enum values, and directives in a schema based on the given context . It’s like Warden , but has some differences: …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../";
+  var index_rel_prefix = "../../../";
+</script>
+
+<script
+  src="../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../css/graphql_highlighter.css">
+<script src="../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-from_context">from_context</a></li>
+
+        <li ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-all_types">all_types</a></li>
+
+        <li ><a href="#method-i-all_types_h">all_types_h</a></li>
+
+        <li ><a href="#method-i-argument">argument</a></li>
+
+        <li ><a href="#method-i-arguments">arguments</a></li>
+
+        <li ><a href="#method-i-directive_exists-3F">directive_exists?</a></li>
+
+        <li ><a href="#method-i-directives">directives</a></li>
+
+        <li ><a href="#method-i-enum_values">enum_values</a></li>
+
+        <li ><a href="#method-i-field">field</a></li>
+
+        <li ><a href="#method-i-field_on_visible_interface-3F">field_on_visible_interface?</a></li>
+
+        <li ><a href="#method-i-fields">fields</a></li>
+
+        <li class="calls-super" ><a href="#method-i-freeze">freeze</a></li>
+
+        <li ><a href="#method-i-interfaces">interfaces</a></li>
+
+        <li ><a href="#method-i-loadable-3F">loadable?</a></li>
+
+        <li ><a href="#method-i-loadable_possible_types">loadable_possible_types</a></li>
+
+        <li ><a href="#method-i-loaded_types">loaded_types</a></li>
+
+        <li ><a href="#method-i-mutation_root">mutation_root</a></li>
+
+        <li ><a href="#method-i-possible_types">possible_types</a></li>
+
+        <li ><a href="#method-i-preload">preload</a></li>
+
+        <li ><a href="#method-i-query_root">query_root</a></li>
+
+        <li ><a href="#method-i-reachable_type-3F">reachable_type?</a></li>
+
+        <li ><a href="#method-i-subscription_root">subscription_root</a></li>
+
+        <li ><a href="#method-i-type">type</a></li>
+
+        <li ><a href="#method-i-visible_enum_value-3F">visible_enum_value?</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-schema-visibility-profile">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema/Visibility.html">Visibility</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Profile</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Schema::Visibility::Profile" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-schema-visibility-profile" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Schema::Visibility::Profile</span>
+  </h1>
+
+  <section class="description">
+    
+<p>This class filters the types, fields, arguments, enum values, and directives in a schema based on the given <code>context</code>.</p>
+
+<p>It’s like <a href="../Warden.html"><code>Warden</code></a>, but has some differences:</p>
+<ul><li>
+<p>It doesn’t use <a href="../../Schema.html">Schema</a>‘s top-level caches (eg <a href="../../Schema.html#method-c-references_to">Schema.references_to</a>, <a href="../../Schema.html#method-c-possible_types">Schema.possible_types</a>, <a href="../../Schema.html#method-c-types">Schema.types</a>)</p>
+</li><li>
+<p>It doesn’t hide <a href="../Interface.html"><code>Interface</code></a> or <a href="../Union.html"><code>Union</code></a> types when all their possible types are hidden. (Instead, those types should implement <code>.visible?</code> to hide in that case.)</p>
+</li><li>
+<p>It checks <code>.visible?</code> on root introspection types</p>
+</li><li>
+<p>It can be used to cache profiles by name for re-use across queries</p>
+</li></ul>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-name" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-name" title="Link to this attribute">
+            <span class="method-name">name</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Symbol, nil</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="from_context-class_method" class="legacy-anchor"></span>
+<div id="method-c-from_context" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-from_context" title="Link to this method">
+                    <span class="method-callseq">
+                      from_context(ctx, schema) &rarr; Schema::Visibility::Profile
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-from_context-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 24</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">from_context</span>(<span class="ruby-identifier">ctx</span>, <span class="ruby-identifier">schema</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">ctx</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">types</span>) <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">types</span> = <span class="ruby-identifier">ctx</span>.<span class="ruby-identifier">types</span>).<span class="ruby-identifier">is_a?</span>(<span class="ruby-keyword">self</span>)
+    <span class="ruby-identifier">types</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">visibility</span>.<span class="ruby-identifier">profile_for</span>(<span class="ruby-identifier">ctx</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Profile.html"><code>Schema::Visibility::Profile</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-new" title="Link to this method">
+                  <span class="method-name">new</span>
+                  <span class="method-args">(name: nil, context:, schema:, visibility:)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 85</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">name:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">context:</span>, <span class="ruby-value">schema:</span>, <span class="ruby-value">visibility:</span>)
+  <span class="ruby-ivar">@name</span> = <span class="ruby-identifier">name</span>
+  <span class="ruby-ivar">@context</span> = <span class="ruby-identifier">context</span>
+  <span class="ruby-ivar">@schema</span> = <span class="ruby-identifier">schema</span>
+  <span class="ruby-ivar">@visibility</span> = <span class="ruby-identifier">visibility</span>
+  <span class="ruby-ivar">@all_types</span> = {}
+  <span class="ruby-ivar">@all_types_loaded</span> = <span class="ruby-keyword">false</span>
+  <span class="ruby-ivar">@unvisited_types</span> = []
+  <span class="ruby-ivar">@all_directives</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_visible</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">member</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">member</span>] = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">member</span>, <span class="ruby-ivar">@context</span>) }.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_visible_fields</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">owner</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">field</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">field</span>] = <span class="ruby-identifier">visible_field_for</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field</span>)
+    <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+  }.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_visible_arguments</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">owner</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">arg</span>] = <span class="ruby-keyword">if</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">arg</span>] <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">arg_type</span> = <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">type</span>.<span class="ruby-identifier">unwrap</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">arg_type</span>]
+        <span class="ruby-keyword">case</span> <span class="ruby-identifier">owner</span>
+        <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Field</span>
+          <span class="ruby-ivar">@cached_visible_fields</span>[<span class="ruby-identifier">owner</span>.<span class="ruby-identifier">owner</span>][<span class="ruby-identifier">owner</span>]
+        <span class="ruby-keyword">when</span> <span class="ruby-constant">Class</span>
+          <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">owner</span>]
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Unexpected argument owner for `</span><span class="ruby-string">#{</span><span class="ruby-identifier">arg</span>.<span class="ruby-identifier">path</span><span class="ruby-string">}</span><span class="ruby-string">`: </span><span class="ruby-string">#{</span><span class="ruby-identifier">owner</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">else</span>
+        <span class="ruby-keyword">false</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_parent_fields</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">type</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">type</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">field_name</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">field_name</span>] = <span class="ruby-identifier">type</span>.<span class="ruby-identifier">get_field</span>(<span class="ruby-identifier">field_name</span>, <span class="ruby-ivar">@context</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_parent_arguments</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">arg_owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">arg_owner</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">arg_name</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">arg_name</span>] = <span class="ruby-identifier">arg_owner</span>.<span class="ruby-identifier">get_argument</span>(<span class="ruby-identifier">arg_name</span>, <span class="ruby-ivar">@context</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_possible_types</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">type</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">type</span>] = <span class="ruby-identifier">possible_types_for</span>(<span class="ruby-identifier">type</span>) }.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_enum_values</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">enum_t</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">values</span> = <span class="ruby-identifier">non_duplicate_items</span>(<span class="ruby-identifier">enum_t</span>.<span class="ruby-identifier">enum_values</span>(<span class="ruby-ivar">@context</span>), <span class="ruby-ivar">@cached_visible</span>)
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">values</span>.<span class="ruby-identifier">size</span> <span class="ruby-operator">==</span> <span class="ruby-value">0</span>
+      <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Enum</span><span class="ruby-operator">::</span><span class="ruby-constant">MissingValuesError</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">enum_t</span>)
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">enum_t</span>] = <span class="ruby-identifier">values</span>
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_fields</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">owner</span>] = <span class="ruby-identifier">non_duplicate_items</span>(<span class="ruby-identifier">owner</span>.<span class="ruby-identifier">all_field_definitions</span>.<span class="ruby-identifier">each</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">ensure_loaded</span>), <span class="ruby-ivar">@cached_visible_fields</span>[<span class="ruby-identifier">owner</span>])
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@cached_arguments</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">owner</span>] = <span class="ruby-identifier">non_duplicate_items</span>(<span class="ruby-identifier">owner</span>.<span class="ruby-identifier">all_argument_definitions</span>, <span class="ruby-ivar">@cached_visible_arguments</span>[<span class="ruby-identifier">owner</span>])
+  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-ivar">@loadable_possible_types</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">union_type</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">union_type</span>] = <span class="ruby-identifier">union_type</span>.<span class="ruby-identifier">possible_types</span> }.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-comment"># Combined cache for field(owner, field_name) — avoids repeated kind check + parent lookup + visibility check</span>
+  <span class="ruby-ivar">@cached_field_result</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">owner</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>[<span class="ruby-identifier">owner</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">field_name</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">field_name</span>] = <span class="ruby-identifier">compute_field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>) }
+  }.<span class="ruby-identifier">compare_by_identity</span>
+
+  <span class="ruby-comment"># Cache for type(type_name) — avoids repeated get_type + visibility + referenced? checks</span>
+  <span class="ruby-ivar">@cached_type_result</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">type_name</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">type_name</span>] = <span class="ruby-identifier">compute_type</span>(<span class="ruby-identifier">type_name</span>) }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="all_types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-all_types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-all_types" title="Link to this method">
+                  <span class="method-name">all_types</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-all_types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 247</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">all_types</span>
+  <span class="ruby-identifier">load_all_types</span>
+  <span class="ruby-ivar">@all_types</span>.<span class="ruby-identifier">values</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="all_types_h-instance_method" class="legacy-anchor"></span>
+<div id="method-i-all_types_h" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-all_types_h" title="Link to this method">
+                  <span class="method-name">all_types_h</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-all_types_h-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 252</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">all_types_h</span>
+  <span class="ruby-identifier">load_all_types</span>
+  <span class="ruby-ivar">@all_types</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-argument" title="Link to this method">
+                  <span class="method-name">argument</span>
+                  <span class="method-args">(owner, arg_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 200</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">arg_name</span>)
+  <span class="ruby-identifier">arg</span> = <span class="ruby-ivar">@cached_parent_arguments</span>[<span class="ruby-identifier">owner</span>][<span class="ruby-identifier">arg_name</span>]
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+    <span class="ruby-identifier">visible_arg</span> = <span class="ruby-keyword">nil</span> <span class="ruby-comment">#: untyped</span>
+    <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg_defn</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">if</span> <span class="ruby-ivar">@cached_visible_arguments</span>[<span class="ruby-identifier">owner</span>][<span class="ruby-identifier">arg_defn</span>]
+        <span class="ruby-keyword">if</span> <span class="ruby-identifier">visible_arg</span>.<span class="ruby-identifier">nil?</span>
+          <span class="ruby-identifier">visible_arg</span> = <span class="ruby-identifier">arg_defn</span>
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-identifier">raise_duplicate_definition</span>(<span class="ruby-identifier">visible_arg</span>, <span class="ruby-identifier">arg_defn</span>)
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-identifier">visible_arg</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">arg</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible_arguments</span>[<span class="ruby-identifier">owner</span>][<span class="ruby-identifier">arg</span>]
+      <span class="ruby-identifier">arg</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-keyword">nil</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="arguments-instance_method" class="legacy-anchor"></span>
+<div id="method-i-arguments" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-arguments" title="Link to this method">
+                  <span class="method-name">arguments</span>
+                  <span class="method-args">(owner)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-arguments-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 196</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">owner</span>)
+  <span class="ruby-ivar">@cached_arguments</span>[<span class="ruby-identifier">owner</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="directive_exists?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-directive_exists-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-directive_exists-3F" title="Link to this method">
+                  <span class="method-name">directive_exists?</span>
+                  <span class="method-args">(dir_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-directive_exists-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 261</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">directive_exists?</span>(<span class="ruby-identifier">dir_name</span>)
+  <span class="ruby-identifier">directives</span>.<span class="ruby-identifier">any?</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">d</span><span class="ruby-operator">|</span> <span class="ruby-identifier">d</span>.<span class="ruby-identifier">graphql_name</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">dir_name</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="directives-instance_method" class="legacy-anchor"></span>
+<div id="method-i-directives" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-directives" title="Link to this method">
+                  <span class="method-name">directives</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-directives-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 265</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">directives</span>
+  <span class="ruby-ivar">@all_directives</span> ||= <span class="ruby-ivar">@visibility</span>.<span class="ruby-identifier">all_directives</span>.<span class="ruby-identifier">select</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">dir</span><span class="ruby-operator">|</span>
+    <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">dir</span>] <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@visibility</span>.<span class="ruby-identifier">all_references</span>[<span class="ruby-identifier">dir</span>].<span class="ruby-identifier">any?</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">ref</span><span class="ruby-operator">|</span> <span class="ruby-identifier">ref</span> <span class="ruby-operator">==</span> <span class="ruby-keyword">true</span> <span class="ruby-operator">||</span> (<span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">ref</span>] <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">referenced?</span>(<span class="ruby-identifier">ref</span>)) }
+  }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="enum_values-instance_method" class="legacy-anchor"></span>
+<div id="method-i-enum_values" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-enum_values" title="Link to this method">
+                  <span class="method-name">enum_values</span>
+                  <span class="method-args">(owner)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-enum_values-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 257</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">enum_values</span>(<span class="ruby-identifier">owner</span>)
+  <span class="ruby-ivar">@cached_enum_values</span>[<span class="ruby-identifier">owner</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-field" title="Link to this method">
+                  <span class="method-name">field</span>
+                  <span class="method-args">(owner, field_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 188</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>)
+  <span class="ruby-ivar">@cached_field_result</span>[<span class="ruby-identifier">owner</span>][<span class="ruby-identifier">field_name</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="field_on_visible_interface?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-field_on_visible_interface-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-field_on_visible_interface-3F" title="Link to this method">
+                  <span class="method-name">field_on_visible_interface?</span>
+                  <span class="method-args">(field, owner)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-field_on_visible_interface-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 160</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">field_on_visible_interface?</span>(<span class="ruby-identifier">field</span>, <span class="ruby-identifier">owner</span>)
+  <span class="ruby-identifier">ints</span> = <span class="ruby-identifier">owner</span>.<span class="ruby-identifier">interface_type_memberships</span>.<span class="ruby-identifier">map</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">abstract_type</span>)
+  <span class="ruby-identifier">field_name</span> = <span class="ruby-identifier">field</span>.<span class="ruby-identifier">graphql_name</span>
+  <span class="ruby-identifier">filtered_ints</span> = <span class="ruby-identifier">interfaces</span>(<span class="ruby-identifier">owner</span>)
+  <span class="ruby-identifier">any_interface_has_field</span> = <span class="ruby-keyword">false</span> <span class="ruby-comment">#: bool</span>
+  <span class="ruby-identifier">any_interface_has_visible_field</span> = <span class="ruby-keyword">false</span> <span class="ruby-comment">#: bool</span>
+  <span class="ruby-identifier">ints</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">int_t</span><span class="ruby-operator">|</span>
+    <span class="ruby-keyword">if</span> (<span class="ruby-identifier">_int_f_defn</span> = <span class="ruby-ivar">@cached_parent_fields</span>[<span class="ruby-identifier">int_t</span>][<span class="ruby-identifier">field_name</span>])
+      <span class="ruby-identifier">any_interface_has_field</span> = <span class="ruby-keyword">true</span>
+
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">filtered_ints</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">int_t</span>) <span class="ruby-comment"># TODO cycles, or maybe not necessary since previously checked? &amp;&amp; @cached_visible_fields[owner][field]</span>
+        <span class="ruby-identifier">any_interface_has_visible_field</span> = <span class="ruby-keyword">true</span>
+        <span class="ruby-keyword">break</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">any_interface_has_field</span>
+    <span class="ruby-identifier">any_interface_has_visible_field</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">true</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="fields-instance_method" class="legacy-anchor"></span>
+<div id="method-i-fields" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-fields" title="Link to this method">
+                  <span class="method-name">fields</span>
+                  <span class="method-args">(owner)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-fields-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 192</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">fields</span>(<span class="ruby-identifier">owner</span>)
+  <span class="ruby-ivar">@cached_fields</span>[<span class="ruby-identifier">owner</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="freeze-instance_method" class="legacy-anchor"></span>
+<div id="method-i-freeze" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-freeze" title="Link to this method">
+                  <span class="method-name">freeze</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-freeze-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 37</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_visible</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_visible</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_visible_fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_visible_fields</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type</span>, <span class="ruby-identifier">fields</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@cached_visible_fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_visible_arguments</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_visible_arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type</span>, <span class="ruby-identifier">fields</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@cached_visible_arguments</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_parent_fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_parent_fields</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type</span>, <span class="ruby-identifier">fields</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@cached_parent_fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_parent_arguments</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_parent_arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type</span>, <span class="ruby-identifier">args</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">args</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">args</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@cached_parent_arguments</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_possible_types</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_possible_types</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_enum_values</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_enum_values</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_fields</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_fields</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_arguments</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_arguments</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@loadable_possible_types</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@loadable_possible_types</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_field_result</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_field_result</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">_</span>, <span class="ruby-identifier">h</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">h</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@cached_field_result</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@cached_type_result</span>.<span class="ruby-identifier">default_proc</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@cached_type_result</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="interfaces-instance_method" class="legacy-anchor"></span>
+<div id="method-i-interfaces" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-interfaces" title="Link to this method">
+                  <span class="method-name">interfaces</span>
+                  <span class="method-args">(obj_or_int_type)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-interfaces-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 227</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">interfaces</span>(<span class="ruby-identifier">obj_or_int_type</span>)
+  <span class="ruby-identifier">ints</span> = <span class="ruby-identifier">obj_or_int_type</span>.<span class="ruby-identifier">interface_type_memberships</span>
+    .<span class="ruby-identifier">select</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">itm</span><span class="ruby-operator">|</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">itm</span>] <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">itm</span>.<span class="ruby-identifier">abstract_type</span>] }
+    .<span class="ruby-identifier">map!</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">abstract_type</span>)
+  <span class="ruby-identifier">ints</span>.<span class="ruby-identifier">uniq!</span> <span class="ruby-comment"># Remove any duplicate interfaces implemented via other interfaces</span>
+  <span class="ruby-identifier">ints</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="loadable?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-loadable-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-loadable-3F" title="Link to this method">
+                  <span class="method-name">loadable?</span>
+                  <span class="method-args">(t, _ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-loadable-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 271</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">loadable?</span>(<span class="ruby-identifier">t</span>, <span class="ruby-identifier">_ctx</span>)
+  <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">t</span>] <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-identifier">referenced?</span>(<span class="ruby-identifier">t</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="loadable_possible_types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-loadable_possible_types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-loadable_possible_types" title="Link to this method">
+                  <span class="method-name">loadable_possible_types</span>
+                  <span class="method-args">(t, _ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-loadable_possible_types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 275</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">loadable_possible_types</span>(<span class="ruby-identifier">t</span>, <span class="ruby-identifier">_ctx</span>)
+  <span class="ruby-ivar">@loadable_possible_types</span>[<span class="ruby-identifier">t</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="loaded_types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-loaded_types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-loaded_types" title="Link to this method">
+                  <span class="method-name">loaded_types</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-loaded_types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 279</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">loaded_types</span>
+  <span class="ruby-ivar">@all_types</span>.<span class="ruby-identifier">values</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="mutation_root-instance_method" class="legacy-anchor"></span>
+<div id="method-i-mutation_root" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-mutation_root" title="Link to this method">
+                  <span class="method-name">mutation_root</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-mutation_root-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 239</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">mutation_root</span>
+  ((<span class="ruby-identifier">t</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">mutation</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">t</span>]) <span class="ruby-operator">?</span> <span class="ruby-identifier">t</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="possible_types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-possible_types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-possible_types" title="Link to this method">
+                  <span class="method-name">possible_types</span>
+                  <span class="method-args">(type)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-possible_types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 223</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type</span>)
+  <span class="ruby-ivar">@cached_possible_types</span>[<span class="ruby-identifier">type</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="preload-instance_method" class="legacy-anchor"></span>
+<div id="method-i-preload" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-preload" title="Link to this method">
+                  <span class="method-name">preload</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-preload-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 292</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">preload</span>
+  <span class="ruby-identifier">load_all_types</span>
+  <span class="ruby-ivar">@all_types</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type_name</span>, <span class="ruby-identifier">type_defn</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">type</span>(<span class="ruby-identifier">type_name</span>)
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">type_defn</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">fields?</span>
+      <span class="ruby-identifier">fields</span>(<span class="ruby-identifier">type_defn</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span>
+        <span class="ruby-identifier">field</span>(<span class="ruby-identifier">type_defn</span>, <span class="ruby-identifier">f</span>.<span class="ruby-identifier">graphql_name</span>)
+        <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">f</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+          <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">f</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">graphql_name</span>)
+        <span class="ruby-keyword">end</span>
+
+        <span class="ruby-identifier">resolver_class</span> = <span class="ruby-identifier">f</span>.<span class="ruby-identifier">resolver</span>
+        <span class="ruby-keyword">if</span> <span class="ruby-identifier">resolver_class</span>
+          <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">resolver_class</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+            <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">resolver_class</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">graphql_name</span>)
+          <span class="ruby-keyword">end</span>
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+      <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">introspection_system</span>.<span class="ruby-identifier">dynamic_fields</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span>
+        <span class="ruby-identifier">field</span>(<span class="ruby-identifier">type_defn</span>, <span class="ruby-identifier">f</span>.<span class="ruby-identifier">graphql_name</span>)
+      <span class="ruby-keyword">end</span>
+      <span class="ruby-identifier">interfaces</span>(<span class="ruby-identifier">type_defn</span>)
+    <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">type_defn</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">input_object?</span>
+      <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">type_defn</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+        <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">type_defn</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">graphql_name</span>)
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">type_defn</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">enum?</span>
+      <span class="ruby-identifier">enum_values</span>(<span class="ruby-identifier">type_defn</span>)
+    <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">type_defn</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">union?</span>
+      <span class="ruby-identifier">loadable_possible_types</span>(<span class="ruby-identifier">type_defn</span>, <span class="ruby-ivar">@context</span>)
+      <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">introspection_system</span>.<span class="ruby-identifier">dynamic_fields</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span>
+        <span class="ruby-identifier">field</span>(<span class="ruby-identifier">type_defn</span>, <span class="ruby-identifier">f</span>.<span class="ruby-identifier">graphql_name</span>)
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type_defn</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query</span>
+    <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">introspection_system</span>.<span class="ruby-identifier">entry_points</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">f</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+        <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">f</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">graphql_name</span>)
+      <span class="ruby-keyword">end</span>
+      <span class="ruby-identifier">field</span>(<span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query</span>, <span class="ruby-identifier">f</span>.<span class="ruby-identifier">graphql_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">introspection_system</span>.<span class="ruby-identifier">dynamic_fields</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">f</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">f</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">graphql_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">directives</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">directive</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">directive</span>).<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">directive_argument</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">directive</span>, <span class="ruby-identifier">directive_argument</span>.<span class="ruby-identifier">graphql_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-ivar">@cached_arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">owner</span>, <span class="ruby-identifier">args</span><span class="ruby-operator">|</span>
+    <span class="ruby-ivar">@cached_parent_arguments</span>[<span class="ruby-identifier">owner</span>]
+
+    <span class="ruby-identifier">args</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">if</span> (<span class="ruby-identifier">loads_type</span> = <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">loads</span>)
+        <span class="ruby-identifier">loadable?</span>(<span class="ruby-identifier">loads_type</span>, <span class="ruby-ivar">@context</span>)
+        <span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">loads_type</span>)
+        <span class="ruby-keyword">if</span> <span class="ruby-identifier">loads_type</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">union?</span>
+          <span class="ruby-identifier">loadable_possible_types</span>(<span class="ruby-identifier">loads_type</span>, <span class="ruby-ivar">@context</span>)
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="query_root-instance_method" class="legacy-anchor"></span>
+<div id="method-i-query_root" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-query_root" title="Link to this method">
+                  <span class="method-name">query_root</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-query_root-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 235</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">query_root</span>
+  ((<span class="ruby-identifier">t</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">t</span>]) <span class="ruby-operator">?</span> <span class="ruby-identifier">t</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="reachable_type?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-reachable_type-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-reachable_type-3F" title="Link to this method">
+                  <span class="method-name">reachable_type?</span>
+                  <span class="method-args">(type_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-reachable_type-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 283</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">reachable_type?</span>(<span class="ruby-identifier">type_name</span>)
+  <span class="ruby-identifier">load_all_types</span>
+  <span class="ruby-operator">!</span><span class="ruby-operator">!</span><span class="ruby-ivar">@all_types</span>[<span class="ruby-identifier">type_name</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription_root-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscription_root" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-subscription_root" title="Link to this method">
+                  <span class="method-name">subscription_root</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscription_root-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 243</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_root</span>
+  ((<span class="ruby-identifier">t</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">subscription</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">t</span>]) <span class="ruby-operator">?</span> <span class="ruby-identifier">t</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-type" title="Link to this method">
+                  <span class="method-name">type</span>
+                  <span class="method-args">(type_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 184</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">type</span>(<span class="ruby-identifier">type_name</span>)
+  <span class="ruby-ivar">@cached_type_result</span>[<span class="ruby-identifier">type_name</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="visible_enum_value?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-visible_enum_value-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-visible_enum_value-3F" title="Link to this method">
+                  <span class="method-name">visible_enum_value?</span>
+                  <span class="method-args">(enum_value, _ctx = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-visible_enum_value-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/visibility/profile.rb, line 288</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">visible_enum_value?</span>(<span class="ruby-identifier">enum_value</span>, <span class="ruby-identifier">_ctx</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-ivar">@cached_visible</span>[<span class="ruby-identifier">enum_value</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

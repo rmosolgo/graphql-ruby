@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Dataloader - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Dataloader"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Dataloader: This plugin supports Fiber-based concurrency, along with GraphQL::Dataloader::Source. Examples Example: Installing Dataloader"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Dataloader - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="This plugin supports Fiber-based concurrency, along with GraphQL::Dataloader::Source. Examples Example: Installing Dataloader">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Dataloader - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="This plugin supports Fiber-based concurrency, along with GraphQL::Dataloader::Source. Examples Example: Installing Dataloader">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../";
+  var index_rel_prefix = "../";
+</script>
+
+<script
+  src="../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../css/graphql_highlighter.css">
+<script src="../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-new">new</a></li>
+
+        <li ><a href="#method-c-use">use</a></li>
+
+        <li ><a href="#method-c-with_dataloading">with_dataloading</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-cleanup_fiber">cleanup_fiber</a></li>
+
+        <li ><a href="#method-i-clear_cache">clear_cache</a></li>
+
+        <li ><a href="#method-i-get_fiber_variables">get_fiber_variables</a></li>
+
+        <li ><a href="#method-i-merge_records">merge_records</a></li>
+
+        <li ><a href="#method-i-nonblocking-3F">nonblocking?</a></li>
+
+        <li ><a href="#method-i-run">run</a></li>
+
+        <li ><a href="#method-i-run_fiber">run_fiber</a></li>
+
+        <li ><a href="#method-i-run_isolated">run_isolated</a></li>
+
+        <li ><a href="#method-i-set_fiber_variables">set_fiber_variables</a></li>
+
+        <li ><a href="#method-i-spawn_fiber">spawn_fiber</a></li>
+
+        <li ><a href="#method-i-with">with</a></li>
+
+        <li ><a href="#method-i-yield">yield</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-dataloader">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Dataloader</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Dataloader" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-dataloader" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Dataloader</span>
+  </h1>
+
+  <section class="description">
+    
+<p>This plugin supports Fiber-based concurrency, along with <a href="Dataloader/Source.html"><code>GraphQL::Dataloader::Source</code></a>.</p>
+
+<p><strong>Examples</strong></p>
+
+<p><strong>Example: Installing <a href="Dataloader.html"><code>Dataloader</code></a></strong></p>
+
+<pre class="ruby"><span class="ruby-keyword">class</span> <span class="ruby-constant">MySchema</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span>
+  <span class="ruby-identifier">use</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Dataloader</span>
+<span class="ruby-keyword">end</span>
+</pre>
+
+<p><strong>Example: Waiting for batch-loaded data in a <a href="../GraphQL.html"><code>GraphQL</code></a> field</strong></p>
+
+<pre class="ruby"><span class="ruby-identifier">field</span> <span class="ruby-value">:</span><span class="ruby-value">team</span>, <span class="ruby-constant">Types</span><span class="ruby-operator">::</span><span class="ruby-constant">Team</span>, <span class="ruby-value">null</span><span class="ruby-value">:</span> <span class="ruby-keyword">true</span>
+
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">team</span>
+  <span class="ruby-identifier">dataloader</span>.<span class="ruby-identifier">with</span>(<span class="ruby-constant">Sources</span><span class="ruby-operator">::</span><span class="ruby-constant">Record</span>, <span class="ruby-constant">Team</span>).<span class="ruby-identifier">load</span>(<span class="ruby-identifier">object</span>.<span class="ruby-identifier">team_id</span>)
+<span class="ruby-keyword">end</span>
+</pre>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-c-default_fiber_limit" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-c-default_fiber_limit" title="Link to this attribute">
+            <span class="method-name">default_fiber_limit</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-c-default_nonblocking" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-c-default_nonblocking" title="Link to this attribute">
+            <span class="method-name">default_nonblocking</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-fiber_limit" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-fiber_limit" title="Link to this attribute">
+            <span class="method-name">fiber_limit</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Integer, nil</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-new" title="Link to this method">
+                  <span class="method-name">new</span>
+                  <span class="method-args">(nonblocking: self.class.default_nonblocking, fiber_limit: self.class.default_fiber_limit)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 67</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">nonblocking:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">default_nonblocking</span>, <span class="ruby-value">fiber_limit:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">default_fiber_limit</span>)
+  <span class="ruby-ivar">@source_cache</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">k</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">k</span>] = {} }.<span class="ruby-identifier">compare_by_identity</span>
+  <span class="ruby-ivar">@pending_source_set</span> = <span class="ruby-constant">Set</span>.<span class="ruby-identifier">new</span>.<span class="ruby-identifier">compare_by_identity</span>
+  <span class="ruby-ivar">@pending_sources</span> = []
+  <span class="ruby-ivar">@pending_jobs</span> = []
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">nonblocking</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-ivar">@nonblocking</span> = <span class="ruby-identifier">nonblocking</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@fiber_limit</span> = <span class="ruby-identifier">fiber_limit</span>
+  <span class="ruby-ivar">@lazies_at_depth</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">k</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">k</span>] = [] }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="use-class_method" class="legacy-anchor"></span>
+<div id="method-c-use" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-use" title="Link to this method">
+                  <span class="method-name">use</span>
+                  <span class="method-args">(schema, nonblocking: nil, fiber_limit: nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-use-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 39</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">use</span>(<span class="ruby-identifier">schema</span>, <span class="ruby-value">nonblocking:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">fiber_limit:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">dataloader_class</span> = <span class="ruby-keyword">if</span> <span class="ruby-identifier">nonblocking</span>
+    <span class="ruby-identifier">warn</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">`nonblocking: true` is deprecated from `GraphQL::Dataloader`, please use `GraphQL::Dataloader::AsyncDataloader` instead. Docs: https://graphql-ruby.org/dataloader/async_dataloader.</span><span class="ruby-string">&quot;</span>)
+    <span class="ruby-constant">Class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-keyword">self</span>) { <span class="ruby-keyword">self</span>.<span class="ruby-identifier">default_nonblocking</span> = <span class="ruby-keyword">true</span> }
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">self</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">fiber_limit</span>
+    <span class="ruby-identifier">dataloader_class</span> = <span class="ruby-constant">Class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">dataloader_class</span>)
+    <span class="ruby-identifier">dataloader_class</span>.<span class="ruby-identifier">default_fiber_limit</span> = <span class="ruby-identifier">fiber_limit</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">dataloader_class</span> = <span class="ruby-identifier">dataloader_class</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="with_dataloading-class_method" class="legacy-anchor"></span>
+<div id="method-c-with_dataloading" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-with_dataloading" title="Link to this method">
+                  <span class="method-name">with_dataloading</span>
+                  <span class="method-args">(&amp;block)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-with_dataloading-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 57</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">with_dataloading</span>(<span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
+  <span class="ruby-identifier">dataloader</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">new</span>
+  <span class="ruby-identifier">result</span> = <span class="ruby-keyword">nil</span> <span class="ruby-comment">#: untyped</span>
+  <span class="ruby-identifier">dataloader</span>.<span class="ruby-identifier">append_job</span> {
+    <span class="ruby-identifier">result</span> = <span class="ruby-identifier">block</span>.<span class="ruby-identifier">call</span>(<span class="ruby-identifier">dataloader</span>)
+  }
+  <span class="ruby-identifier">dataloader</span>.<span class="ruby-identifier">run</span>
+  <span class="ruby-identifier">result</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Call the block with a <a href="Dataloader.html"><code>Dataloader</code></a> instance, then run all enqueued jobs and return the result of the block.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="cleanup_fiber-instance_method" class="legacy-anchor"></span>
+<div id="method-i-cleanup_fiber" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-cleanup_fiber" title="Link to this method">
+                  <span class="method-name">cleanup_fiber</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-cleanup_fiber-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 126</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">cleanup_fiber</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This method is called when <a href="Dataloader.html"><code>Dataloader</code></a> is finished using a fiber. Use it to perform any cleanup, such as releasing database connections (if required manually)</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="clear_cache-instance_method" class="legacy-anchor"></span>
+<div id="method-i-clear_cache" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-clear_cache" title="Link to this method">
+                    <span class="method-callseq">
+                      clear_cache() &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-clear_cache-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 199</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">clear_cache</span>
+  <span class="ruby-ivar">@source_cache</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">_source_class</span>, <span class="ruby-identifier">batched_sources</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">batched_sources</span>.<span class="ruby-identifier">each_value</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">clear_cache</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Clear any already-loaded objects from <a href="Dataloader/Source.html"><code>Source</code></a> caches</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="get_fiber_variables-instance_method" class="legacy-anchor"></span>
+<div id="method-i-get_fiber_variables" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-get_fiber_variables" title="Link to this method">
+                    <span class="method-callseq">
+                      get_fiber_variables() &rarr; Hash[Symbol, Object]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-get_fiber_variables-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 97</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">get_fiber_variables</span>
+  <span class="ruby-identifier">fiber_vars</span> = {}
+  <span class="ruby-constant">Thread</span>.<span class="ruby-identifier">current</span>.<span class="ruby-identifier">keys</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">fiber_var_key</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">fiber_vars</span>[<span class="ruby-identifier">fiber_var_key</span>] = <span class="ruby-constant">Thread</span>.<span class="ruby-identifier">current</span>[<span class="ruby-identifier">fiber_var_key</span>]
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">fiber_vars</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This is called before the fiber is spawned, from the parent context (i.e. from the thread or fiber that it is scheduled from).</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Hash&lt;Symbol, Object&gt;</code> — <a href="Current.html"><code>Current</code></a> fiber-local variables</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="merge_records-instance_method" class="legacy-anchor"></span>
+<div id="method-i-merge_records" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-merge_records" title="Link to this method">
+                    <span class="method-callseq">
+                      merge_records(Array[ActiveRecord::Base] records, Symbol index_by:) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-merge_records-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 331</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">merge_records</span>(<span class="ruby-identifier">records</span>, <span class="ruby-value">index_by:</span> <span class="ruby-value">:</span><span class="ruby-value">id</span>)
+  <span class="ruby-identifier">records_by_class</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">h</span>, <span class="ruby-identifier">k</span><span class="ruby-operator">|</span> <span class="ruby-identifier">h</span>[<span class="ruby-identifier">k</span>] = {} }
+  <span class="ruby-identifier">records</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">r</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">records_by_class</span>[<span class="ruby-identifier">r</span>.<span class="ruby-identifier">class</span>][<span class="ruby-identifier">r</span>.<span class="ruby-identifier">public_send</span>(<span class="ruby-identifier">index_by</span>)] = <span class="ruby-identifier">r</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">records_by_class</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">r_class</span>, <span class="ruby-identifier">records</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">with</span>(<span class="ruby-constant">ActiveRecordSource</span>, <span class="ruby-identifier">r_class</span>).<span class="ruby-identifier">merge</span>(<span class="ruby-identifier">records</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Pre-warm the <a href="Dataloader.html"><code>Dataloader</code></a> cache with ActiveRecord objects which were loaded elsewhere. These will be used by <a href="Dataloader/ActiveRecordSource.html"><code>Dataloader::ActiveRecordSource</code></a>, <a href="Dataloader/ActiveRecordAssociationSource.html"><code>Dataloader::ActiveRecordAssociationSource</code></a> and their helper methods, <code>dataload_record</code> and <code>dataload_association</code>.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>records</code> (<code>Array&lt;ActiveRecord::Base&gt;</code>) — Already-loaded records to warm the cache with</p>
+</li><li>
+<p><code>index_by</code> (<code>Symbol</code>) — The attribute to use as the cache key. (Should match <code>find_by:</code> when using <a href="Dataloader/ActiveRecordSource.html"><code>ActiveRecordSource</code></a>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="nonblocking?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-nonblocking-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-nonblocking-3F" title="Link to this method">
+                  <span class="method-name">nonblocking?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-nonblocking-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 84</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">nonblocking?</span>
+  <span class="ruby-ivar">@nonblocking</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="run-instance_method" class="legacy-anchor"></span>
+<div id="method-i-run" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-run" title="Link to this method">
+                    <span class="method-callseq">
+                      run(nil | Execution::Multiplex trace_query_lazy:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-run-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 251</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">run</span>(<span class="ruby-value">trace_query_lazy:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">trace</span> = <span class="ruby-constant">Fiber</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_current_multiplex</span>]&amp;.<span class="ruby-identifier">current_trace</span>
+  <span class="ruby-identifier">jobs_fiber_limit</span>, <span class="ruby-identifier">total_fiber_limit</span> = <span class="ruby-identifier">calculate_fiber_limit</span>
+  <span class="ruby-identifier">job_fibers</span> = []
+  <span class="ruby-identifier">next_job_fibers</span> = []
+  <span class="ruby-identifier">source_fibers</span> = []
+  <span class="ruby-identifier">next_source_fibers</span> = []
+  <span class="ruby-identifier">first_pass</span> = <span class="ruby-keyword">true</span> <span class="ruby-comment">#: bool</span>
+  <span class="ruby-identifier">manager</span> = <span class="ruby-identifier">spawn_fiber</span> <span class="ruby-keyword">do</span>
+    <span class="ruby-identifier">trace</span>&amp;.<span class="ruby-identifier">begin_dataloader</span>(<span class="ruby-keyword">self</span>)
+    <span class="ruby-keyword">while</span> <span class="ruby-identifier">first_pass</span> <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">job_fibers</span>.<span class="ruby-identifier">empty?</span>
+      <span class="ruby-identifier">first_pass</span> = <span class="ruby-keyword">false</span>
+
+      <span class="ruby-identifier">run_pending_steps</span>(<span class="ruby-identifier">trace</span>, <span class="ruby-identifier">job_fibers</span>, <span class="ruby-identifier">next_job_fibers</span>, <span class="ruby-identifier">jobs_fiber_limit</span>, <span class="ruby-identifier">source_fibers</span>, <span class="ruby-identifier">next_source_fibers</span>, <span class="ruby-identifier">total_fiber_limit</span>)
+
+      <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@lazies_at_depth</span>.<span class="ruby-identifier">empty?</span>
+        <span class="ruby-identifier">with_trace_query_lazy</span>(<span class="ruby-identifier">trace_query_lazy</span>) <span class="ruby-keyword">do</span>
+          <span class="ruby-keyword">if</span> <span class="ruby-identifier">enqueue_next_pending_lazies</span>(<span class="ruby-ivar">@lazies_at_depth</span>)
+            <span class="ruby-identifier">job_fibers</span>.<span class="ruby-identifier">unshift</span>(<span class="ruby-identifier">spawn_job_fiber</span>(<span class="ruby-identifier">trace</span>))
+            <span class="ruby-identifier">run_pending_steps</span>(<span class="ruby-identifier">trace</span>, <span class="ruby-identifier">job_fibers</span>, <span class="ruby-identifier">next_job_fibers</span>, <span class="ruby-identifier">jobs_fiber_limit</span>, <span class="ruby-identifier">source_fibers</span>, <span class="ruby-identifier">next_source_fibers</span>, <span class="ruby-identifier">total_fiber_limit</span>)
+          <span class="ruby-keyword">end</span>
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-identifier">trace</span>&amp;.<span class="ruby-identifier">end_dataloader</span>(<span class="ruby-keyword">self</span>)
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">run_fiber</span>(<span class="ruby-identifier">manager</span>)
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">manager</span>.<span class="ruby-identifier">alive?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: Manager fiber didn&#39;t terminate properly.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">job_fibers</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: job fibers should have exited but </span><span class="ruby-string">#{</span><span class="ruby-identifier">job_fibers</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string"> remained</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">source_fibers</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: source fibers should have exited but </span><span class="ruby-string">#{</span><span class="ruby-identifier">source_fibers</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string"> remained</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+<span class="ruby-keyword">rescue</span> <span class="ruby-constant">UncaughtThrowError</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">e</span>
+  <span class="ruby-identifier">throw</span> <span class="ruby-identifier">e</span>.<span class="ruby-identifier">tag</span>, <span class="ruby-identifier">e</span>.<span class="ruby-identifier">value</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>trace_query_lazy</code> (<code>nil, Execution::Multiplex</code>)</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="run_fiber-instance_method" class="legacy-anchor"></span>
+<div id="method-i-run_fiber" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-run_fiber" title="Link to this method">
+                  <span class="method-name">run_fiber</span>
+                  <span class="method-args">(f)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-run_fiber-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 296</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">run_fiber</span>(<span class="ruby-identifier">f</span>)
+  <span class="ruby-identifier">f</span>.<span class="ruby-identifier">resume</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="run_isolated-instance_method" class="legacy-anchor"></span>
+<div id="method-i-run_isolated" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-run_isolated" title="Link to this method">
+                  <span class="method-name">run_isolated</span>
+                  <span class="method-args">() { || ... }</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-run_isolated-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 207</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">run_isolated</span>
+  <span class="ruby-identifier">prev_queue</span> = <span class="ruby-ivar">@pending_jobs</span>
+  <span class="ruby-identifier">prev_pending_keys</span> = {}
+  <span class="ruby-identifier">prev_lazies_at_depth</span> = <span class="ruby-ivar">@lazies_at_depth</span>
+  <span class="ruby-ivar">@lazies_at_depth</span> = <span class="ruby-ivar">@lazies_at_depth</span>.<span class="ruby-identifier">dup</span>.<span class="ruby-identifier">clear</span>
+  <span class="ruby-comment"># Clear pending loads but keep already-cached records</span>
+  <span class="ruby-comment"># in case they are useful to the given block.</span>
+  <span class="ruby-ivar">@source_cache</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">source_class</span>, <span class="ruby-identifier">batched_sources</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">batched_sources</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">batch_args</span>, <span class="ruby-identifier">batched_source_instance</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">batched_source_instance</span>.<span class="ruby-identifier">pending?</span>
+        <span class="ruby-identifier">prev_pending_keys</span>[<span class="ruby-identifier">batched_source_instance</span>] = <span class="ruby-identifier">batched_source_instance</span>.<span class="ruby-identifier">pending</span>.<span class="ruby-identifier">dup</span>
+        <span class="ruby-identifier">batched_source_instance</span>.<span class="ruby-identifier">pending</span>.<span class="ruby-identifier">clear</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-ivar">@pending_jobs</span> = []
+  <span class="ruby-identifier">res</span> = <span class="ruby-keyword">nil</span> <span class="ruby-comment">#: untyped</span>
+  <span class="ruby-comment"># Make sure the block is inside a Fiber, so it can `Fiber.yield`</span>
+  <span class="ruby-identifier">append_job</span> {
+    <span class="ruby-identifier">res</span> = <span class="ruby-keyword">yield</span>
+  }
+  <span class="ruby-identifier">run</span>
+  <span class="ruby-identifier">res</span>
+<span class="ruby-keyword">ensure</span>
+  <span class="ruby-ivar">@pending_jobs</span> = <span class="ruby-identifier">prev_queue</span>
+  <span class="ruby-ivar">@lazies_at_depth</span> = <span class="ruby-identifier">prev_lazies_at_depth</span>
+  <span class="ruby-identifier">prev_pending_keys</span> <span class="ruby-comment">#: as !nil</span>
+    .<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">source_instance</span>, <span class="ruby-identifier">pending</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">pending</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">next</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">source_instance</span>.<span class="ruby-identifier">results</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">key</span>)
+
+      <span class="ruby-identifier">queue_pending_source</span>(<span class="ruby-identifier">source_instance</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">source_instance</span>.<span class="ruby-identifier">pending</span>.<span class="ruby-identifier">empty?</span>
+      <span class="ruby-identifier">source_instance</span>.<span class="ruby-identifier">pending</span>[<span class="ruby-identifier">key</span>] = <span class="ruby-identifier">value</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Use a self-contained queue for the work in the block.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="set_fiber_variables-instance_method" class="legacy-anchor"></span>
+<div id="method-i-set_fiber_variables" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-set_fiber_variables" title="Link to this method">
+                    <span class="method-callseq">
+                      set_fiber_variables(Hash[Symbol, Object] vars) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-set_fiber_variables-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 119</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">set_fiber_variables</span>(<span class="ruby-identifier">vars</span>)
+  <span class="ruby-identifier">vars</span>.<span class="ruby-identifier">each</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">k</span>, <span class="ruby-identifier">v</span><span class="ruby-operator">|</span> <span class="ruby-constant">Thread</span>.<span class="ruby-identifier">current</span>[<span class="ruby-identifier">k</span>] = <span class="ruby-identifier">v</span> }
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Set up the fiber variables in a new fiber.</p>
+
+<p>This is called within the fiber, right after it is spawned.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>vars</code> (<code>Hash&lt;Symbol, Object&gt;</code>) — Fiber-local variables from <a href="Dataloader.html#method-i-get_fiber_variables"><code>get_fiber_variables</code></a></p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="spawn_fiber-instance_method" class="legacy-anchor"></span>
+<div id="method-i-spawn_fiber" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-spawn_fiber" title="Link to this method">
+                  <span class="method-name">spawn_fiber</span>
+                  <span class="method-args">() { || ... }</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-spawn_fiber-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 304</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">spawn_fiber</span>
+  <span class="ruby-identifier">fiber_vars</span> = <span class="ruby-identifier">get_fiber_variables</span>
+  <span class="ruby-constant">Fiber</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">blocking</span><span class="ruby-value">:</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@nonblocking</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-comment"># Fibers inherit the spawning fiber&#39;s storage; give each one its own execution state.</span>
+    <span class="ruby-constant">Fiber</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_runtime_info</span>] = <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">set_fiber_variables</span>(<span class="ruby-identifier">fiber_vars</span>)
+    <span class="ruby-keyword">yield</span>
+  <span class="ruby-keyword">ensure</span>
+    <span class="ruby-identifier">cleanup_fiber</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="with-instance_method" class="legacy-anchor"></span>
+<div id="method-i-with" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-with" title="Link to this method">
+                  <span class="method-name">with</span>
+                  <span class="method-args">(source_class, *batch_args, **batch_kwargs)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-with-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 150</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">with</span>(<span class="ruby-identifier">source_class</span>, <span class="ruby-operator">*</span><span class="ruby-identifier">batch_args</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">batch_kwargs</span>)
+  <span class="ruby-identifier">batch_key</span> = <span class="ruby-identifier">source_class</span>.<span class="ruby-identifier">batch_key_for</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">batch_args</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">batch_kwargs</span>)
+  <span class="ruby-ivar">@source_cache</span>[<span class="ruby-identifier">source_class</span>][<span class="ruby-identifier">batch_key</span>] ||= <span class="ruby-keyword">begin</span>
+    <span class="ruby-identifier">source</span> = <span class="ruby-identifier">source_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">batch_args</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">batch_kwargs</span>)
+    <span class="ruby-identifier">source</span>.<span class="ruby-identifier">setup</span>(<span class="ruby-keyword">self</span>)
+    <span class="ruby-identifier">source</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="yield-instance_method" class="legacy-anchor"></span>
+<div id="method-i-yield" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-yield" title="Link to this method">
+                    <span class="method-callseq">
+                      yield(source:) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-yield-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/dataloader.rb, line 169</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">yield</span>(<span class="ruby-identifier">source</span> = <span class="ruby-constant">Fiber</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_current_dataloader_source</span>])
+  <span class="ruby-identifier">trace</span> = <span class="ruby-constant">Fiber</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_current_multiplex</span>]&amp;.<span class="ruby-identifier">current_trace</span>
+  <span class="ruby-identifier">trace</span>&amp;.<span class="ruby-identifier">dataloader_fiber_yield</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-constant">Fiber</span>.<span class="ruby-identifier">yield</span>
+  <span class="ruby-identifier">trace</span>&amp;.<span class="ruby-identifier">dataloader_fiber_resume</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Tell the dataloader that this fiber is waiting for data.</p>
+
+<p><a href="Dataloader.html"><code>Dataloader</code></a> will resume the fiber after the requested data has been loaded (by another Fiber).</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

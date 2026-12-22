@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash class"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash class - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash class - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../../";
+  var index_rel_prefix = "../../../../";
+</script>
+
+<script
+  src="../../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../../css/graphql_highlighter.css">
+<script src="../../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+<div id="includes-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-includes"></use></svg>
+      </span>
+      <span class="nav-section-title">Included Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="include" href="GraphQLResult.html">GraphQL::Execution::Interpreter::Runtime::GraphQLResult</a>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li class="calls-super" ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-5B-5D">[]</a></li>
+
+        <li ><a href="#method-i-collect_result">collect_result</a></li>
+
+        <li ><a href="#method-i-delete">delete</a></li>
+
+        <li ><a href="#method-i-each">each</a></li>
+
+        <li ><a href="#method-i-fix_result_order">fix_result_order</a></li>
+
+        <li ><a href="#method-i-key-3F">key?</a></li>
+
+        <li ><a href="#method-i-merge_into">merge_into</a></li>
+
+        <li ><a href="#method-i-set_child_result">set_child_result</a></li>
+
+        <li ><a href="#method-i-set_leaf">set_leaf</a></li>
+
+        <li ><a href="#method-i-values">values</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-execution-interpreter-runtime-graphqlresulthash">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Execution.html">Execution</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Execution/Interpreter.html">Interpreter</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Execution/Interpreter/Runtime.html">Runtime</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>GraphQLResultHash</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-execution-interpreter-runtime-graphqlresulthash" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Execution::Interpreter::Runtime::GraphQLResultHash</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-graphql_merged_into" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-graphql_merged_into" title="Link to this attribute">
+            <span class="method-name">graphql_merged_into</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-ordered_result_keys" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-ordered_result_keys" title="Link to this attribute">
+            <span class="method-name">ordered_result_keys</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-new" title="Link to this method">
+                  <span class="method-name">new</span>
+                  <span class="method-args">(_result_name, _result_type, _application_value, _parent_result, _is_non_null_in_parent, _selections, _is_eager, _ast_node, _graphql_arguments, graphql_field)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 66</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">_result_name</span>, <span class="ruby-identifier">_result_type</span>, <span class="ruby-identifier">_application_value</span>, <span class="ruby-identifier">_parent_result</span>, <span class="ruby-identifier">_is_non_null_in_parent</span>, <span class="ruby-identifier">_selections</span>, <span class="ruby-identifier">_is_eager</span>, <span class="ruby-identifier">_ast_node</span>, <span class="ruby-identifier">_graphql_arguments</span>, <span class="ruby-identifier">graphql_field</span>) <span class="ruby-comment"># rubocop:disable Metrics/ParameterLists</span>
+  <span class="ruby-keyword">super</span>
+  <span class="ruby-ivar">@graphql_result_data</span> = {}
+  <span class="ruby-ivar">@ordered_result_keys</span> = <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              <a href="GraphQLResult.html#method-c-new"><code>GraphQL::Execution::Interpreter::Runtime::GraphQLResult::new</code></a>
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="[]-instance_method" class="legacy-anchor"></span>
+<div id="method-i-5B-5D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-5B-5D" title="Link to this method">
+                  <span class="method-name">[]</span>
+                  <span class="method-args">(k)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-5B-5D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 138</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">[]</span>(<span class="ruby-identifier">k</span>)
+  (<span class="ruby-ivar">@graphql_metadata</span> <span class="ruby-operator">||</span> <span class="ruby-ivar">@graphql_result_data</span>)[<span class="ruby-identifier">k</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="collect_result-instance_method" class="legacy-anchor"></span>
+<div id="method-i-collect_result" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-collect_result" title="Link to this method">
+                  <span class="method-name">collect_result</span>
+                  <span class="method-args">(result_name, result_value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-collect_result-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 174</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">collect_result</span>(<span class="ruby-identifier">result_name</span>, <span class="ruby-identifier">result_value</span>)
+  <span class="ruby-keyword">false</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>hook for breadth-first implementations to signal when collecting results.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="delete-instance_method" class="legacy-anchor"></span>
+<div id="method-i-delete" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-delete" title="Link to this method">
+                  <span class="method-name">delete</span>
+                  <span class="method-args">(key)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-delete-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 121</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">delete</span>(<span class="ruby-identifier">key</span>)
+  <span class="ruby-ivar">@graphql_metadata</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@graphql_metadata</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">key</span>)
+  <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">key</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="each-instance_method" class="legacy-anchor"></span>
+<div id="method-i-each" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-each" title="Link to this method">
+                  <span class="method-name">each</span>
+                  <span class="method-args">() { |k, v| ... }</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-each-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 126</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">each</span>
+  (<span class="ruby-ivar">@graphql_metadata</span> <span class="ruby-operator">||</span> <span class="ruby-ivar">@graphql_result_data</span>).<span class="ruby-identifier">each</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">k</span>, <span class="ruby-identifier">v</span><span class="ruby-operator">|</span> <span class="ruby-keyword">yield</span>(<span class="ruby-identifier">k</span>, <span class="ruby-identifier">v</span>) }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="fix_result_order-instance_method" class="legacy-anchor"></span>
+<div id="method-i-fix_result_order" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-fix_result_order" title="Link to this method">
+                  <span class="method-name">fix_result_order</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-fix_result_order-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 165</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">fix_result_order</span>
+  <span class="ruby-ivar">@ordered_result_keys</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">k</span><span class="ruby-operator">|</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">k</span>)
+      <span class="ruby-ivar">@graphql_result_data</span>[<span class="ruby-identifier">k</span>] = <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">k</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="key?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-key-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-key-3F" title="Link to this method">
+                  <span class="method-name">key?</span>
+                  <span class="method-args">(k)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-key-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 134</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">key?</span>(<span class="ruby-identifier">k</span>)
+  <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">k</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="merge_into-instance_method" class="legacy-anchor"></span>
+<div id="method-i-merge_into" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-merge_into" title="Link to this method">
+                  <span class="method-name">merge_into</span>
+                  <span class="method-args">(into_result)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-merge_into-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 142</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">merge_into</span>(<span class="ruby-identifier">into_result</span>)
+  <span class="ruby-keyword">self</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span><span class="ruby-operator">|</span>
+    <span class="ruby-keyword">case</span> <span class="ruby-identifier">value</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQLResultHash</span>
+      <span class="ruby-identifier">next_into</span> = <span class="ruby-identifier">into_result</span>[<span class="ruby-identifier">key</span>]
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">next_into</span>
+        <span class="ruby-identifier">value</span>.<span class="ruby-identifier">merge_into</span>(<span class="ruby-identifier">next_into</span>)
+      <span class="ruby-keyword">else</span>
+        <span class="ruby-identifier">into_result</span>.<span class="ruby-identifier">set_child_result</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQLResultArray</span>
+      <span class="ruby-comment"># There&#39;s no special handling of arrays because currently, there&#39;s no way to split the execution</span>
+      <span class="ruby-comment"># of a list over several concurrent flows.</span>
+      <span class="ruby-identifier">into_result</span>.<span class="ruby-identifier">set_child_result</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-comment"># We have to assume that, since this passed the `fields_will_merge` selection,</span>
+      <span class="ruby-comment"># that the old and new values are the same.</span>
+      <span class="ruby-identifier">into_result</span>.<span class="ruby-identifier">set_leaf</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@graphql_merged_into</span> = <span class="ruby-identifier">into_result</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="set_child_result-instance_method" class="legacy-anchor"></span>
+<div id="method-i-set_child_result" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-set_child_result" title="Link to this method">
+                  <span class="method-name">set_child_result</span>
+                  <span class="method-args">(key, value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-set_child_result-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 104</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">set_child_result</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-keyword">if</span> (<span class="ruby-identifier">t</span> = <span class="ruby-ivar">@graphql_merged_into</span>)
+    <span class="ruby-identifier">t</span>.<span class="ruby-identifier">set_child_result</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">before_size</span> = <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">size</span>
+  <span class="ruby-ivar">@graphql_result_data</span>[<span class="ruby-identifier">key</span>] = <span class="ruby-identifier">value</span>.<span class="ruby-identifier">graphql_result_data</span>
+  <span class="ruby-identifier">after_size</span> = <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">size</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">after_size</span> <span class="ruby-operator">&gt;</span> <span class="ruby-identifier">before_size</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@ordered_result_keys</span>[<span class="ruby-identifier">before_size</span>] <span class="ruby-operator">!=</span> <span class="ruby-identifier">key</span>
+    <span class="ruby-identifier">fix_result_order</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># If we encounter some part of this response that requires metadata tracking,</span>
+  <span class="ruby-comment"># then create the metadata hash if necessary. It will be kept up-to-date after this.</span>
+  (<span class="ruby-ivar">@graphql_metadata</span> ||= <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">dup</span>)[<span class="ruby-identifier">key</span>] = <span class="ruby-identifier">value</span>
+  <span class="ruby-identifier">value</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="set_leaf-instance_method" class="legacy-anchor"></span>
+<div id="method-i-set_leaf" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-set_leaf" title="Link to this method">
+                  <span class="method-name">set_leaf</span>
+                  <span class="method-args">(key, value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-set_leaf-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 78</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">set_leaf</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-comment"># This is a hack.</span>
+  <span class="ruby-comment"># Basically, this object is merged into the root-level result at some point.</span>
+  <span class="ruby-comment"># But the problem is, some lazies are created whose closures retain reference to _this_</span>
+  <span class="ruby-comment"># object. When those lazies are resolved, they cause an update to this object.</span>
+  <span class="ruby-comment">#</span>
+  <span class="ruby-comment"># In order to return a proper top-level result, we have to update that top-level result object.</span>
+  <span class="ruby-comment"># In order to return a proper partial result (eg, for a directive), we have to update this object, too.</span>
+  <span class="ruby-comment"># Yowza.</span>
+  <span class="ruby-keyword">if</span> (<span class="ruby-identifier">t</span> = <span class="ruby-ivar">@graphql_merged_into</span>)
+    <span class="ruby-identifier">t</span>.<span class="ruby-identifier">set_leaf</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">before_size</span> = <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">size</span>
+  <span class="ruby-ivar">@graphql_result_data</span>[<span class="ruby-identifier">key</span>] = <span class="ruby-identifier">value</span>
+  <span class="ruby-identifier">after_size</span> = <span class="ruby-ivar">@graphql_result_data</span>.<span class="ruby-identifier">size</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">after_size</span> <span class="ruby-operator">&gt;</span> <span class="ruby-identifier">before_size</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@ordered_result_keys</span>[<span class="ruby-identifier">before_size</span>] <span class="ruby-operator">!=</span> <span class="ruby-identifier">key</span>
+    <span class="ruby-identifier">fix_result_order</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># keep this up-to-date if it&#39;s been initialized</span>
+  <span class="ruby-ivar">@graphql_metadata</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@graphql_metadata</span>[<span class="ruby-identifier">key</span>] = <span class="ruby-identifier">value</span>
+
+  <span class="ruby-identifier">value</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="values-instance_method" class="legacy-anchor"></span>
+<div id="method-i-values" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-values" title="Link to this method">
+                  <span class="method-name">values</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-values-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/interpreter/runtime/graphql_result.rb, line 130</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">values</span>
+  (<span class="ruby-ivar">@graphql_metadata</span> <span class="ruby-operator">||</span> <span class="ruby-ivar">@graphql_result_data</span>).<span class="ruby-identifier">values</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

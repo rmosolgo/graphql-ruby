@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Language::Visitor - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Language::Visitor"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Language::Visitor: Depth-first traversal through the tree, calling hooks at each stop. See GraphQL::Language::StaticVisitor for a faster visitor that doesn’t support modifying …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Language::Visitor - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="Depth-first traversal through the tree, calling hooks at each stop. See GraphQL::Language::StaticVisitor for a faster visitor that doesn’t support modifying …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Language::Visitor - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="Depth-first traversal through the tree, calling hooks at each stop. See GraphQL::Language::StaticVisitor for a faster visitor that doesn’t support modifying …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-make_visit_methods">make_visit_methods</a></li>
+
+        <li ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-on_argument_children">on_argument_children</a></li>
+
+        <li ><a href="#method-i-on_document_children">on_document_children</a></li>
+
+        <li ><a href="#method-i-on_field_children">on_field_children</a></li>
+
+        <li ><a href="#method-i-on_fragment_definition_children">on_fragment_definition_children</a></li>
+
+        <li ><a href="#method-i-on_inline_fragment_children">on_inline_fragment_children</a></li>
+
+        <li ><a href="#method-i-on_operation_definition_children">on_operation_definition_children</a></li>
+
+        <li ><a href="#method-i-visit">visit</a></li>
+
+        <li ><a href="#method-i-visit_directives">visit_directives</a></li>
+
+        <li ><a href="#method-i-visit_selections">visit_selections</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-language-visitor">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Language.html">Language</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Visitor</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Language::Visitor" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-language-visitor" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Language::Visitor</span>
+  </h1>
+
+  <section class="description">
+    
+<p>Depth-first traversal through the tree, calling hooks at each stop.</p>
+
+<p>See <a href="StaticVisitor.html"><code>GraphQL::Language::StaticVisitor</code></a> for a faster visitor that doesn’t support modifying the document</p>
+
+<p><strong>Examples</strong></p>
+
+<p><strong>Example: Create a visitor counting certain field names</strong></p>
+
+<pre class="ruby"><span class="ruby-keyword">class</span> <span class="ruby-constant">NameCounter</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Visitor</span>
+  <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">document</span>, <span class="ruby-identifier">field_name</span>)
+    <span class="ruby-keyword">super</span>(<span class="ruby-identifier">document</span>)
+    <span class="ruby-ivar">@field_name</span> = <span class="ruby-identifier">field_name</span>
+    <span class="ruby-ivar">@count</span> = <span class="ruby-value">0</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">attr_reader</span> <span class="ruby-value">:</span><span class="ruby-value">count</span>
+
+  <span class="ruby-keyword">def</span> <span class="ruby-identifier">on_field</span>(<span class="ruby-identifier">node</span>, <span class="ruby-identifier">parent</span>)
+    <span class="ruby-comment"># if this field matches our search, increment the counter</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">node</span>.<span class="ruby-identifier">name</span> <span class="ruby-operator">==</span> <span class="ruby-ivar">@field_name</span>
+      <span class="ruby-ivar">@count</span> += <span class="ruby-value">1</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-comment"># Continue visiting subfields:</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span>
+
+<span class="ruby-comment"># Initialize a visitor</span>
+<span class="ruby-identifier">visitor</span> = <span class="ruby-constant">NameCounter</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">document</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">name</span><span class="ruby-string">&quot;</span>)
+<span class="ruby-comment"># Run it</span>
+<span class="ruby-identifier">visitor</span>.<span class="ruby-identifier">visit</span>
+<span class="ruby-comment"># Check the result</span>
+<span class="ruby-identifier">visitor</span>.<span class="ruby-identifier">count</span>
+<span class="ruby-comment"># =&gt; 3</span>
+</pre>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="DELETE_NODE" class="anchor-link">DELETE_NODE</dt>
+
+        <dd>
+
+          <p>When this is returned from a visitor method, Then the <code>node</code> passed into the method is removed from <code>parent</code>‘s children.</p>
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-result" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-result" title="Link to this attribute">
+            <span class="method-name">result</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Nodes/Document.html"><code>GraphQL::Language::Nodes::Document</code></a> — The document with any modifications applied</p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="make_visit_methods-class_method" class="legacy-anchor"></span>
+<div id="method-c-make_visit_methods" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-make_visit_methods" title="Link to this method">
+                  <span class="method-name">make_visit_methods</span>
+                  <span class="method-args">(ast_node_class)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-make_visit_methods-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 182</span>
+      <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">make_visit_methods</span>(<span class="ruby-identifier">ast_node_class</span>)
+        <span class="ruby-identifier">node_method</span> = <span class="ruby-identifier">ast_node_class</span>.<span class="ruby-identifier">visit_method</span>
+        <span class="ruby-identifier">children_of_type</span> = <span class="ruby-identifier">ast_node_class</span>.<span class="ruby-identifier">children_of_type</span>
+        <span class="ruby-identifier">child_visit_method</span> = <span class="ruby-value">:&quot;</span><span class="ruby-value">#{</span><span class="ruby-identifier">node_method</span><span class="ruby-value">}</span><span class="ruby-value">_children</span><span class="ruby-value">&quot;</span>
+
+        <span class="ruby-identifier">class_eval</span>(<span class="ruby-string">&lt;&lt;-RUBY</span>, <span class="ruby-keyword">__FILE__</span>, <span class="ruby-keyword">__LINE__</span> <span class="ruby-operator">+</span> <span class="ruby-value">1</span>)
+<span class="ruby-string">          # The default implementation for visiting an AST node.
+          # It doesn&#39;t _do_ anything, but it continues to visiting the node&#39;s children.
+          # To customize this hook, override one of its make_visit_methods (or the base method?)
+          # in your subclasses.
+          #
+          # **Parameters**
+          #
+          # - `node` (`GraphQL::Language::Nodes::AbstractNode`) — the node being visited
+          # - `parent` (`GraphQL::Language::Nodes::AbstractNode, nil`) — the previously-visited node, or `nil` if this is the root node.
+          #
+          # **Returns**
+          #
+          # - `Array, nil` — If there were modifications, it returns an array of new nodes, otherwise, it returns `nil`.
+          #
+          # :call-seq:
+          #   </span><span class="ruby-string">#{</span><span class="ruby-identifier">node_method</span><span class="ruby-string">}</span><span class="ruby-string">(GraphQL::Language::Nodes::AbstractNode node, GraphQL::Language::Nodes::AbstractNode | nil parent) -&gt; Array | nil
+          def </span><span class="ruby-string">#{</span><span class="ruby-identifier">node_method</span><span class="ruby-string">}</span><span class="ruby-string">(node, parent)
+            if node.equal?(DELETE_NODE)
+              # This might be passed to `super(DELETE_NODE, ...)`
+              # by a user hook, don&#39;t want to keep visiting in that case.
+              [node, parent]
+            else
+              new_node = node
+              </span><span class="ruby-string">#{</span>
+                <span class="ruby-keyword">if</span> <span class="ruby-identifier">method_defined?</span>(<span class="ruby-identifier">child_visit_method</span>)
+                  <span class="ruby-string">&quot;</span><span class="ruby-string">new_node = </span><span class="ruby-string">#{</span><span class="ruby-identifier">child_visit_method</span><span class="ruby-string">}</span><span class="ruby-string">(new_node)</span><span class="ruby-string">&quot;</span>
+                <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">children_of_type</span>
+                  <span class="ruby-identifier">children_of_type</span>.<span class="ruby-identifier">map</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">child_accessor</span>, <span class="ruby-identifier">child_class</span><span class="ruby-operator">|</span>
+                    <span class="ruby-string">&quot;</span><span class="ruby-string">node.</span><span class="ruby-string">#{</span><span class="ruby-identifier">child_accessor</span><span class="ruby-string">}</span><span class="ruby-string">.each do |child_node|
+                      new_child_and_node = </span><span class="ruby-string">#{</span><span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">visit_method</span><span class="ruby-string">}</span><span class="ruby-string">_with_modifications(child_node, new_node)
+                      # Reassign `node` in case the child hook makes a modification
+                      if new_child_and_node.is_a?(Array)
+                        new_node = new_child_and_node[1]
+                      end
+                    end</span><span class="ruby-string">&quot;</span>
+                  <span class="ruby-keyword">end</span>.<span class="ruby-identifier">join</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">\n</span><span class="ruby-string">&quot;</span>)
+                <span class="ruby-keyword">else</span>
+                  <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>
+                <span class="ruby-keyword">end</span>
+              <span class="ruby-string">}</span><span class="ruby-string">
+
+              if new_node.equal?(node)
+                [node, parent]
+              else
+                [new_node, parent]
+              end
+            end
+          end
+
+          def </span><span class="ruby-string">#{</span><span class="ruby-identifier">node_method</span><span class="ruby-string">}</span><span class="ruby-string">_with_modifications(node, parent)
+            new_node_and_new_parent = </span><span class="ruby-string">#{</span><span class="ruby-identifier">node_method</span><span class="ruby-string">}</span><span class="ruby-string">(node, parent)
+            apply_modifications(node, parent, new_node_and_new_parent)
+          end</span>
+<span class="ruby-string">        RUBY</span>
+      <span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>We don’t use <code>alias</code> here because it breaks <code>super</code></p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-new" title="Link to this method">
+                  <span class="method-name">new</span>
+                  <span class="method-args">(document)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 49</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">document</span>)
+  <span class="ruby-ivar">@document</span> = <span class="ruby-identifier">document</span>
+  <span class="ruby-ivar">@result</span> = <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="on_argument_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_argument_children" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_argument_children" title="Link to this method">
+                  <span class="method-name">on_argument_children</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-on_argument_children-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 157</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">on_argument_children</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>.<span class="ruby-identifier">children</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">value_node</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">value_node</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">VariableIdentifier</span>
+      <span class="ruby-identifier">on_variable_identifier_with_modifications</span>(<span class="ruby-identifier">value_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">InputObject</span>
+      <span class="ruby-identifier">on_input_object_with_modifications</span>(<span class="ruby-identifier">value_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">Enum</span>
+      <span class="ruby-identifier">on_enum_with_modifications</span>(<span class="ruby-identifier">value_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">NullValue</span>
+      <span class="ruby-identifier">on_null_value_with_modifications</span>(<span class="ruby-identifier">value_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: unexpected argument value node </span><span class="ruby-string">#{</span><span class="ruby-identifier">value_node</span>.<span class="ruby-identifier">class</span><span class="ruby-string">}</span><span class="ruby-string"> (</span><span class="ruby-string">#{</span><span class="ruby-identifier">value_node</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="on_document_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_document_children" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_document_children" title="Link to this method">
+                  <span class="method-name">on_document_children</span>
+                  <span class="method-args">(document_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-on_document_children-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 79</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">on_document_children</span>(<span class="ruby-identifier">document_node</span>)
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">document_node</span>
+  <span class="ruby-identifier">document_node</span>.<span class="ruby-identifier">children</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">child_node</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">visit_method</span> = <span class="ruby-value">:&quot;</span><span class="ruby-value">#{</span><span class="ruby-identifier">child_node</span>.<span class="ruby-identifier">visit_method</span><span class="ruby-value">}</span><span class="ruby-value">_with_modifications</span><span class="ruby-value">&quot;</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-identifier">public_send</span>(<span class="ruby-identifier">visit_method</span>, <span class="ruby-identifier">child_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="on_field_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_field_children" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_field_children" title="Link to this method">
+                  <span class="method-name">on_field_children</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-on_field_children-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 92</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">on_field_children</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>.<span class="ruby-identifier">arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg_node</span><span class="ruby-operator">|</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-identifier">on_argument_with_modifications</span>(<span class="ruby-identifier">arg_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_directives</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_selections</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="on_fragment_definition_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_fragment_definition_children" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_fragment_definition_children" title="Link to this method">
+                  <span class="method-name">on_fragment_definition_children</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-on_fragment_definition_children-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 136</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">on_fragment_definition_children</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_directives</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_selections</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+        <div class="aliases">
+          Also aliased as: <a href="Visitor.html#method-i-on_inline_fragment_children">on_inline_fragment_children</a>
+        </div>
+
+
+
+      </div>
+
+
+      <span id="on_inline_fragment_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_inline_fragment_children" class="method-detail anchor-link method-alias">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_inline_fragment_children" title="Link to this method">
+                  <span class="method-name">on_inline_fragment_children</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+        </div>
+
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+        <div class="aliases">
+          Alias for: <a href="Visitor.html#method-i-on_fragment_definition_children">on_fragment_definition_children</a>
+        </div>
+
+      </div>
+
+
+      <span id="on_operation_definition_children-instance_method" class="legacy-anchor"></span>
+<div id="method-i-on_operation_definition_children" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-on_operation_definition_children" title="Link to this method">
+                  <span class="method-name">on_operation_definition_children</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-on_operation_definition_children-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 144</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">on_operation_definition_children</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>.<span class="ruby-identifier">variables</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">arg_node</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-identifier">on_variable_definition_with_modifications</span>(<span class="ruby-identifier">arg_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_directives</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">visit_selections</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="visit-instance_method" class="legacy-anchor"></span>
+<div id="method-i-visit" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-visit" title="Link to this method">
+                    <span class="method-callseq">
+                      visit() &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-visit-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 67</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">visit</span>
+  <span class="ruby-comment"># `@document` may be any kind of node:</span>
+  <span class="ruby-identifier">visit_method</span> = <span class="ruby-value">:&quot;</span><span class="ruby-value">#{</span><span class="ruby-ivar">@document</span>.<span class="ruby-identifier">visit_method</span><span class="ruby-value">}</span><span class="ruby-value">_with_modifications</span><span class="ruby-value">&quot;</span>
+  <span class="ruby-identifier">result</span> = <span class="ruby-identifier">public_send</span>(<span class="ruby-identifier">visit_method</span>, <span class="ruby-ivar">@document</span>, <span class="ruby-keyword">nil</span>)
+  <span class="ruby-ivar">@result</span> = <span class="ruby-keyword">if</span> <span class="ruby-identifier">result</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+    <span class="ruby-identifier">result</span>.<span class="ruby-identifier">first</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-comment"># The node wasn&#39;t modified</span>
+    <span class="ruby-ivar">@document</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Visit <code>document</code> and all children</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="visit_directives-instance_method" class="legacy-anchor"></span>
+<div id="method-i-visit_directives" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-visit_directives" title="Link to this method">
+                  <span class="method-name">visit_directives</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-visit_directives-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 105</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">visit_directives</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>.<span class="ruby-identifier">directives</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">dir_node</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-identifier">on_directive_with_modifications</span>(<span class="ruby-identifier">dir_node</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="visit_selections-instance_method" class="legacy-anchor"></span>
+<div id="method-i-visit_selections" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-visit_selections" title="Link to this method">
+                  <span class="method-name">visit_selections</span>
+                  <span class="method-args">(new_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-visit_selections-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/language/visitor.rb, line 116</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">visit_selections</span>(<span class="ruby-identifier">new_node</span>)
+  <span class="ruby-identifier">new_node</span>.<span class="ruby-identifier">selections</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">selection</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">new_child_and_node</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">selection</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">Field</span>
+      <span class="ruby-identifier">on_field_with_modifications</span>(<span class="ruby-identifier">selection</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">InlineFragment</span>
+      <span class="ruby-identifier">on_inline_fragment_with_modifications</span>(<span class="ruby-identifier">selection</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">FragmentSpread</span>
+      <span class="ruby-identifier">on_fragment_spread_with_modifications</span>(<span class="ruby-identifier">selection</span>, <span class="ruby-identifier">new_node</span>)
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: unexpected field selection </span><span class="ruby-string">#{</span><span class="ruby-identifier">selection</span>.<span class="ruby-identifier">class</span><span class="ruby-string">}</span><span class="ruby-string"> (</span><span class="ruby-string">#{</span><span class="ruby-identifier">selection</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-comment"># Reassign `node` in case the child hook makes a modification</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_child_and_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>)
+      <span class="ruby-identifier">new_node</span> = <span class="ruby-identifier">new_child_and_node</span>[<span class="ruby-value">1</span>]
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">new_node</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

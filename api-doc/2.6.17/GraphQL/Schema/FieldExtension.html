@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Schema::FieldExtension - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Schema::FieldExtension"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Schema::FieldExtension: Extend this class to make field-level customizations to resolve behavior. When a extension is added to a field with extension(MyExtension) , a MyExtension …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Schema::FieldExtension - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="Extend this class to make field-level customizations to resolve behavior. When a extension is added to a field with extension(MyExtension) , a MyExtension …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Schema::FieldExtension - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="Extend this class to make field-level customizations to resolve behavior. When a extension is added to a field with extension(MyExtension) , a MyExtension …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-default_argument">default_argument</a></li>
+
+        <li ><a href="#method-c-default_argument_configurations">default_argument_configurations</a></li>
+
+        <li ><a href="#method-c-extras">extras</a></li>
+
+        <li ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-after_define">after_define</a></li>
+
+        <li ><a href="#method-i-after_resolve">after_resolve</a></li>
+
+        <li ><a href="#method-i-apply">apply</a></li>
+
+        <li ><a href="#method-i-resolve">resolve</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-schema-fieldextension">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>FieldExtension</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Schema::FieldExtension" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-schema-fieldextension" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Schema::FieldExtension</span>
+  </h1>
+
+  <section class="description">
+    
+<p>Extend this class to make field-level customizations to resolve behavior.</p>
+
+<p>When a extension is added to a field with <code>extension(MyExtension)</code>, a <code>MyExtension</code> instance is created, and its hooks are applied whenever that field is called.</p>
+
+<p>The instance is frozen so that instance variables aren’t modified during query execution, which could cause all kinds of issues due to race conditions.</p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-added_default_arguments" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-added_default_arguments" title="Link to this attribute">
+            <span class="method-name">added_default_arguments</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;Symbol&gt;, nil</code> — <a href="FieldExtension.html#method-c-default_argument"><code>default_argument</code></a>s added, if any were added (otherwise, <code>nil</code>)</p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-field" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-field" title="Link to this attribute">
+            <span class="method-name">field</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Field.html"><code>GraphQL::Schema::Field</code></a></p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-options" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-options" title="Link to this attribute">
+            <span class="method-name">options</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="default_argument-class_method" class="legacy-anchor"></span>
+<div id="method-c-default_argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-default_argument" title="Link to this method">
+                  <span class="method-name">default_argument</span>
+                  <span class="method-args">(*argument_args, **argument_kwargs)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-default_argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 67</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">default_argument</span>(<span class="ruby-operator">*</span><span class="ruby-identifier">argument_args</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">argument_kwargs</span>)
+  <span class="ruby-identifier">configs</span> = <span class="ruby-ivar">@own_default_argument_configurations</span> ||= []
+  <span class="ruby-identifier">configs</span> <span class="ruby-operator">&lt;&lt;</span> [<span class="ruby-identifier">argument_args</span>, <span class="ruby-identifier">argument_kwargs</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>See the <a href="Argument.html"><code>GraphQL::Schema::Argument</code></a> API. See <a href="Member/HasArguments.html#method-i-argument">HasArguments#argument</a> for argument configuration.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="default_argument_configurations-class_method" class="legacy-anchor"></span>
+<div id="method-c-default_argument_configurations" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-default_argument_configurations" title="Link to this method">
+                    <span class="method-callseq">
+                      default_argument_configurations() &rarr; Array(Array, Hash) | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-default_argument_configurations-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 53</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">default_argument_configurations</span>
+  <span class="ruby-identifier">args</span> = <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">default_argument_configurations</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">default_argument_configurations</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@own_default_argument_configurations</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">args</span>
+      <span class="ruby-identifier">args</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-ivar">@own_default_argument_configurations</span>)
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">args</span> = <span class="ruby-ivar">@own_default_argument_configurations</span>.<span class="ruby-identifier">dup</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">args</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array(Array, Hash), nil</code> — A list of default argument configs, or <code>nil</code> if there aren’t any</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="extras-class_method" class="legacy-anchor"></span>
+<div id="method-c-extras" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-extras" title="Link to this method">
+                    <span class="method-callseq">
+                      extras(Array[Symbol] new_extras) &rarr; Array[Symbol]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-extras-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 86</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">extras</span>(<span class="ruby-identifier">new_extras</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_extras</span>
+    <span class="ruby-ivar">@own_extras</span> = <span class="ruby-identifier">new_extras</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">inherited_extras</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">extras</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">extras</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@own_extras</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">inherited_extras</span>
+      <span class="ruby-identifier">inherited_extras</span> <span class="ruby-operator">+</span> <span class="ruby-ivar">@own_extras</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-ivar">@own_extras</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">inherited_extras</span>
+    <span class="ruby-identifier">inherited_extras</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_ARRAY</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>If configured, these <code>extras</code> will be added to the field if they aren’t already present, but removed by from <code>arguments</code> before the field’s <code>resolve</code> is called. (The extras <em>will</em> be present for other extensions, though.)</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_extras</code> (<code>Array&lt;Symbol&gt;</code>) — If provided, assign extras used by this extension</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;Symbol&gt;</code> — any extras assigned to this extension</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(GraphQL::Schema::Field field:, Object options:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 39</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">field:</span>, <span class="ruby-value">options:</span>)
+  <span class="ruby-ivar">@field</span> = <span class="ruby-identifier">field</span>
+  <span class="ruby-ivar">@options</span> = <span class="ruby-identifier">options</span> <span class="ruby-operator">||</span> {}
+  <span class="ruby-ivar">@added_default_arguments</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-identifier">apply</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called when the extension is mounted with <code>extension(name, options)</code>. The instance will be frozen to avoid improper use of state during execution.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>field</code> (<a href="Field.html"><code>GraphQL::Schema::Field</code></a>) — The field where this extension was mounted</p>
+</li><li>
+<p><code>options</code> (<a href="Object.html"><code>Object</code></a>) — The second argument to <code>extension</code>, or <code>{}</code> if nothing was passed.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="after_define-instance_method" class="legacy-anchor"></span>
+<div id="method-i-after_define" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-after_define" title="Link to this method">
+                    <span class="method-callseq">
+                      after_define() &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-after_define-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 127</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">after_define</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called after the field’s definition block has been executed. (Any arguments from the block are present on <code>field</code>)</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="after_resolve-instance_method" class="legacy-anchor"></span>
+<div id="method-i-after_resolve" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-after_resolve" title="Link to this method">
+                    <span class="method-callseq">
+                      after_resolve(Object object:, Array[Object] objects:, Hash arguments:, Query::Context context:, Array[Object] values:, Object value:, Object memo:) &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-after_resolve-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 207</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">after_resolve</span>(<span class="ruby-value">object:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">objects:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">arguments:</span>, <span class="ruby-value">context:</span>, <span class="ruby-value">values:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">value:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">memo:</span>)
+  <span class="ruby-identifier">value</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">values</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">value</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called after <a href="FieldExtension.html#attribute-i-field">field</a> was resolved, and after any lazy values (like <code>Promise</code>s) were synced, but before the value was added to the <a href="../../GraphQL.html"><code>GraphQL</code></a> response.</p>
+
+<p>Whatever this hook returns will be used as the return value.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>object</code> (<a href="Object.html"><code>Object</code></a>) — The object the field is being resolved on (not passed by new execution)</p>
+</li><li>
+<p><code>objects</code> (<code>Array&lt;Object&gt;</code>) — The object the field is being resolved on (passed by new execution)</p>
+</li><li>
+<p><code>arguments</code> (<code>Hash</code>) — Ruby keyword arguments for resolving this field</p>
+</li><li>
+<p><code>context</code> (<a href="../Query/Context.html"><code>Query::Context</code></a>) — the context for this query</p>
+</li><li>
+<p><code>value</code> (<a href="Object.html"><code>Object</code></a>) — Whatever the field previously returned (not passed by new execution)</p>
+</li><li>
+<p><code>values</code> (<code>Array&lt;Object&gt;</code>) — Whatever the field previously returned (passed by new execution)</p>
+</li><li>
+<p><code>memo</code> (<a href="Object.html"><code>Object</code></a>) — The third value yielded by <a href="FieldExtension.html#method-i-resolve">resolve</a>, or <code>nil</code> if there wasn’t one</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a> — The return value for this field.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="apply-instance_method" class="legacy-anchor"></span>
+<div id="method-i-apply" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-apply" title="Link to this method">
+                    <span class="method-callseq">
+                      apply() &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-apply-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 115</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">apply</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called when this extension is attached to a field. The field definition may be extended during this method.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="resolve-instance_method" class="legacy-anchor"></span>
+<div id="method-i-resolve" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-resolve" title="Link to this method">
+                    <span class="method-callseq">
+                      resolve(Object object:, Array[Object] objects:, Hash arguments:, Query::Context context:) &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-resolve-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field_extension.rb, line 182</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">resolve</span>(<span class="ruby-value">object:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">objects:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">arguments:</span>, <span class="ruby-value">context:</span>)
+  <span class="ruby-keyword">yield</span>(<span class="ruby-identifier">object</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">objects</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">object</span>, <span class="ruby-identifier">arguments</span>, <span class="ruby-keyword">nil</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called before resolving <a href="FieldExtension.html#attribute-i-field">field</a>. It should either:</p>
+<ul><li>
+<p><code>yield</code> values to continue execution; OR</p>
+</li><li>
+<p>return something else to shortcut field execution.</p>
+</li></ul>
+
+<p>Whatever this method returns will be used for execution.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>object</code> (<a href="Object.html"><code>Object</code></a>) — The object the field is being resolved on (not passed by new execution)</p>
+</li><li>
+<p><code>objects</code> (<code>Array&lt;Object&gt;</code>) — The objects the field is being resolved on (passed by new execution)</p>
+</li><li>
+<p><code>arguments</code> (<code>Hash</code>) — Ruby keyword arguments for resolving this field</p>
+</li><li>
+<p><code>context</code> (<a href="../Query/Context.html"><code>Query::Context</code></a>) — the context for this query</p>
+</li></ul>
+
+<p><strong>Yields</strong></p>
+<ul><li>
+<p><code>object_or_objects</code> (<code>Object, Array&lt;Object&gt;</code>) — The object or objects (new execution) to continue resolving the field on</p>
+</li><li>
+<p><code>arguments</code> (<code>Hash</code>) — The keyword arguments to continue resolving with</p>
+</li><li>
+<p><code>memo</code> (<a href="Object.html"><code>Object</code></a>) — Any extension-specific value which will be passed to <a href="FieldExtension.html#method-i-after_resolve">after resolve</a> later</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a> — The return value for this field.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

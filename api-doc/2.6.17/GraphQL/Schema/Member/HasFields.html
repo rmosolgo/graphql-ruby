@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Schema::Member::HasFields - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Schema::Member::HasFields"
+  >
+
+    <meta
+      name="description"
+      content="module GraphQL::Schema::Member::HasFields: Shared code for Objects, Interfaces, Mutations, Subscriptions"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Schema::Member::HasFields - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="Shared code for Objects, Interfaces, Mutations, Subscriptions">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Schema::Member::HasFields - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="Shared code for Objects, Interfaces, Mutations, Subscriptions">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../";
+  var index_rel_prefix = "../../../";
+</script>
+
+<script
+  src="../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../css/graphql_highlighter.css">
+<script src="../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+<div id="includes-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-includes"></use></svg>
+      </span>
+      <span class="nav-section-title">Included Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="include" href="../../EmptyObjects.html">GraphQL::EmptyObjects</a>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-field">field</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-schema-member-hasfields">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema/Member.html">Member</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>HasFields</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Schema::Member::HasFields" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-schema-member-hasfields" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Schema::Member::HasFields</span>
+  </h1>
+
+  <section class="description">
+    
+<p>Shared code for Objects, Interfaces, Mutations, <a href="../../Subscriptions.html"><code>Subscriptions</code></a></p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-field" title="Link to this method">
+                    <span class="method-callseq">
+                      field(Symbol name_positional, Class | GraphQL::BaseType | Array type_positional, String desc_positional, Hash **kwargs, Proc &amp;definition_block) &rarr; GraphQL::Schema::Field
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_fields.rb, line 79</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">field</span>(<span class="ruby-identifier">name_positional</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">type_positional</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">desc_positional</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">definition_block</span>)
+  <span class="ruby-identifier">resolver</span> = <span class="ruby-identifier">kwargs</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-value">:</span><span class="ruby-value">resolver</span>)
+  <span class="ruby-identifier">mutation</span> = <span class="ruby-identifier">kwargs</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-value">:</span><span class="ruby-value">mutation</span>)
+  <span class="ruby-identifier">subscription</span> = <span class="ruby-identifier">kwargs</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription</span>)
+  <span class="ruby-keyword">if</span> (<span class="ruby-identifier">resolver_class</span> = <span class="ruby-identifier">resolver</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">mutation</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">subscription</span>)
+    <span class="ruby-comment"># Add a reference to that parent class</span>
+    <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">resolver_class</span>] = <span class="ruby-identifier">resolver_class</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">name</span>] ||= <span class="ruby-identifier">name_positional</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">type_positional</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">desc_positional</span>
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">description</span>]
+        <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Provide description as a positional argument or `description:` keyword, but not both (</span><span class="ruby-string">#{</span><span class="ruby-identifier">desc_positional</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">, </span><span class="ruby-string">#{</span><span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">description</span>].<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span>
+      <span class="ruby-keyword">end</span>
+
+      <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">description</span>] = <span class="ruby-identifier">desc_positional</span>
+      <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">type</span>] = <span class="ruby-identifier">type_positional</span>
+    <span class="ruby-keyword">elsif</span> (<span class="ruby-identifier">resolver</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">mutation</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">type_positional</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
+      <span class="ruby-comment"># The return type should be copied from the resolver, and the second positional argument is the description</span>
+      <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">description</span>] = <span class="ruby-identifier">type_positional</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">type</span>] = <span class="ruby-identifier">type_positional</span>
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">type_positional</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Class</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">type_positional</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Mutation</span>
+      <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Use `field </span><span class="ruby-string">#{</span><span class="ruby-identifier">name_positional</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">, mutation: Mutation, ...` to provide a mutation to this field instead</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">owner</span>] = <span class="ruby-keyword">self</span>
+  <span class="ruby-identifier">field_defn</span> = <span class="ruby-identifier">field_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">definition_block</span>)
+  <span class="ruby-identifier">add_field</span>(<span class="ruby-identifier">field_defn</span>)
+  <span class="ruby-identifier">field_defn</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Add a field to this object or interface with the given definition</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>name_positional</code> (<code>Symbol</code>) — The underscore-cased version of this field name (will be camelized for the <a href="../../../GraphQL.html"><code>GraphQL</code></a> API); <code>name:</code> keyword is also accepted</p>
+</li><li>
+<p><code>type_positional</code> (<code>Class, GraphQL::BaseType, Array</code>) — The return type of this field; <code>type:</code> keyword is also accepted</p>
+</li><li>
+<p><code>desc_positional</code> (<code>String</code>) — <a href="../Field.html"><code>Field</code></a> description; <code>description:</code> keyword is also accepted</p>
+</li><li>
+<p><code>kwargs</code> (<code>Hash</code>) — Keywords for defining the field. Any not documented here will be passed to your base field class where they must be handled.</p>
+</li><li>
+<p><code>definition_block</code> (<code>Proc</code>) — an additional block for configuring the field. Receive the field as a block param, or, if no block params are defined, then the block is <code>instance_eval</code>‘d on the new <a href="../Field.html"><code>Field</code></a>.</p>
+</li></ul>
+
+<p><strong>Options</strong></p>
+<ul><li>
+<p><code>kwargs.:name</code> (<code>Symbol</code>) — The underscore-cased version of this field name (will be camelized for the <a href="../../../GraphQL.html"><code>GraphQL</code></a> API); positional argument also accepted</p>
+</li><li>
+<p><code>kwargs.:type</code> (<code>Class, GraphQL::BaseType, Array</code>) — The return type of this field; positional argument is also accepted</p>
+</li><li>
+<p><code>kwargs.:null</code> (<code>Boolean</code>) — (defaults to <code>true</code>) <code>true</code> if this field may return <code>null</code>, <code>false</code> if it is never <code>null</code></p>
+</li><li>
+<p><code>kwargs.:description</code> (<code>String</code>) — <a href="../Field.html"><code>Field</code></a> description; positional argument also accepted</p>
+</li><li>
+<p><code>kwargs.:comment</code> (<code>String</code>) — <a href="../Field.html"><code>Field</code></a> comment</p>
+</li><li>
+<p><code>kwargs.:deprecation_reason</code> (<code>String</code>) — If present, the field is marked “deprecated” with this message</p>
+</li><li>
+<p><code>kwargs.:method</code> (<code>Symbol</code>) — The method to call on the underlying object to resolve this field (defaults to <code>name</code>)</p>
+</li><li>
+<p><code>kwargs.:hash_key</code> (<code>String, Symbol</code>) — The hash key to lookup on the underlying object (if its a Hash) to resolve this field (defaults to <code>name</code> or <code>name.to_s</code>)</p>
+</li><li>
+<p><code>kwargs.:dig</code> (<code>Array&lt;String, Symbol&gt;</code>) — The nested hash keys to lookup on the underlying hash to resolve this field using dig</p>
+</li><li>
+<p><code>kwargs.:resolver_method</code> (<code>Symbol, true</code>) — The method on the type to call to resolve this field (defaults to <code>name</code>)</p>
+</li><li>
+<p><code>kwargs.:resolve_static</code> (<code>Symbol, true</code>) — Used by <code>Schema.execute_next</code> to produce a single value, shared by all objects which resolve this field. Called on the owner type class with <code>context, **arguments</code></p>
+</li><li>
+<p><code>kwargs.:resolve_batch</code> (<code>Symbol, true</code>) — Used by <code>Schema.execute_next</code> map <code>objects</code> to a same-sized Array of results. Called on the owner type class with <code>objects, context, **arguments</code>.</p>
+</li><li>
+<p><code>kwargs.:resolve_each</code> (<code>Symbol, true</code>) — Used by <code>Schema.execute_next</code> to get a value value for each item. Called on the owner type class with <code>object, context, **arguments</code>.</p>
+</li><li>
+<p><code>kwargs.:resolve_legacy_instance_method</code> (<code>Symbol, true</code>) — Used by <code>Schema.execute_next</code> to get a value value for each item. Calls an instance method on the object type class.</p>
+</li><li>
+<p><code>kwargs.:connection</code> (<code>Boolean</code>) — <code>true</code> if this field should get automagic connection behavior; default is to infer by <code>*Connection</code> in the return type name</p>
+</li><li>
+<p><code>kwargs.:connection_extension</code> (<code>Class</code>) — The extension to add, to implement connections. If <code>nil</code>, no extension is added.</p>
+</li><li>
+<p><code>kwargs.:max_page_size</code> (<code>Integer, nil</code>) — For connections, the maximum number of items to return from this field, or <code>nil</code> to allow unlimited results.</p>
+</li><li>
+<p><code>kwargs.:default_page_size</code> (<code>Integer, nil</code>) — For connections, the default number of items to return from this field, or <code>nil</code> to return unlimited results.</p>
+</li><li>
+<p><code>kwargs.:introspection</code> (<code>Boolean</code>) — If true, this field will be marked as <code>#introspection?</code> and the name may begin with <code>__</code></p>
+</li><li>
+<p><code>kwargs.:arguments</code> (<code>{String=&gt;GraphQL::Schema::Argument, Hash}</code>) — Arguments for this field (may be added in the block, also)</p>
+</li><li>
+<p><code>kwargs.:camelize</code> (<code>Boolean</code>) — If true, the field name will be camelized when building the schema</p>
+</li><li>
+<p><code>kwargs.:complexity</code> (<code>Numeric</code>) — When provided, set the complexity for this field</p>
+</li><li>
+<p><code>kwargs.:scope</code> (<code>Boolean</code>) — If true, the return type’s <code>.scope_items</code> method will be called on the return value</p>
+</li><li>
+<p><code>kwargs.:subscription_scope</code> (<code>Symbol, String</code>) — A key in <code>context</code> which will be used to scope subscription payloads</p>
+</li><li>
+<p><code>kwargs.:extensions</code> (<code>Array&lt;Class, Hash&lt;Class =&gt; Object&gt;&gt;</code>) — Named extensions to apply to this field (see also <a href="../Field.html#method-i-extension">Field#extension</a>)</p>
+</li><li>
+<p><code>kwargs.:directives</code> (<code>Hash{Class =&gt; Hash}</code>) — Directives to apply to this field</p>
+</li><li>
+<p><code>kwargs.:trace</code> (<code>Boolean</code>) — If true, a <a href="../../Tracing.html"><code>GraphQL::Tracing</code></a> tracer will measure this scalar field</p>
+</li><li>
+<p><code>kwargs.:broadcastable</code> (<code>Boolean</code>) — Whether or not this field can be distributed in subscription broadcasts</p>
+</li><li>
+<p><code>kwargs.:ast_node</code> (<code>Language::Nodes::FieldDefinition, nil</code>) — If this schema was parsed from definition, this AST node defined the field</p>
+</li><li>
+<p><code>kwargs.:method_conflict_warning</code> (<code>Boolean</code>) — If false, skip the warning if this field’s method conflicts with a built-in method</p>
+</li><li>
+<p><code>kwargs.:validates</code> (<code>Array&lt;Hash&gt;</code>) — Configurations for validating this field</p>
+</li><li>
+<p><code>kwargs.:fallback_value</code> (<a href="../Object.html"><code>Object</code></a>) — A fallback value if the method is not defined</p>
+</li><li>
+<p><code>kwargs.:mutation</code> (<code>Class&lt;GraphQL::Schema::Mutation&gt;</code>)</p>
+</li><li>
+<p><code>kwargs.:resolver</code> (<code>Class&lt;GraphQL::Schema::Resolver&gt;</code>)</p>
+</li><li>
+<p><code>kwargs.:subscription</code> (<code>Class&lt;GraphQL::Schema::Subscription&gt;</code>)</p>
+</li><li>
+<p><code>kwargs.:dynamic_introspection</code> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+</li><li>
+<p><code>kwargs.:relay_node_field</code> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+</li><li>
+<p><code>kwargs.:relay_nodes_field</code> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+</li><li>
+<p><code>kwargs.:dataload</code> (<code>Class, Hash</code>) — Shorthand for dataloader lookups</p>
+</li><li>
+<p><code>kwargs.:extras</code> (<code>Array&lt;:ast_node, :parent, :lookahead, :owner, :execution_errors, :graphql_name, :argument_details, Symbol&gt;</code>) — Extra arguments to be injected into the resolver for this field</p>
+</li></ul>
+
+<p><strong>Yields</strong></p>
+<ul><li>
+<p><code>field</code> (<a href="../Field.html"><code>GraphQL::Schema::Field</code></a>) — The newly-created field instance</p>
+</li><li>
+<p><code>void</code></p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="../Field.html"><code>GraphQL::Schema::Field</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

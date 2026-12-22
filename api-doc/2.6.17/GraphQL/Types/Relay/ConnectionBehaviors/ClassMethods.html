@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods module"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods module - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods module - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../../";
+  var index_rel_prefix = "../../../../";
+</script>
+
+<script
+  src="../../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../../css/graphql_highlighter.css">
+<script src="../../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-authorized-3F">authorized?</a></li>
+
+        <li class="calls-super" ><a href="#method-i-authorizes-3F">authorizes?</a></li>
+
+        <li ><a href="#method-i-default_broadcastable">default_broadcastable</a></li>
+
+        <li ><a href="#method-i-default_broadcastable-3F">default_broadcastable?</a></li>
+
+        <li ><a href="#method-i-default_relay-3F">default_relay?</a></li>
+
+        <li ><a href="#method-i-edge_nullable">edge_nullable</a></li>
+
+        <li ><a href="#method-i-edge_type">edge_type</a></li>
+
+        <li ><a href="#method-i-edges_nullable">edges_nullable</a></li>
+
+        <li ><a href="#method-i-has_nodes_field">has_nodes_field</a></li>
+
+        <li class="calls-super" ><a href="#method-i-inherited">inherited</a></li>
+
+        <li ><a href="#method-i-node_nullable">node_nullable</a></li>
+
+        <li ><a href="#method-i-nodes_field">nodes_field</a></li>
+
+        <li ><a href="#method-i-reauthorize_scoped_objects">reauthorize_scoped_objects</a></li>
+
+        <li ><a href="#method-i-scope_items">scope_items</a></li>
+
+        <li class="calls-super" ><a href="#method-i-visible-3F">visible?</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-types-relay-connectionbehaviors-classmethods">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Types.html">Types</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Types/Relay.html">Relay</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Types/Relay/ConnectionBehaviors.html">ConnectionBehaviors</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>ClassMethods</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-types-relay-connectionbehaviors-classmethods" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Types::Relay::ConnectionBehaviors::ClassMethods</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-edge_class" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-edge_class" title="Link to this attribute">
+            <span class="method-name">edge_class</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Class</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-node_type" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-node_type" title="Link to this attribute">
+            <span class="method-name">node_type</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Class</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="authorized?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-authorized-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-authorized-3F" title="Link to this method">
+                  <span class="method-name">authorized?</span>
+                  <span class="method-args">(obj, ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-authorized-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 135</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">authorized?</span>(<span class="ruby-identifier">obj</span>, <span class="ruby-identifier">ctx</span>)
+  <span class="ruby-keyword">true</span> <span class="ruby-comment"># Let nodes be filtered out</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="authorizes?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-authorizes-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-authorizes-3F" title="Link to this method">
+                  <span class="method-name">authorizes?</span>
+                  <span class="method-args">(ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-authorizes-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 140</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">authorizes?</span>(<span class="ruby-identifier">ctx</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">method</span>(<span class="ruby-value">:</span><span class="ruby-value">authorized?</span>).<span class="ruby-identifier">owner</span> <span class="ruby-operator">==</span> <span class="ruby-constant">ConnectionBehaviors</span><span class="ruby-operator">::</span><span class="ruby-constant">ClassMethods</span>
+    <span class="ruby-keyword">false</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><code>authorized?</code> above always returns <code>true</code>, so it only needs to be called when a class overrides it.</p>
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="default_broadcastable-instance_method" class="legacy-anchor"></span>
+<div id="method-i-default_broadcastable" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-default_broadcastable" title="Link to this method">
+                  <span class="method-name">default_broadcastable</span>
+                  <span class="method-args">(new_value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-default_broadcastable-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 53</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">default_broadcastable</span>(<span class="ruby-identifier">new_value</span>)
+  <span class="ruby-ivar">@default_broadcastable</span> = <span class="ruby-identifier">new_value</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="default_broadcastable?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-default_broadcastable-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-default_broadcastable-3F" title="Link to this method">
+                  <span class="method-name">default_broadcastable?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-default_broadcastable-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 49</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">default_broadcastable?</span>
+  <span class="ruby-ivar">@default_broadcastable</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="default_relay?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-default_relay-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-default_relay-3F" title="Link to this method">
+                  <span class="method-name">default_relay?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-default_relay-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 45</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">default_relay?</span>
+  <span class="ruby-keyword">true</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="edge_nullable-instance_method" class="legacy-anchor"></span>
+<div id="method-i-edge_nullable" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-edge_nullable" title="Link to this method">
+                  <span class="method-name">edge_nullable</span>
+                  <span class="method-args">(new_value = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-edge_nullable-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 175</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">edge_nullable</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@edge_nullable</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@edge_nullable</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">edge_nullable</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@edge_nullable</span> = <span class="ruby-identifier">new_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Set the default <a href="ClassMethods.html#method-i-edge_nullable"><code>edge_nullable</code></a> for this class and its child classes. (Defaults to <code>true</code>.) Use <code>edge_nullable(false)</code> in your base class to make non-null <code>edge</code> fields.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="edge_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-edge_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-edge_type" title="Link to this method">
+                    <span class="method-callseq">
+                      edge_type(edge_type_class, edge_class:, node_type:, nodes_field:, node_nullable:, edges_nullable:, edge_nullable:, Hash field_options:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-edge_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 84</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">edge_type</span>(<span class="ruby-identifier">edge_type_class</span>, <span class="ruby-value">edge_class:</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Pagination</span><span class="ruby-operator">::</span><span class="ruby-constant">Connection</span><span class="ruby-operator">::</span><span class="ruby-constant">Edge</span>, <span class="ruby-value">node_type:</span> <span class="ruby-identifier">edge_type_class</span>.<span class="ruby-identifier">node_type</span>, <span class="ruby-value">nodes_field:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">has_nodes_field</span>, <span class="ruby-value">node_nullable:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">node_nullable</span>, <span class="ruby-value">edges_nullable:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">edges_nullable</span>, <span class="ruby-value">edge_nullable:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">edge_nullable</span>, <span class="ruby-value">field_options:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-comment"># Set this connection&#39;s graphql name</span>
+  <span class="ruby-identifier">node_type_name</span> = <span class="ruby-identifier">node_type</span>.<span class="ruby-identifier">graphql_name</span>
+
+  <span class="ruby-ivar">@node_type</span> = <span class="ruby-identifier">node_type</span>
+  <span class="ruby-ivar">@edge_type</span> = <span class="ruby-identifier">edge_type_class</span>
+  <span class="ruby-ivar">@edge_class</span> = <span class="ruby-identifier">edge_class</span>
+
+  <span class="ruby-identifier">base_field_options</span> = {
+    <span class="ruby-value">name</span><span class="ruby-value">:</span> <span class="ruby-value">:</span><span class="ruby-value">edges</span>,
+    <span class="ruby-value">type</span><span class="ruby-value">:</span> [<span class="ruby-identifier">edge_type_class</span>, <span class="ruby-value">null</span><span class="ruby-value">:</span> <span class="ruby-identifier">edge_nullable</span>],
+    <span class="ruby-value">null</span><span class="ruby-value">:</span> <span class="ruby-identifier">edges_nullable</span>,
+    <span class="ruby-value">description</span><span class="ruby-value">:</span> <span class="ruby-string">&quot;</span><span class="ruby-string">A list of edges.</span><span class="ruby-string">&quot;</span>,
+    <span class="ruby-value">scope</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>, <span class="ruby-comment"># Assume that the connection was already scoped.</span>
+    <span class="ruby-value">connection</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>,
+  }
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">field_options</span>
+    <span class="ruby-identifier">base_field_options</span>.<span class="ruby-identifier">merge!</span>(<span class="ruby-identifier">field_options</span>)
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">field</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">base_field_options</span>)
+
+  <span class="ruby-identifier">define_nodes_field</span>(<span class="ruby-identifier">node_nullable</span>, <span class="ruby-value">field_options</span><span class="ruby-value">:</span> <span class="ruby-identifier">field_options</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">nodes_field</span>
+
+  <span class="ruby-identifier">description</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">The connection type for </span><span class="ruby-string">#{</span><span class="ruby-identifier">node_type_name</span><span class="ruby-string">}</span><span class="ruby-string">.</span><span class="ruby-string">&quot;</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Configure this connection to return <code>edges</code> and <code>nodes</code> based on <code>edge_type_class</code>.</p>
+
+<p>This method will use the inputs to create: - <code>edges</code> field - <code>nodes</code> field - description</p>
+
+<p>It’s called when you subclass this base connection, trying to use the class name to set defaults. You can call it again in the class definition to override the default (or provide a value, if the default lookup failed).</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>field_options</code> (<code>Hash</code>) — Any extra keyword arguments to pass to the <code>field :edges, ...</code> and <code>field :nodes, ...</code> configurations</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="edges_nullable-instance_method" class="legacy-anchor"></span>
+<div id="method-i-edges_nullable" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-edges_nullable" title="Link to this method">
+                  <span class="method-name">edges_nullable</span>
+                  <span class="method-args">(new_value = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-edges_nullable-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 165</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">edges_nullable</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@edges_nullable</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@edges_nullable</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">edges_nullable</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@edges_nullable</span> = <span class="ruby-identifier">new_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Set the default <a href="ClassMethods.html#method-i-edges_nullable"><code>edges_nullable</code></a> for this class and its child classes. (Defaults to <code>true</code>.) Use <code>edges_nullable(false)</code> in your base class to make non-null <code>edges</code> fields.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="has_nodes_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-has_nodes_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-has_nodes_field" title="Link to this method">
+                  <span class="method-name">has_nodes_field</span>
+                  <span class="method-args">(new_value = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-has_nodes_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 185</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">has_nodes_field</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@nodes_field</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@nodes_field</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">has_nodes_field</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@nodes_field</span> = <span class="ruby-identifier">new_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Set the default <a href="ClassMethods.html#method-i-nodes_field"><code>nodes_field</code></a> for this class and its child classes. (Defaults to <code>true</code>.) Use <code>nodes_field(false)</code> in your base class to prevent adding of a nodes field.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="inherited-instance_method" class="legacy-anchor"></span>
+<div id="method-i-inherited" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-inherited" title="Link to this method">
+                  <span class="method-name">inherited</span>
+                  <span class="method-args">(child_class)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-inherited-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 33</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">inherited</span>(<span class="ruby-identifier">child_class</span>)
+  <span class="ruby-keyword">super</span>
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">has_nodes_field</span>(<span class="ruby-identifier">has_nodes_field</span>)
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">node_nullable</span>(<span class="ruby-identifier">node_nullable</span>)
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">edges_nullable</span>(<span class="ruby-identifier">edges_nullable</span>)
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">edge_nullable</span>(<span class="ruby-identifier">edge_nullable</span>)
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">edge_type</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">node_type</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">edge_class</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-identifier">child_class</span>.<span class="ruby-identifier">default_broadcastable</span>(<span class="ruby-identifier">default_broadcastable?</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="node_nullable-instance_method" class="legacy-anchor"></span>
+<div id="method-i-node_nullable" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-node_nullable" title="Link to this method">
+                  <span class="method-name">node_nullable</span>
+                  <span class="method-args">(new_value = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-node_nullable-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 155</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">node_nullable</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@node_nullable</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@node_nullable</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">node_nullable</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@node_nullable</span> = <span class="ruby-identifier">new_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Set the default <a href="ClassMethods.html#method-i-node_nullable"><code>node_nullable</code></a> for this class and its child classes. (Defaults to <code>true</code>.) Use <code>node_nullable(false)</code> in your base class to make non-null <code>node</code> and <code>nodes</code> fields.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="nodes_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-nodes_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-nodes_field" title="Link to this method">
+                  <span class="method-name">nodes_field</span>
+                  <span class="method-args">(node_nullable: self.node_nullable, field_options: nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-nodes_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 131</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">nodes_field</span>(<span class="ruby-value">node_nullable:</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">node_nullable</span>, <span class="ruby-value">field_options:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">define_nodes_field</span>(<span class="ruby-identifier">node_nullable</span>, <span class="ruby-value">field_options</span><span class="ruby-value">:</span> <span class="ruby-identifier">field_options</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Add the shortcut <code>nodes</code> field to this connection and its subclasses</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="reauthorize_scoped_objects-instance_method" class="legacy-anchor"></span>
+<div id="method-i-reauthorize_scoped_objects" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-reauthorize_scoped_objects" title="Link to this method">
+                  <span class="method-name">reauthorize_scoped_objects</span>
+                  <span class="method-args">(new_value = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-reauthorize_scoped_objects-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 118</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">reauthorize_scoped_objects</span>(<span class="ruby-identifier">new_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_value</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-ivar">@reauthorize_scoped_objects</span> <span class="ruby-operator">!=</span> <span class="ruby-keyword">nil</span>
+      <span class="ruby-ivar">@reauthorize_scoped_objects</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">node_type</span>.<span class="ruby-identifier">reauthorize_scoped_objects</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@reauthorize_scoped_objects</span> = <span class="ruby-identifier">new_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>The connection will skip auth on its nodes if the <a href="ClassMethods.html#attribute-i-node_type"><code>node_type</code></a> is configured for that</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="scope_items-instance_method" class="legacy-anchor"></span>
+<div id="method-i-scope_items" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-scope_items" title="Link to this method">
+                  <span class="method-name">scope_items</span>
+                  <span class="method-args">(items, context)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-scope_items-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 113</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">scope_items</span>(<span class="ruby-identifier">items</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">node_type</span>.<span class="ruby-identifier">scope_items</span>(<span class="ruby-identifier">items</span>, <span class="ruby-identifier">context</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Filter this list according to the way its node type would scope them</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="visible?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-visible-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-visible-3F" title="Link to this method">
+                  <span class="method-name">visible?</span>
+                  <span class="method-args">(ctx)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-visible-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/types/relay/connection_behaviors.rb, line 148</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">ctx</span>)
+  <span class="ruby-comment"># if this is an abstract base class, there may be no `node_type`</span>
+  <span class="ruby-identifier">node_type</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">node_type</span>.<span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">ctx</span>) <span class="ruby-operator">:</span> <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

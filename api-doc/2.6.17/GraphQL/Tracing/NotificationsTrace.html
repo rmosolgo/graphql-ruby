@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Tracing::NotificationsTrace - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Tracing::NotificationsTrace"
+  >
+
+    <meta
+      name="description"
+      content="module GraphQL::Tracing::NotificationsTrace: This implementation forwards events to a notification handler (i.e. ActiveSupport::Notifications or Dry::Monitor::Notifications) with a graphql suffix. …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Tracing::NotificationsTrace - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="This implementation forwards events to a notification handler (i.e. ActiveSupport::Notifications or Dry::Monitor::Notifications) with a graphql suffix. …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Tracing::NotificationsTrace - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="This implementation forwards events to a notification handler (i.e. ActiveSupport::Notifications or Dry::Monitor::Notifications) with a graphql suffix. …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li class="calls-super" ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li class="calls-super" ><a href="#method-i-begin_analyze_multiplex">begin_analyze_multiplex</a></li>
+
+        <li class="calls-super" ><a href="#method-i-begin_authorized">begin_authorized</a></li>
+
+        <li class="calls-super" ><a href="#method-i-begin_dataloader_source">begin_dataloader_source</a></li>
+
+        <li class="calls-super" ><a href="#method-i-begin_execute_field">begin_execute_field</a></li>
+
+        <li class="calls-super" ><a href="#method-i-begin_resolve_type">begin_resolve_type</a></li>
+
+        <li class="calls-super" ><a href="#method-i-dataloader_fiber_resume">dataloader_fiber_resume</a></li>
+
+        <li class="calls-super" ><a href="#method-i-dataloader_fiber_yield">dataloader_fiber_yield</a></li>
+
+        <li class="calls-super" ><a href="#method-i-end_analyze_multiplex">end_analyze_multiplex</a></li>
+
+        <li class="calls-super" ><a href="#method-i-end_authorized">end_authorized</a></li>
+
+        <li class="calls-super" ><a href="#method-i-end_dataloader_source">end_dataloader_source</a></li>
+
+        <li class="calls-super" ><a href="#method-i-end_execute_field">end_execute_field</a></li>
+
+        <li class="calls-super" ><a href="#method-i-end_resolve_type">end_resolve_type</a></li>
+
+        <li class="calls-super" ><a href="#method-i-execute_multiplex">execute_multiplex</a></li>
+
+        <li class="calls-super" ><a href="#method-i-lex">lex</a></li>
+
+        <li class="calls-super" ><a href="#method-i-parse">parse</a></li>
+
+        <li class="calls-super" ><a href="#method-i-validate">validate</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-tracing-notificationstrace">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Tracing.html">Tracing</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>NotificationsTrace</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Tracing::NotificationsTrace" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-tracing-notificationstrace" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Tracing::NotificationsTrace</span>
+  </h1>
+
+  <section class="description">
+    
+<p>This implementation forwards events to a notification handler (i.e. ActiveSupport::Notifications or Dry::Monitor::Notifications) with a <code>graphql</code> suffix.</p>
+
+<p>See <a href="ActiveSupportNotificationsTrace.html"><code>ActiveSupportNotificationsTrace</code></a> ActiveSupport::Notifications integration</p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="CURRENT_EV_KEY" class="anchor-link">CURRENT_EV_KEY</dt>
+
+        <dd>
+
+          
+        </dd>
+
+
+        <dt id="PREVIOUS_EV_KEY" class="anchor-link">PREVIOUS_EV_KEY</dt>
+
+        <dd>
+
+          
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(Class engine:, **rest)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 81</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">engine:</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">rest</span>)
+  <span class="ruby-identifier">adapter</span> = <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-constant">Dry</span><span class="ruby-operator">::</span><span class="ruby-constant">Monitor</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">engine</span> <span class="ruby-operator">==</span> <span class="ruby-constant">Dry</span><span class="ruby-operator">::</span><span class="ruby-constant">Monitor</span>
+    <span class="ruby-constant">DryMonitoringAdapter</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-constant">ActiveSupport</span><span class="ruby-operator">::</span><span class="ruby-constant">Notifications</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">engine</span> <span class="ruby-operator">==</span> <span class="ruby-constant">ActiveSupport</span><span class="ruby-operator">::</span><span class="ruby-constant">Notifications</span>
+    <span class="ruby-constant">ActiveSupportNotificationsAdapter</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">engine</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@notifications</span> = <span class="ruby-identifier">adapter</span>.<span class="ruby-identifier">new</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>engine</code> (<code>Class</code>) — The notifications engine to use, eg <code>Dry::Monitor</code> or <code>ActiveSupport::Notifications</code></p>
+</li></ul>
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="begin_analyze_multiplex-instance_method" class="legacy-anchor"></span>
+<div id="method-i-begin_analyze_multiplex" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-begin_analyze_multiplex" title="Link to this method">
+                  <span class="method-name">begin_analyze_multiplex</span>
+                  <span class="method-args">(multiplex, analyzers)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-begin_analyze_multiplex-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 111</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">begin_analyze_multiplex</span>(<span class="ruby-identifier">multiplex</span>, <span class="ruby-identifier">analyzers</span>)
+  <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">analyze.graphql</span><span class="ruby-string">&quot;</span>, {<span class="ruby-value">multiplex</span><span class="ruby-value">:</span> <span class="ruby-identifier">multiplex</span>, <span class="ruby-value">analyzers</span><span class="ruby-value">:</span> <span class="ruby-identifier">analyzers</span>})
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="begin_authorized-instance_method" class="legacy-anchor"></span>
+<div id="method-i-begin_authorized" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-begin_authorized" title="Link to this method">
+                  <span class="method-name">begin_authorized</span>
+                  <span class="method-args">(type, object, context)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-begin_authorized-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 150</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">begin_authorized</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">authorized.graphql</span><span class="ruby-string">&quot;</span>, {<span class="ruby-value">type</span><span class="ruby-value">:</span> <span class="ruby-identifier">type</span>, <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">object</span>, <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>})
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="begin_dataloader_source-instance_method" class="legacy-anchor"></span>
+<div id="method-i-begin_dataloader_source" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-begin_dataloader_source" title="Link to this method">
+                  <span class="method-name">begin_dataloader_source</span>
+                  <span class="method-args">(source)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-begin_dataloader_source-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 170</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">begin_dataloader_source</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">dataloader_source.graphql</span><span class="ruby-string">&quot;</span>, { <span class="ruby-value">source</span><span class="ruby-value">:</span> <span class="ruby-identifier">source</span> })
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="begin_execute_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-begin_execute_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-begin_execute_field" title="Link to this method">
+                  <span class="method-name">begin_execute_field</span>
+                  <span class="method-args">(field, object, arguments, query)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-begin_execute_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 127</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">begin_execute_field</span>(<span class="ruby-identifier">field</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">arguments</span>, <span class="ruby-identifier">query</span>)
+  <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">execute_field.graphql</span><span class="ruby-string">&quot;</span>, {<span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-identifier">field</span>, <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">object</span>, <span class="ruby-value">arguments</span><span class="ruby-value">:</span> <span class="ruby-identifier">arguments</span>, <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-identifier">query</span>})
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="begin_resolve_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-begin_resolve_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-begin_resolve_type" title="Link to this method">
+                  <span class="method-name">begin_resolve_type</span>
+                  <span class="method-args">(type, object, context)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-begin_resolve_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 160</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">begin_resolve_type</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">resolve_type.graphql</span><span class="ruby-string">&quot;</span>, {<span class="ruby-value">type</span><span class="ruby-value">:</span> <span class="ruby-identifier">type</span>, <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">object</span>, <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>})
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="dataloader_fiber_resume-instance_method" class="legacy-anchor"></span>
+<div id="method-i-dataloader_fiber_resume" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-dataloader_fiber_resume" title="Link to this method">
+                  <span class="method-name">dataloader_fiber_resume</span>
+                  <span class="method-args">(source)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-dataloader_fiber_resume-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 142</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">dataloader_fiber_resume</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-identifier">prev_ev</span> = <span class="ruby-constant">Fiber</span>[<span class="ruby-constant">PREVIOUS_EV_KEY</span>]
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">prev_ev</span>
+    <span class="ruby-identifier">begin_notifications_event</span>(<span class="ruby-identifier">prev_ev</span>.<span class="ruby-identifier">name</span>, <span class="ruby-identifier">prev_ev</span>.<span class="ruby-identifier">payload</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="dataloader_fiber_yield-instance_method" class="legacy-anchor"></span>
+<div id="method-i-dataloader_fiber_yield" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-dataloader_fiber_yield" title="Link to this method">
+                  <span class="method-name">dataloader_fiber_yield</span>
+                  <span class="method-args">(source)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-dataloader_fiber_yield-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 137</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">dataloader_fiber_yield</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-constant">Fiber</span>[<span class="ruby-constant">PREVIOUS_EV_KEY</span>] = <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="end_analyze_multiplex-instance_method" class="legacy-anchor"></span>
+<div id="method-i-end_analyze_multiplex" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-end_analyze_multiplex" title="Link to this method">
+                  <span class="method-name">end_analyze_multiplex</span>
+                  <span class="method-args">(_multiplex, _analyzers)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-end_analyze_multiplex-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 116</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_analyze_multiplex</span>(<span class="ruby-identifier">_multiplex</span>, <span class="ruby-identifier">_analyzers</span>)
+  <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="end_authorized-instance_method" class="legacy-anchor"></span>
+<div id="method-i-end_authorized" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-end_authorized" title="Link to this method">
+                  <span class="method-name">end_authorized</span>
+                  <span class="method-args">(type, object, context, result)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-end_authorized-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 155</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_authorized</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">result</span>)
+  <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="end_dataloader_source-instance_method" class="legacy-anchor"></span>
+<div id="method-i-end_dataloader_source" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-end_dataloader_source" title="Link to this method">
+                  <span class="method-name">end_dataloader_source</span>
+                  <span class="method-args">(source)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-end_dataloader_source-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 175</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_dataloader_source</span>(<span class="ruby-identifier">source</span>)
+  <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="end_execute_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-end_execute_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-end_execute_field" title="Link to this method">
+                  <span class="method-name">end_execute_field</span>
+                  <span class="method-args">(_field, _object, _arguments, _query, _result)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-end_execute_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 132</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_execute_field</span>(<span class="ruby-identifier">_field</span>, <span class="ruby-identifier">_object</span>, <span class="ruby-identifier">_arguments</span>, <span class="ruby-identifier">_query</span>, <span class="ruby-identifier">_result</span>)
+  <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="end_resolve_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-end_resolve_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-end_resolve_type" title="Link to this method">
+                  <span class="method-name">end_resolve_type</span>
+                  <span class="method-args">(type, object, context, resolved_type)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-end_resolve_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 165</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_resolve_type</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">resolved_type</span>)
+  <span class="ruby-identifier">finish_notifications_event</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="execute_multiplex-instance_method" class="legacy-anchor"></span>
+<div id="method-i-execute_multiplex" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-execute_multiplex" title="Link to this method">
+                  <span class="method-name">execute_multiplex</span>
+                  <span class="method-args">(**payload)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-execute_multiplex-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 121</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">execute_multiplex</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">payload</span>)
+  <span class="ruby-ivar">@notifications</span>.<span class="ruby-identifier">instrument</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">execute.graphql</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">payload</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="lex-instance_method" class="legacy-anchor"></span>
+<div id="method-i-lex" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-lex" title="Link to this method">
+                  <span class="method-name">lex</span>
+                  <span class="method-args">(**payload)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-lex-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 99</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">lex</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">payload</span>)
+  <span class="ruby-ivar">@notifications</span>.<span class="ruby-identifier">instrument</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">lex.graphql</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">payload</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="parse-instance_method" class="legacy-anchor"></span>
+<div id="method-i-parse" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-parse" title="Link to this method">
+                  <span class="method-name">parse</span>
+                  <span class="method-args">(**payload)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-parse-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 93</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">parse</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">payload</span>)
+  <span class="ruby-ivar">@notifications</span>.<span class="ruby-identifier">instrument</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">parse.graphql</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">payload</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validate" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-validate" title="Link to this method">
+                  <span class="method-name">validate</span>
+                  <span class="method-args">(**payload)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validate-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/tracing/notifications_trace.rb, line 105</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validate</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">payload</span>)
+  <span class="ruby-ivar">@notifications</span>.<span class="ruby-identifier">instrument</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">validate.graphql</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">payload</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-keyword">super</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

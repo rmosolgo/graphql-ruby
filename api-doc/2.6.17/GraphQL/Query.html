@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Query - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Query"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Query: A combination of query string and Schema instance which can be reduced to a result. The API-specific portions of guides/queries/executing_queries.md were …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Query - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="A combination of query string and Schema instance which can be reduced to a result. The API-specific portions of guides/queries/executing_queries.md were …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Query - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="A combination of query string and Schema instance which can be reduced to a result. The API-specific portions of guides/queries/executing_queries.md were …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../";
+  var index_rel_prefix = "../";
+</script>
+
+<script
+  src="../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../css/graphql_highlighter.css">
+<script src="../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+<div id="includes-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-includes"></use></svg>
+      </span>
+      <span class="nav-section-title">Included Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="include" href="Query/Runnable.html">GraphQL::Query::Runnable</a>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+<div id="extends-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-extends"></use></svg>
+      </span>
+      <span class="nav-section-title">Extended With Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="extend" href="Autoload.html">GraphQL::Autoload</a>
+
+      </li>
+
+      <li>
+
+        <span class="extend">Forwardable</span>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-current_trace">current_trace</a></li>
+
+        <li ><a href="#method-i-document">document</a></li>
+
+        <li ><a href="#method-i-executed-3F">executed?</a></li>
+
+        <li ><a href="#method-i-fingerprint">fingerprint</a></li>
+
+        <li ><a href="#method-i-fragments">fragments</a></li>
+
+        <li ><a href="#method-i-get_field">get_field</a></li>
+
+        <li ><a href="#method-i-get_type">get_type</a></li>
+
+        <li ><a href="#method-i-inspect">inspect</a></li>
+
+        <li ><a href="#method-i-logger">logger</a></li>
+
+        <li ><a href="#method-i-lookahead">lookahead</a></li>
+
+        <li ><a href="#method-i-mutation-3F">mutation?</a></li>
+
+        <li ><a href="#method-i-operation_fingerprint">operation_fingerprint</a></li>
+
+        <li ><a href="#method-i-operations">operations</a></li>
+
+        <li ><a href="#method-i-path">path</a></li>
+
+        <li ><a href="#method-i-possible_types">possible_types</a></li>
+
+        <li ><a href="#method-i-query-3F">query?</a></li>
+
+        <li ><a href="#method-i-query_string">query_string</a></li>
+
+        <li ><a href="#method-i-resolve_type">resolve_type</a></li>
+
+        <li ><a href="#method-i-result">result</a></li>
+
+        <li ><a href="#method-i-root_type">root_type</a></li>
+
+        <li ><a href="#method-i-root_type_for_operation">root_type_for_operation</a></li>
+
+        <li ><a href="#method-i-run_partials">run_partials</a></li>
+
+        <li ><a href="#method-i-sanitized_query_string">sanitized_query_string</a></li>
+
+        <li ><a href="#method-i-selected_operation">selected_operation</a></li>
+
+        <li ><a href="#method-i-selected_operation_name">selected_operation_name</a></li>
+
+        <li ><a href="#method-i-static_errors">static_errors</a></li>
+
+        <li ><a href="#method-i-static_validator-3D">static_validator=</a></li>
+
+        <li ><a href="#method-i-subscription-3F">subscription?</a></li>
+
+        <li ><a href="#method-i-subscription_update-3F">subscription_update?</a></li>
+
+        <li ><a href="#method-i-types">types</a></li>
+
+        <li ><a href="#method-i-valid-3F">valid?</a></li>
+
+        <li ><a href="#method-i-validate-3D">validate=</a></li>
+
+        <li ><a href="#method-i-validation_pipeline">validation_pipeline</a></li>
+
+        <li ><a href="#method-i-variables">variables</a></li>
+
+        <li ><a href="#method-i-variables_fingerprint">variables_fingerprint</a></li>
+
+        <li ><a href="#method-i-warden">warden</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-query">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Query</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Query" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-query" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Query</span>
+  </h1>
+
+  <section class="description">
+    
+<p>A combination of query string and <a href="Schema.html">Schema</a> instance which can be reduced to a <a href="Query.html#method-i-result">result</a>.</p>
+
+<p>The API-specific portions of <code>guides/queries/executing_queries.md</code> were migrated to <code>Schema#execute</code>, <code>Schema#multiplex</code>, and this initializer. Those APIs accept query strings or parsed documents, variables, context, root values, operation names, validation controls, and depth/complexity limits. The guide remains a standalone execution tutorial.</p>
+
+<span id="class-GraphQL::Query-label-API-specific+portions" class="legacy-anchor"></span>
+<h2 id="class-graphql-query-api-specific-portions"><a href="#class-graphql-query-api-specific-portions">API-specific portions</a></h2>
+
+<p><a href="Schema.html#method-c-execute"><code>GraphQL::Schema.execute</code></a> runs one query and <a href="Schema.html#method-c-multiplex"><code>GraphQL::Schema.multiplex</code></a> runs several queries with shared multiplex-level context. Both delegate to this class, so the following options have the same meaning in each API:</p>
+<ul><li>
+<p><code>query</code> or the positional query string is a <a href="../GraphQL.html"><code>GraphQL</code></a> document to parse.</p>
+</li><li>
+<p><code>document:</code> accepts an already-parsed <a href="Language/Nodes/Document.html"><code>GraphQL::Language::Nodes::Document</code></a>; pass one or the other, not both.</p>
+</li><li>
+<p><code>variables:</code> is a <code>Hash</code> of values for <code>$</code>-named variables. Keys omit the leading <code>$</code>; values may contain nested input objects.</p>
+</li><li>
+<p><code>context:</code> contains application values made available to field resolvers, schema hooks, and <a href="Query/Context.html">Query::Context</a>.</p>
+</li><li>
+<p><code>root_value:</code> is passed as <code>obj</code> to root-level fields.</p>
+</li><li>
+<p><code>operation_name:</code> selects which named operation to execute when a document contains more than one operation.</p>
+</li><li>
+<p><code>validate: false</code> skips static validation. Use this only when the document has already been validated; execution of an invalid document is undefined.</p>
+</li><li>
+<p><code>max_depth:</code> and <code>max_complexity:</code> override the corresponding schema limits for this query. <code>nil</code> uses the schema configuration.</p>
+</li></ul>
+
+<p>The <a href="/queries/executing_queries">executing queries guide</a> keeps examples for variables, context, scoped context, and root values. This class and the <code>Schema#execute</code>/<code>Schema#multiplex</code> method comments are the source of truth for option names, defaults, and execution behavior.</p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-analysis_errors" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-analysis_errors" title="Link to this attribute">
+            <span class="method-name">analysis_errors</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-context" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-context" title="Link to this attribute">
+            <span class="method-name">context</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-multiplex" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-multiplex" title="Link to this attribute">
+            <span class="method-name">multiplex</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-operation_name" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-operation_name" title="Link to this attribute">
+            <span class="method-name">operation_name</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>nil, String</code> — The operation name provided by client or the one inferred from the document. Used to determine which operation to run.</p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-provided_variables" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-provided_variables" title="Link to this attribute">
+            <span class="method-name">provided_variables</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-query_string" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-query_string" title="Link to this attribute">
+            <span class="method-name">query_string</span>
+            <span class="attribute-access-type">[W]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-root_value" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-root_value" title="Link to this attribute">
+            <span class="method-name">root_value</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p>The value for root types</p>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-schema" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-schema" title="Link to this attribute">
+            <span class="method-name">schema</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-static_validator" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-static_validator" title="Link to this attribute">
+            <span class="method-name">static_validator</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="StaticValidation/Validator.html"><code>GraphQL::StaticValidation::Validator</code></a> — if present, the query will validate with these rules.</p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-subscription_topic" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-subscription_topic" title="Link to this attribute">
+            <span class="method-name">subscription_topic</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String, nil</code> — the triggered event, if this query is a subscription update</p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-tracers" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-tracers" title="Link to this attribute">
+            <span class="method-name">tracers</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-validate" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-validate" title="Link to this attribute">
+            <span class="method-name">validate</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — if false, static validation is skipped (execution behavior for invalid queries is undefined)</p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-visibility_profile" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-visibility_profile" title="Link to this attribute">
+            <span class="method-name">visibility_profile</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Symbol, nil</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(GraphQL::Schema schema, String query_string, query:, document:, #[] context:, Hash variables:, multiplex:, validate:, static_validator:, Symbol visibility_profile:, subscription_topic:, String operation_name:, Object root_value:, Numeric max_depth:, Numeric max_complexity:, warden:, use_visibility_profile:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 213</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">schema</span>, <span class="ruby-identifier">query_string</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-value">query:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">document:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">context:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">variables:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">multiplex:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">validate:</span> <span class="ruby-keyword">true</span>, <span class="ruby-value">static_validator:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">visibility_profile:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">subscription_topic:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">operation_name:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">root_value:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">max_depth:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">max_depth</span>, <span class="ruby-value">max_complexity:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">max_complexity</span>, <span class="ruby-value">warden:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">use_visibility_profile:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-comment"># Even if `variables: nil` is passed, use an empty hash for simpler logic</span>
+  <span class="ruby-identifier">variables</span> ||= {}
+  <span class="ruby-ivar">@multiplex</span> = <span class="ruby-identifier">multiplex</span>
+  <span class="ruby-ivar">@schema</span> = <span class="ruby-identifier">schema</span>
+  <span class="ruby-ivar">@context</span> = <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">context_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">values</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">visibility_profile</span>
+    <span class="ruby-ivar">@context</span>[<span class="ruby-value">:</span><span class="ruby-value">visibility_profile</span>] ||= <span class="ruby-identifier">visibility_profile</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">use_visibility_profile</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-identifier">use_visibility_profile</span> = <span class="ruby-identifier">warden</span> <span class="ruby-operator">?</span> <span class="ruby-keyword">false</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">use_visibility_profile?</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">use_visibility_profile</span>
+    <span class="ruby-ivar">@visibility_profile</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">visibility</span>.<span class="ruby-identifier">profile_for</span>(<span class="ruby-ivar">@context</span>)
+    <span class="ruby-ivar">@warden</span> = <span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Warden</span><span class="ruby-operator">::</span><span class="ruby-constant">NullWarden</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-ivar">@context</span>, <span class="ruby-value">schema</span><span class="ruby-value">:</span> <span class="ruby-ivar">@schema</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@visibility_profile</span> = <span class="ruby-keyword">nil</span>
+    <span class="ruby-ivar">@warden</span> = <span class="ruby-identifier">warden</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-ivar">@subscription_topic</span> = <span class="ruby-identifier">subscription_topic</span>
+  <span class="ruby-ivar">@root_value</span> = <span class="ruby-identifier">root_value</span>
+  <span class="ruby-ivar">@fragments</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@operations</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@input_values</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@finalizers</span> = <span class="ruby-ivar">@top_level_finalizers</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@validate</span> = <span class="ruby-identifier">validate</span>
+  <span class="ruby-keyword">self</span>.<span class="ruby-identifier">static_validator</span> = <span class="ruby-identifier">static_validator</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">static_validator</span>
+  <span class="ruby-identifier">context_tracers</span> = (<span class="ruby-identifier">context</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">fetch</span>(<span class="ruby-value">:</span><span class="ruby-value">tracers</span>, []) <span class="ruby-operator">:</span> [])
+  <span class="ruby-ivar">@tracers</span> = <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">tracers</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">context_tracers</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">context_tracers</span>.<span class="ruby-identifier">empty?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span>(<span class="ruby-identifier">schema</span>.<span class="ruby-identifier">trace_class</span> <span class="ruby-operator">&lt;=</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Tracing</span><span class="ruby-operator">::</span><span class="ruby-constant">CallLegacyTracers</span>)
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">context[:tracers] are not supported without `trace_with(GraphQL::Tracing::CallLegacyTracers)` in the schema configuration, please add it.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-ivar">@analysis_errors</span> = []
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">variables</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Query variables should be a Hash, not a String. Try JSON.parse to prepare variables.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@provided_variables</span> = <span class="ruby-identifier">variables</span> <span class="ruby-operator">||</span> {}
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-ivar">@query_string</span> = <span class="ruby-identifier">query_string</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">query</span>
+  <span class="ruby-ivar">@document</span> = <span class="ruby-identifier">document</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@query_string</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@document</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Query should only be provided a query string or a document, not both.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@query_string</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@query_string</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Query string argument should be a String, got </span><span class="ruby-string">#{</span><span class="ruby-ivar">@query_string</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">name</span><span class="ruby-string">}</span><span class="ruby-string"> instead.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># A two-layer cache of type resolution:</span>
+  <span class="ruby-comment"># { abstract_type =&gt; { value =&gt; resolved_type } }</span>
+  <span class="ruby-ivar">@resolved_types_cache</span> = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h1</span>, <span class="ruby-identifier">k1</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">h1</span>[<span class="ruby-identifier">k1</span>] = <span class="ruby-constant">Hash</span>.<span class="ruby-identifier">new</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">h2</span>, <span class="ruby-identifier">k2</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">h2</span>[<span class="ruby-identifier">k2</span>] = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">resolve_type</span>(<span class="ruby-identifier">k1</span>, <span class="ruby-identifier">k2</span>, <span class="ruby-ivar">@context</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># Trying to execute a document</span>
+  <span class="ruby-comment"># with no operations returns an empty hash</span>
+  <span class="ruby-ivar">@ast_variables</span> = []
+  <span class="ruby-ivar">@mutation</span> = <span class="ruby-keyword">false</span>
+  <span class="ruby-ivar">@operation_name</span> = <span class="ruby-identifier">operation_name</span>
+  <span class="ruby-ivar">@prepared_ast</span> = <span class="ruby-keyword">false</span>
+  <span class="ruby-ivar">@validation_pipeline</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@max_depth</span> = <span class="ruby-identifier">max_depth</span>
+  <span class="ruby-ivar">@max_complexity</span> = <span class="ruby-identifier">max_complexity</span>
+
+  <span class="ruby-ivar">@result_values</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@executed</span> = <span class="ruby-keyword">false</span>
+  <span class="ruby-ivar">@logger</span> = <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Prepare query <a href="Query.html#method-i-query_string"><code>query_string</code></a> on <code>schema</code></p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>schema</code> (<a href="Schema.html"><code>GraphQL::Schema</code></a>)</p>
+</li><li>
+<p><a href="Query.html#method-i-query_string"><code>query_string</code></a> (<code>String</code>)</p>
+</li><li>
+<p><code>context</code> (<code>#[]</code>) — an arbitrary hash of values which you can access in <a href="Schema/Field.html#method-i-resolve">Schema::Field#resolve</a></p>
+</li><li>
+<p><code>variables</code> (<code>Hash</code>) — values for <code>$variables</code> in the query</p>
+</li><li>
+<p><a href="Query.html#attribute-i-operation_name"><code>operation_name</code></a> (<code>String</code>) — if the query string contains many operations, this is the one which should be executed</p>
+</li><li>
+<p><a href="Query.html#attribute-i-root_value"><code>root_value</code></a> (<code>Object</code>) — the object used to resolve fields on the root type</p>
+</li><li>
+<p><code>max_depth</code> (<code>Numeric</code>) — the maximum number of nested selections allowed for this query (falls back to schema-level value)</p>
+</li><li>
+<p><code>max_complexity</code> (<code>Numeric</code>) — the maximum field complexity for this query (falls back to schema-level value)</p>
+</li><li>
+<p><a href="Query.html#attribute-i-visibility_profile"><code>visibility_profile</code></a> (<code>Symbol</code>) — Another way to assign <code>context[:visibility_profile]</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="current_trace-instance_method" class="legacy-anchor"></span>
+<div id="method-i-current_trace" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-current_trace" title="Link to this method">
+                    <span class="method-callseq">
+                      current_trace() &rarr; GraphQL::Tracing::Trace
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-current_trace-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 309</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">current_trace</span>
+  <span class="ruby-ivar">@current_trace</span> ||= <span class="ruby-identifier">context</span>[<span class="ruby-value">:</span><span class="ruby-value">trace</span>] <span class="ruby-operator">||</span> (<span class="ruby-identifier">multiplex</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">multiplex</span>.<span class="ruby-identifier">current_trace</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">new_trace</span>(<span class="ruby-value">multiplex</span><span class="ruby-value">:</span> <span class="ruby-identifier">multiplex</span>, <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>))
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Tracing/Trace.html"><code>GraphQL::Tracing::Trace</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="document-instance_method" class="legacy-anchor"></span>
+<div id="method-i-document" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-document" title="Link to this method">
+                    <span class="method-callseq">
+                      document() &rarr; GraphQL::Language::Nodes::Document
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-document-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 166</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">document</span>
+  <span class="ruby-comment"># It&#39;s ok if this hasn&#39;t been assigned yet</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@query_string</span> <span class="ruby-operator">||</span> <span class="ruby-ivar">@document</span>
+    <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@document</span> }
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Language/Nodes/Document.html"><code>GraphQL::Language::Nodes::Document</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="executed?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-executed-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-executed-3F" title="Link to this method">
+                  <span class="method-name">executed?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-executed-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 403</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">executed?</span>
+  <span class="ruby-ivar">@executed</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="fingerprint-instance_method" class="legacy-anchor"></span>
+<div id="method-i-fingerprint" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-fingerprint" title="Link to this method">
+                    <span class="method-callseq">
+                      fingerprint() &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-fingerprint-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 472</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">fingerprint</span>
+  <span class="ruby-ivar">@fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">operation_fingerprint</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-identifier">variables_fingerprint</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This contains a few components:</p>
+<ul><li>
+<p>The selected operation name (or <code>anonymous</code>)</p>
+</li><li>
+<p>The fingerprint of the query string</p>
+</li><li>
+<p>The number of given variables (for readability)</p>
+</li><li>
+<p>The fingerprint of the given variables</p>
+</li></ul>
+
+<p>This fingerprint can be used to track runs of the same operation-variables combination over time.</p>
+
+<p>See <a href="Query.html#method-i-operation_fingerprint"><code>operation_fingerprint</code></a> and <a href="Query.html#method-i-variables_fingerprint"><code>variables_fingerprint</code></a> for the components.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code> — An opaque hash identifying this operation-variables combination</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="fragments-instance_method" class="legacy-anchor"></span>
+<div id="method-i-fragments" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-fragments" title="Link to this method">
+                  <span class="method-name">fragments</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-fragments-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 350</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">fragments</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@fragments</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="get_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-get_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-get_field" title="Link to this method">
+                  <span class="method-name">get_field</span>
+                  <span class="method-args">(owner, field_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-get_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 516</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">get_field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>)
+  <span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">owner</span>, <span class="ruby-identifier">field_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="get_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-get_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-get_type" title="Link to this method">
+                  <span class="method-name">get_type</span>
+                  <span class="method-args">(type_name)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-get_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 512</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">get_type</span>(<span class="ruby-identifier">type_name</span>)
+  <span class="ruby-identifier">types</span>.<span class="ruby-identifier">type</span>(<span class="ruby-identifier">type_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="inspect-instance_method" class="legacy-anchor"></span>
+<div id="method-i-inspect" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-inspect" title="Link to this method">
+                  <span class="method-name">inspect</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-inspect-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 175</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">inspect</span>
+  <span class="ruby-string">&quot;</span><span class="ruby-string">query ...</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="logger-instance_method" class="legacy-anchor"></span>
+<div id="method-i-logger" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-logger" title="Link to this method">
+                    <span class="method-callseq">
+                      logger() &rarr; Logger
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-logger-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 588</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">logger</span>
+  <span class="ruby-ivar">@logger</span> ||= <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">logger_for</span>(<span class="ruby-identifier">context</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Logger</code> — <code>context[:logger]</code> or the schema’s default; see <a href="Schema.html#method-c-logger_for">Schema.logger_for</a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="lookahead-instance_method" class="legacy-anchor"></span>
+<div id="method-i-lookahead" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-lookahead" title="Link to this method">
+                    <span class="method-callseq">
+                      lookahead() &rarr; GraphQL::Execution::Lookahead
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-lookahead-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 325</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">lookahead</span>
+  <span class="ruby-ivar">@lookahead</span> ||= <span class="ruby-keyword">begin</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">selected_operation</span>.<span class="ruby-identifier">nil?</span>
+      <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Lookahead</span><span class="ruby-operator">::</span><span class="ruby-constant">NULL_LOOKAHEAD</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Lookahead</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">root_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">root_type</span>, <span class="ruby-value">ast_nodes</span><span class="ruby-value">:</span> [<span class="ruby-identifier">selected_operation</span>])
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>A lookahead for the root selections of this query</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Execution/Lookahead.html"><code>GraphQL::Execution::Lookahead</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="mutation?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-mutation-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-mutation-3F" title="Link to this method">
+                  <span class="method-name">mutation?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-mutation-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 570</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">mutation?</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@mutation</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="operation_fingerprint-instance_method" class="legacy-anchor"></span>
+<div id="method-i-operation_fingerprint" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-operation_fingerprint" title="Link to this method">
+                    <span class="method-callseq">
+                      operation_fingerprint() &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-operation_fingerprint-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 482</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">operation_fingerprint</span>
+  <span class="ruby-ivar">@operation_fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">selected_operation_name</span> <span class="ruby-operator">||</span> <span class="ruby-string">&quot;</span><span class="ruby-string">anonymous</span><span class="ruby-string">&quot;</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-constant">Fingerprint</span>.<span class="ruby-identifier">generate</span>(<span class="ruby-identifier">query_string</span> <span class="ruby-operator">||</span> <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>)<span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code> — An opaque hash for identifying this query’s given query string and selected operation</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="operations-instance_method" class="legacy-anchor"></span>
+<div id="method-i-operations" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-operations" title="Link to this method">
+                  <span class="method-name">operations</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-operations-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 354</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">operations</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@operations</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="path-instance_method" class="legacy-anchor"></span>
+<div id="method-i-path" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-path" title="Link to this method">
+                  <span class="method-name">path</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-path-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 358</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">path</span>
+  <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_ARRAY</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="possible_types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-possible_types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-possible_types" title="Link to this method">
+                  <span class="method-name">possible_types</span>
+                  <span class="method-args">(type)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-possible_types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 520</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type</span>)
+  <span class="ruby-identifier">types</span>.<span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">type</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="query?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-query-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-query-3F" title="Link to this method">
+                  <span class="method-name">query?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-query-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 574</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">query?</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@query</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="query_string-instance_method" class="legacy-anchor"></span>
+<div id="method-i-query_string" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-query_string" title="Link to this method">
+                  <span class="method-name">query_string</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-query_string-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 292</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">query_string</span>
+  <span class="ruby-ivar">@query_string</span> ||= (<span class="ruby-identifier">document</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">document</span>.<span class="ruby-identifier">to_query_string</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>If a document was provided to <code>GraphQL::Schema#execute</code> instead of the raw query string, we will need to get it from the document</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="resolve_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-resolve_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-resolve_type" title="Link to this method">
+                    <span class="method-callseq">
+                      resolve_type(GraphQL::UnionType | GraphQL::InterfaceType abstract_type, Object value) &rarr; GraphQL::ObjectType | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-resolve_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 558</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">resolve_type</span>(<span class="ruby-identifier">abstract_type</span>, <span class="ruby-identifier">value</span> = <span class="ruby-constant">NOT_CONFIGURED</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Symbol</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">value</span> <span class="ruby-operator">==</span> <span class="ruby-constant">NOT_CONFIGURED</span>
+    <span class="ruby-comment"># Old method signature</span>
+    <span class="ruby-identifier">value</span> = <span class="ruby-identifier">abstract_type</span>
+    <span class="ruby-identifier">abstract_type</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Object</span>)
+    <span class="ruby-identifier">value</span> = <span class="ruby-identifier">value</span>.<span class="ruby-identifier">object</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@resolved_types_cache</span>[<span class="ruby-identifier">abstract_type</span>][<span class="ruby-identifier">value</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>See <a href="Query.html#method-i-possible_types">possible_types</a> to apply filtering from <code>only</code> / <code>except</code></p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>abstract_type</code> (<code>GraphQL::UnionType, GraphQL::InterfaceType</code>)</p>
+</li><li>
+<p><code>value</code> (<code>Object</code>) — Any runtime value</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>GraphQL::ObjectType, nil</code> — The runtime type of <code>value</code> from <a href="Schema.html#method-c-resolve_type">Schema.resolve_type</a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="result-instance_method" class="legacy-anchor"></span>
+<div id="method-i-result" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-result" title="Link to this method">
+                    <span class="method-callseq">
+                      result() &rarr; GraphQL::Query::Result
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-result-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 395</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">result</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@executed</span>
+    <span class="ruby-identifier">execution_engine</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">default_execution_next</span> <span class="ruby-operator">?</span> <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Next</span> <span class="ruby-operator">:</span> <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span>
+    <span class="ruby-identifier">execution_engine</span>.<span class="ruby-identifier">run_all</span>(<span class="ruby-ivar">@schema</span>, [<span class="ruby-keyword">self</span>], <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-ivar">@context</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@result</span> ||= <span class="ruby-constant">Query</span><span class="ruby-operator">::</span><span class="ruby-constant">Result</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">values</span><span class="ruby-value">:</span> <span class="ruby-ivar">@result_values</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Get the result for this query, executing it once</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Query/Result.html"><code>GraphQL::Query::Result</code></a> — A Hash-like <a href="../GraphQL.html"><code>GraphQL</code></a> response, with <code>&quot;data&quot;</code> and/or <code>&quot;errors&quot;</code> keys</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="root_type-instance_method" class="legacy-anchor"></span>
+<div id="method-i-root_type" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-root_type" title="Link to this method">
+                  <span class="method-name">root_type</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-root_type-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 537</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">root_type</span>
+  <span class="ruby-identifier">root_type_for_operation</span>(<span class="ruby-identifier">selected_operation</span>.<span class="ruby-identifier">operation_type</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="root_type_for_operation-instance_method" class="legacy-anchor"></span>
+<div id="method-i-root_type_for_operation" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-root_type_for_operation" title="Link to this method">
+                  <span class="method-name">root_type_for_operation</span>
+                  <span class="method-args">(op_type)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-root_type_for_operation-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 524</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">root_type_for_operation</span>(<span class="ruby-identifier">op_type</span>)
+  <span class="ruby-keyword">case</span> <span class="ruby-identifier">op_type</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-string">&quot;</span><span class="ruby-string">query</span><span class="ruby-string">&quot;</span>, <span class="ruby-keyword">nil</span>
+    <span class="ruby-identifier">types</span>.<span class="ruby-identifier">query_root</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-string">&quot;</span><span class="ruby-string">mutation</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-identifier">types</span>.<span class="ruby-identifier">mutation_root</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-string">&quot;</span><span class="ruby-string">subscription</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-identifier">types</span>.<span class="ruby-identifier">subscription_root</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">unexpected root type name: </span><span class="ruby-string">#{</span><span class="ruby-identifier">op_type</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">; expected nil, &#39;query&#39;, &#39;mutation&#39;, or &#39;subscription&#39;</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="run_partials-instance_method" class="legacy-anchor"></span>
+<div id="method-i-run_partials" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-run_partials" title="Link to this method">
+                    <span class="method-callseq">
+                      run_partials(Array[Hash[Symbol, Object]] partials_hashes) &rarr; Array[GraphQL::Query::Result]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-run_partials-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 378</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">run_partials</span>(<span class="ruby-identifier">partials_hashes</span>)
+  <span class="ruby-identifier">partials</span> = <span class="ruby-identifier">partials_hashes</span>.<span class="ruby-identifier">map</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">partial_options</span><span class="ruby-operator">|</span> <span class="ruby-constant">Partial</span>.<span class="ruby-identifier">new</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">partial_options</span>, <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>) }
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">context</span>[<span class="ruby-value">:</span><span class="ruby-value">__graphql_execute_next</span>]
+    <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Next</span>.<span class="ruby-identifier">run_all</span>(<span class="ruby-ivar">@schema</span>, <span class="ruby-identifier">partials</span>, <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-ivar">@context</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span>.<span class="ruby-identifier">run_all</span>(<span class="ruby-ivar">@schema</span>, <span class="ruby-identifier">partials</span>, <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-ivar">@context</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Run subtree partials of this query and return their results. Each partial is identified with a <code>path:</code> and <code>object:</code> where the path references a field in the AST and the object will be treated as the return value from that field. Subfields of the field named by <code>path</code> will be executed with <code>object</code> as the starting point</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>partials_hashes</code> (<code>Array&lt;Hash{Symbol =&gt; Object}&gt;</code>) — Hashes with <code>path:</code> and <code>object:</code> keys</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;GraphQL::Query::Result&gt;</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="sanitized_query_string-instance_method" class="legacy-anchor"></span>
+<div id="method-i-sanitized_query_string" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-sanitized_query_string" title="Link to this method">
+                    <span class="method-callseq">
+                      sanitized_query_string(inline_variables:) &rarr; String | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-sanitized_query_string-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 449</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">sanitized_query_string</span>(<span class="ruby-value">inline_variables:</span> <span class="ruby-keyword">true</span>)
+  <span class="ruby-identifier">with_prepared_ast</span> {
+    <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">sanitized_printer</span>.<span class="ruby-identifier">new</span>(<span class="ruby-keyword">self</span>, <span class="ruby-value">inline_variables</span><span class="ruby-value">:</span> <span class="ruby-identifier">inline_variables</span>).<span class="ruby-identifier">sanitized_query_string</span>
+  }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>A version of the given query string, with: - Variables inlined to the query - Strings replaced with <code>&lt;REDACTED&gt;</code></p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String, nil</code> — Returns nil if the query is invalid.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selected_operation-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selected_operation" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selected_operation" title="Link to this method">
+                    <span class="method-callseq">
+                      selected_operation() &rarr; GraphQL::Language::Nodes::OperationDefinition | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selected_operation-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 420</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selected_operation</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@selected_operation</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This is the operation to run for this query. If more than one operation is present, it must be named at runtime.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>GraphQL::Language::Nodes::OperationDefinition, nil</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selected_operation_name-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selected_operation_name" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selected_operation_name" title="Link to this method">
+                    <span class="method-callseq">
+                      selected_operation_name() &rarr; String | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selected_operation_name-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 185</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selected_operation_name</span>
+  <span class="ruby-keyword">return</span> <span class="ruby-keyword">nil</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">selected_operation</span>
+  <span class="ruby-identifier">selected_operation</span>.<span class="ruby-identifier">name</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String, nil</code> — The name of the operation to run (may be inferred)</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="static_errors-instance_method" class="legacy-anchor"></span>
+<div id="method-i-static_errors" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-static_errors" title="Link to this method">
+                  <span class="method-name">static_errors</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-static_errors-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 407</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">static_errors</span>
+  <span class="ruby-identifier">validation_errors</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">analysis_errors</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">errors</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="static_validator=-instance_method" class="legacy-anchor"></span>
+<div id="method-i-static_validator-3D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-static_validator-3D" title="Link to this method">
+                    <span class="method-callseq">
+                      static_validator=(GraphQL::StaticValidation::Validator new_validator)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-static_validator-3D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 148</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">static_validator=</span>(<span class="ruby-identifier">new_validator</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@validation_pipeline</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@validation_pipeline</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@validation_pipeline</span>.<span class="ruby-identifier">has_validated?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Can&#39;t reassign Query#static_validator= after validation has run, remove this assignment.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-operator">!</span><span class="ruby-identifier">new_validator</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">StaticValidation</span><span class="ruby-operator">::</span><span class="ruby-constant">Validator</span>)
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Expected a `GraphQL::StaticValidation::Validator` instance.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@static_validator</span> = <span class="ruby-identifier">new_validator</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_validator</code> (<a href="StaticValidation/Validator.html"><code>GraphQL::StaticValidation::Validator</code></a>) — if present, the query will validate with these rules. This can’t be reasssigned after validation.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscription-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-subscription-3F" title="Link to this method">
+                  <span class="method-name">subscription?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscription-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 578</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription?</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@subscription</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription_update?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscription_update-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-subscription_update-3F" title="Link to this method">
+                  <span class="method-name">subscription_update?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscription_update-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 313</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_update?</span>
+  <span class="ruby-ivar">@subscription_topic</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">subscription?</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="types-instance_method" class="legacy-anchor"></span>
+<div id="method-i-types" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-types" title="Link to this method">
+                  <span class="method-name">types</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-types-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 541</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">types</span>
+  <span class="ruby-ivar">@visibility_profile</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">warden</span>.<span class="ruby-identifier">visibility_profile</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="valid?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-valid-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-valid-3F" title="Link to this method">
+                  <span class="method-name">valid?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-valid-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 504</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">valid?</span>
+  <span class="ruby-identifier">validation_pipeline</span>.<span class="ruby-identifier">valid?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">analysis_errors</span>.<span class="ruby-identifier">empty?</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate=-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validate-3D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-validate-3D" title="Link to this method">
+                    <span class="method-callseq">
+                      validate=(bool new_validate)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validate-3D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 129</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validate=</span>(<span class="ruby-identifier">new_validate</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@validation_pipeline</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@validation_pipeline</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@validation_pipeline</span>.<span class="ruby-identifier">has_validated?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Can&#39;t reassign Query#validate= after validation has run, remove this assignment.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@validate</span> = <span class="ruby-identifier">new_validate</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_validate</code> (<code>Boolean</code>) — if false, static validation is skipped. This can’t be reasssigned after validation.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validation_pipeline-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validation_pipeline" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-validation_pipeline" title="Link to this method">
+                  <span class="method-name">validation_pipeline</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validation_pipeline-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 496</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validation_pipeline</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@validation_pipeline</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="variables-instance_method" class="legacy-anchor"></span>
+<div id="method-i-variables" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-variables" title="Link to this method">
+                    <span class="method-callseq">
+                      variables() &rarr; GraphQL::Execution::VariableValues
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-variables-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 435</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">variables</span>
+  <span class="ruby-ivar">@variables</span> ||= <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-identifier">input_values</span>.<span class="ruby-identifier">variable_values</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Determine the values for variables of this query, using default values if a value isn’t provided at runtime.</p>
+
+<p>If some variable is invalid, errors are added to the query’s validation errors.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Execution/VariableValues.html"><code>GraphQL::Execution::VariableValues</code></a> — Variables to apply to this query</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="variables_fingerprint-instance_method" class="legacy-anchor"></span>
+<div id="method-i-variables_fingerprint" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-variables_fingerprint" title="Link to this method">
+                    <span class="method-callseq">
+                      variables_fingerprint() &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-variables_fingerprint-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 492</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">variables_fingerprint</span>
+  <span class="ruby-ivar">@variables_fingerprint</span> ||= <span class="ruby-string">&quot;</span><span class="ruby-string">#{</span><span class="ruby-identifier">provided_variables</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string">/</span><span class="ruby-string">#{</span><span class="ruby-constant">Fingerprint</span>.<span class="ruby-identifier">generate</span>(<span class="ruby-identifier">provided_variables</span>.<span class="ruby-identifier">to_json</span>)<span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code> — An opaque hash for identifying this query’s given a variable values (not including defaults)</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="warden-instance_method" class="legacy-anchor"></span>
+<div id="method-i-warden" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-warden" title="Link to this method">
+                  <span class="method-name">warden</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-warden-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/query.rb, line 508</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">warden</span>
+  <span class="ruby-identifier">with_prepared_ast</span> { <span class="ruby-ivar">@warden</span> }
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

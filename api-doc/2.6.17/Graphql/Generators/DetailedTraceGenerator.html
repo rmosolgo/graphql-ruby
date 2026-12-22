@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class Graphql::Generators::DetailedTraceGenerator - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,Graphql::Generators::DetailedTraceGenerator"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the Graphql::Generators::DetailedTraceGenerator class"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class Graphql::Generators::DetailedTraceGenerator - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for Graphql::Generators::DetailedTraceGenerator class - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class Graphql::Generators::DetailedTraceGenerator - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for Graphql::Generators::DetailedTraceGenerator class - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Rails::Generators::Base</li></ul>
+  </details>
+</div>
+
+
+  
+<div id="includes-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-includes"></use></svg>
+      </span>
+      <span class="nav-section-title">Included Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <span class="include">::Rails::Generators::Migration</span>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-next_migration_number">next_migration_number</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-install_detailed_traces">install_detailed_traces</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-generators-detailedtracegenerator">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../Graphql/index.html">Graphql</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../Graphql/Generators.html">Generators</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>DetailedTraceGenerator</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-Graphql::Generators::DetailedTraceGenerator" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-generators-detailedtracegenerator" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">Graphql::Generators::DetailedTraceGenerator</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="next_migration_number-class_method" class="legacy-anchor"></span>
+<div id="method-c-next_migration_number" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-next_migration_number" title="Link to this method">
+                  <span class="method-name">next_migration_number</span>
+                  <span class="method-args">(dirname)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-next_migration_number-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/generators/graphql/detailed_trace_generator.rb, line 18</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">next_migration_number</span>(<span class="ruby-identifier">dirname</span>)
+  ::<span class="ruby-constant">ActiveRecord</span><span class="ruby-operator">::</span><span class="ruby-constant">Generators</span><span class="ruby-operator">::</span><span class="ruby-constant">Base</span>.<span class="ruby-identifier">next_migration_number</span>(<span class="ruby-identifier">dirname</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="install_detailed_traces-instance_method" class="legacy-anchor"></span>
+<div id="method-i-install_detailed_traces" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-install_detailed_traces" title="Link to this method">
+                  <span class="method-name">install_detailed_traces</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-install_detailed_traces-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/generators/graphql/detailed_trace_generator.rb, line 22</span>
+      <span class="ruby-keyword">def</span> <span class="ruby-identifier">install_detailed_traces</span>
+
+        <span class="ruby-identifier">schema_glob</span> = <span class="ruby-constant">File</span>.<span class="ruby-identifier">expand_path</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">app/graphql/*_schema.rb</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">destination_root</span>)
+        <span class="ruby-identifier">schema_file</span> = <span class="ruby-constant">Dir</span>.<span class="ruby-identifier">glob</span>(<span class="ruby-identifier">schema_glob</span>).<span class="ruby-identifier">first</span>
+        <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">schema_file</span>
+          <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Failed to find schema definition file (checked: </span><span class="ruby-string">#{</span><span class="ruby-identifier">schema_glob</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span>
+        <span class="ruby-keyword">end</span>
+        <span class="ruby-identifier">schema_file_match</span> = <span class="ruby-regexp">/( *)class ([A-Za-z:]+) &lt; GraphQL::Schema/</span>.<span class="ruby-identifier">match</span>(<span class="ruby-constant">File</span>.<span class="ruby-identifier">read</span>(<span class="ruby-identifier">schema_file</span>))
+        <span class="ruby-identifier">schema_name</span> = <span class="ruby-identifier">schema_file_match</span>[<span class="ruby-value">2</span>]
+        <span class="ruby-identifier">indent</span> = <span class="ruby-identifier">schema_file_match</span>[<span class="ruby-value">1</span>] <span class="ruby-operator">+</span> <span class="ruby-string">&quot;</span><span class="ruby-string">  </span><span class="ruby-string">&quot;</span>
+
+        <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">options</span>.<span class="ruby-identifier">redis?</span>
+          <span class="ruby-identifier">migration_template</span> <span class="ruby-string">&#39;</span><span class="ruby-string">create_graphql_detailed_traces.erb</span><span class="ruby-string">&#39;</span>, <span class="ruby-string">&#39;</span><span class="ruby-string">db/migrate/create_graphql_detailed_traces.rb</span><span class="ruby-string">&#39;</span>
+        <span class="ruby-keyword">end</span>
+
+        <span class="ruby-identifier">log</span> <span class="ruby-value">:</span><span class="ruby-value">add_detailed_traces_plugin</span>
+        <span class="ruby-identifier">sentinel</span> = <span class="ruby-regexp">/&lt; GraphQL::Schema\s*\n/m</span>
+        <span class="ruby-identifier">code</span> = <span class="ruby-string">&lt;&lt;-RUBY</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string">use GraphQL::Tracing::DetailedTrace</span><span class="ruby-string">#{</span><span class="ruby-identifier">options</span>.<span class="ruby-identifier">redis?</span> <span class="ruby-operator">?</span> <span class="ruby-string">&quot;</span><span class="ruby-string">, redis: raise(\&quot;TODO: pass a connection to a persistent redis database\&quot;)</span><span class="ruby-string">&quot;</span> <span class="ruby-operator">:</span> <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span><span class="ruby-string">}</span><span class="ruby-string">, limit: 50
+</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string"># When this returns true, DetailedTrace will trace the query</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string"># Could use `query.context`, `query.selected_operation_name`, `query.query_string` here</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string"># Could call out to Flipper, etc</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string">def self.detailed_trace?(query)</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string">  rand &lt;= 0.000_1 # one in ten thousand</span>
+<span class="ruby-string">#{</span><span class="ruby-identifier">indent</span><span class="ruby-string">}</span><span class="ruby-string">end
+</span>
+<span class="ruby-string">        RUBY</span>
+
+        <span class="ruby-identifier">in_root</span> <span class="ruby-keyword">do</span>
+          <span class="ruby-identifier">inject_into_file</span> <span class="ruby-identifier">schema_file</span>, <span class="ruby-identifier">code</span>, <span class="ruby-value">after</span><span class="ruby-value">:</span> <span class="ruby-identifier">sentinel</span>, <span class="ruby-value">force</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>
+        <span class="ruby-keyword">end</span>
+
+        <span class="ruby-identifier">routes_source</span> = <span class="ruby-constant">File</span>.<span class="ruby-identifier">read</span>(<span class="ruby-constant">File</span>.<span class="ruby-identifier">expand_path</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">config/routes.rb</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">destination_root</span>))
+        <span class="ruby-identifier">already_has_dashboard</span> = <span class="ruby-identifier">routes_source</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">GraphQL::Dashboard</span><span class="ruby-string">&quot;</span>) <span class="ruby-operator">||</span>
+          <span class="ruby-identifier">routes_source</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">Schema.dashboard</span><span class="ruby-string">&quot;</span>) <span class="ruby-operator">||</span>
+          <span class="ruby-identifier">routes_source</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">GraphQL::Pro::Routes::Lazy</span><span class="ruby-string">&quot;</span>)
+
+        <span class="ruby-keyword">if</span> (<span class="ruby-operator">!</span><span class="ruby-identifier">already_has_dashboard</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">behavior</span> <span class="ruby-operator">==</span> <span class="ruby-value">:</span><span class="ruby-value">revoke</span>)
+          <span class="ruby-identifier">log</span> <span class="ruby-value">:</span><span class="ruby-value">route</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">GraphQL::Dashboard</span><span class="ruby-string">&quot;</span>
+          <span class="ruby-identifier">shell</span>.<span class="ruby-identifier">mute</span> <span class="ruby-keyword">do</span>
+            <span class="ruby-identifier">route</span> <span class="ruby-string">&lt;&lt;~RUBY</span>
+<span class="ruby-string">            # TODO: add authorization to this route and expose it in production</span>
+<span class="ruby-string">            # See https://graphql-ruby.org/pro/dashboard.html#authorizing-the-dashboard</span>
+<span class="ruby-string">            if Rails.env.development?</span>
+<span class="ruby-string">              mount GraphQL::Dashboard, at: &quot;/graphql/dashboard&quot;, schema: </span><span class="ruby-string">#{</span><span class="ruby-identifier">schema_name</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string"></span>
+<span class="ruby-string">            end</span>
+<span class="ruby-string"></span>
+<span class="ruby-string">            RUBY</span>
+          <span class="ruby-keyword">end</span>
+
+          <span class="ruby-identifier">gem</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">google-protobuf</span><span class="ruby-string">&quot;</span>)
+
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

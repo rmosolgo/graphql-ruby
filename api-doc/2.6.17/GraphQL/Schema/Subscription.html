@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Schema::Subscription - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Schema::Subscription"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Schema::Subscription: This class can be extended to create fields on your subscription root. It provides hooks for the different parts of the subscription lifecycle: #authorized? …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Schema::Subscription - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="This class can be extended to create fields on your subscription root. It provides hooks for the different parts of the subscription lifecycle: #authorized? …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Schema::Subscription - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="This class can be extended to create fields on your subscription root. It provides hooks for the different parts of the subscription lifecycle: #authorized? …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li><a href="Resolver.html">GraphQL::Schema::Resolver</a><ul><li>Object</li></ul></li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+<div id="extends-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-extends"></use></svg>
+      </span>
+      <span class="nav-section-title">Extended With Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="extend" href="Resolver/HasPayloadType.html">GraphQL::Schema::Resolver::HasPayloadType</a>
+
+      </li>
+
+      <li>
+
+        <a class="extend" href="Member/HasFields.html">GraphQL::Schema::Member::HasFields</a>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-subscription_scope">subscription_scope</a></li>
+
+        <li ><a href="#method-c-subscription_scope_optional-3F">subscription_scope_optional?</a></li>
+
+        <li ><a href="#method-c-topic_for">topic_for</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-event">event</a></li>
+
+        <li class="calls-super" ><a href="#method-i-load_application_object_failed">load_application_object_failed</a></li>
+
+        <li ><a href="#method-i-resolve">resolve</a></li>
+
+        <li ><a href="#method-i-subscribe">subscribe</a></li>
+
+        <li ><a href="#method-i-subscription_written-3F">subscription_written?</a></li>
+
+        <li ><a href="#method-i-unsubscribe">unsubscribe</a></li>
+
+        <li ><a href="#method-i-update">update</a></li>
+
+        <li ><a href="#method-i-write_subscription">write_subscription</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-schema-subscription">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Subscription</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Schema::Subscription" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-schema-subscription" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Schema::Subscription</span>
+  </h1>
+
+  <section class="description">
+    
+<p>This class can be extended to create fields on your subscription root.</p>
+
+<p>It provides hooks for the different parts of the subscription lifecycle:</p>
+<ul><li>
+<p><a href="Resolver.html#method-i-authorized-3F"><code>authorized?</code></a>: called before initial subscription and subsequent updates</p>
+</li><li>
+<p><a href="Subscription.html#method-i-subscribe"><code>subscribe</code></a>: called for the initial subscription</p>
+</li><li>
+<p><a href="Subscription.html#method-i-update"><code>update</code></a>: called for subsequent update</p>
+</li></ul>
+
+<p>Also, <a href="Subscription.html#method-i-unsubscribe"><code>unsubscribe</code></a> terminates the subscription.</p>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="NO_UPDATE" class="anchor-link">NO_UPDATE</dt>
+
+        <dd>
+
+          
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="subscription_scope-class_method" class="legacy-anchor"></span>
+<div id="method-c-subscription_scope" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-subscription_scope" title="Link to this method">
+                    <span class="method-callseq">
+                      subscription_scope(Symbol new_scope, bool optional:) &rarr; Symbol
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-subscription_scope-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 179</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">subscription_scope</span>(<span class="ruby-identifier">new_scope</span> = <span class="ruby-constant">NOT_CONFIGURED</span>, <span class="ruby-value">optional:</span> <span class="ruby-keyword">false</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_scope</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">NOT_CONFIGURED</span>
+    <span class="ruby-ivar">@subscription_scope</span> = <span class="ruby-identifier">new_scope</span>
+    <span class="ruby-ivar">@subscription_scope_optional</span> = <span class="ruby-identifier">optional</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@subscription_scope</span>)
+    <span class="ruby-ivar">@subscription_scope</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">find_inherited_value</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Call this method to provide a new <a href="Subscription.html#method-c-subscription_scope"><code>subscription_scope</code></a>; OR call it without an argument to get the <a href="Subscription.html#method-c-subscription_scope"><code>subscription_scope</code></a></p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_scope</code> (<code>Symbol</code>)</p>
+</li><li>
+<p><code>optional</code> (<code>Boolean</code>) — If true, then don’t require <code>scope:</code> to be provided to updates to this subscription.</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Symbol</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription_scope_optional?-class_method" class="legacy-anchor"></span>
+<div id="method-c-subscription_scope_optional-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-subscription_scope_optional-3F" title="Link to this method">
+                  <span class="method-name">subscription_scope_optional?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-subscription_scope_optional-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 190</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">subscription_scope_optional?</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@subscription_scope_optional</span>)
+    <span class="ruby-ivar">@subscription_scope_optional</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">find_inherited_value</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope_optional</span>, <span class="ruby-keyword">false</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="topic_for-class_method" class="legacy-anchor"></span>
+<div id="method-c-topic_for" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-topic_for" title="Link to this method">
+                    <span class="method-callseq">
+                      topic_for(Hash[String, Object] arguments:, GraphQL::Schema::Field field:, Object | nil scope:) &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-topic_for-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 223</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">topic_for</span>(<span class="ruby-value">arguments:</span>, <span class="ruby-value">field:</span>, <span class="ruby-value">scope:</span>)
+  <span class="ruby-constant">Subscriptions</span><span class="ruby-operator">::</span><span class="ruby-constant">Serialize</span>.<span class="ruby-identifier">dump_recursive</span>([<span class="ruby-identifier">scope</span>, <span class="ruby-identifier">field</span>.<span class="ruby-identifier">graphql_name</span>, <span class="ruby-identifier">arguments</span>])
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This is called during initial subscription to get a “name” for this subscription. Later, when <code>.trigger</code> is called, this will be called again to build another “name”. Any subscribers with matching topic will begin the update flow.</p>
+
+<p>The default implementation creates a string using the field name, subscription scope, and argument keys and values. In that implementation, only <code>.trigger</code> calls with <em>exact matches</em> result in updates to subscribers.</p>
+
+<p>To implement a filtered stream-type subscription flow, override this method to return a string with field name and subscription scope. Then, implement <a href="Subscription.html#method-i-update">update</a> to compare its arguments to the current <code>object</code> and return <a href="Subscription.html#NO_UPDATE"><code>NO_UPDATE</code></a> when an update should be filtered out.</p>
+
+<p>See <a href="Subscription.html#method-i-update">update</a> for how to skip updates when an event comes with a matching topic.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>arguments</code> (<code>Hash&lt;String =&gt; Object&gt;</code>) — The arguments for this topic, in GraphQL-style (camelized strings)</p>
+</li><li>
+<p><code>field</code> (<a href="Field.html"><code>GraphQL::Schema::Field</code></a>)</p>
+</li><li>
+<p><code>scope</code> (<code>Object, nil</code>) — A value corresponding to <code>.trigger(... scope:)</code> (for updates) or the <a href="Subscription.html#method-c-subscription_scope"><code>subscription_scope</code></a> found in <code>context</code> (for initial subscriptions).</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code> — An identifier corresponding to a stream of updates</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="event-instance_method" class="legacy-anchor"></span>
+<div id="method-i-event" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-event" title="Link to this method">
+                    <span class="method-callseq">
+                      event() &rarr; Subscriptions::Event
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-event-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 268</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">event</span>
+  <span class="ruby-ivar">@event</span> ||= <span class="ruby-keyword">begin</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-ivar">@original_arguments</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@field_resolve_step</span>
+      <span class="ruby-ivar">@original_arguments</span>, <span class="ruby-identifier">_errors</span> = <span class="ruby-ivar">@field_resolve_step</span>.<span class="ruby-identifier">arguments_without_loads</span>
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-constant">Subscriptions</span><span class="ruby-operator">::</span><span class="ruby-constant">Event</span>.<span class="ruby-identifier">new</span>(
+      <span class="ruby-value">name</span><span class="ruby-value">:</span> <span class="ruby-identifier">field</span>.<span class="ruby-identifier">name</span>,
+      <span class="ruby-value">arguments</span><span class="ruby-value">:</span> <span class="ruby-ivar">@original_arguments</span>,
+      <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>,
+      <span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-identifier">field</span>,
+    )
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="../Subscriptions/Event.html"><code>Subscriptions::Event</code></a> — This object is used as a representation of this subscription for the backend</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="load_application_object_failed-instance_method" class="legacy-anchor"></span>
+<div id="method-i-load_application_object_failed" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-load_application_object_failed" title="Link to this method">
+                  <span class="method-name">load_application_object_failed</span>
+                  <span class="method-args">(err)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-load_application_object_failed-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 135</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">load_application_object_failed</span>(<span class="ruby-identifier">err</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-ivar">@mode</span> <span class="ruby-operator">==</span> <span class="ruby-value">:</span><span class="ruby-value">update</span>
+    <span class="ruby-identifier">unsubscribe</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">super</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>If an argument is flagged with <code>loads:</code> and no object is found for it, remove this subscription (assuming that the object was deleted in the meantime, or that it became inaccessible).</p>
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="resolve-instance_method" class="legacy-anchor"></span>
+<div id="method-i-resolve" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-resolve" title="Link to this method">
+                  <span class="method-name">resolve</span>
+                  <span class="method-args">(**args)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-resolve-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 91</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">resolve</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">args</span>)
+  <span class="ruby-comment"># Dispatch based on `@mode`, which will raise a `NoMethodError` if we ever</span>
+  <span class="ruby-comment"># have an unexpected `@mode`</span>
+  <span class="ruby-identifier">public_send</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">resolve_</span><span class="ruby-string">#{</span><span class="ruby-ivar">@mode</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">args</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Implement the <a href="Subscription.html#method-i-resolve">resolve</a> API. You can implement this if you want code to run for <em>both</em> the initial subscription and for later updates. Or, implement <a href="Subscription.html#method-i-subscribe">subscribe</a> and <a href="Subscription.html#method-i-update">update</a></p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscribe-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscribe" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-subscribe" title="Link to this method">
+                  <span class="method-name">subscribe</span>
+                  <span class="method-args">(args = {})</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscribe-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 110</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscribe</span>(<span class="ruby-identifier">args</span> = {})
+  <span class="ruby-value">:</span><span class="ruby-value">no_response</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>The default implementation returns nothing on subscribe. Override it to return an object or <code>:no_response</code> to (explicitly) return nothing.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription_written?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscription_written-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-subscription_written-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      subscription_written?() &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscription_written-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 258</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_written?</span>
+  <span class="ruby-ivar">@subscription_written</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — <code>true</code> if <a href="Subscription.html#method-i-write_subscription">write subscription</a> was called already</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="unsubscribe-instance_method" class="legacy-anchor"></span>
+<div id="method-i-unsubscribe" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-unsubscribe" title="Link to this method">
+                    <span class="method-callseq">
+                      unsubscribe(Object update_value) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-unsubscribe-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 154</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">unsubscribe</span>(<span class="ruby-identifier">update_value</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)[<span class="ruby-value">:</span><span class="ruby-value">unsubscribed</span>] = <span class="ruby-keyword">true</span>
+  <span class="ruby-identifier">err</span> = <span class="ruby-constant">EarlyUnsubscribe</span>.<span class="ruby-identifier">new</span>
+  <span class="ruby-identifier">err</span>.<span class="ruby-identifier">unsubscribed_result</span> = <span class="ruby-identifier">update_value</span>
+  <span class="ruby-identifier">raise</span> <span class="ruby-identifier">err</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Call this to halt execution and remove this subscription from the system</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>update_value</code> (<a href="Object.html"><code>Object</code></a>) — if present, deliver this update before unsubscribing</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="update-instance_method" class="legacy-anchor"></span>
+<div id="method-i-update" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-update" title="Link to this method">
+                  <span class="method-name">update</span>
+                  <span class="method-args">(args = {})</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-update-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 128</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">update</span>(<span class="ruby-identifier">args</span> = {})
+  <span class="ruby-identifier">object</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>The default implementation returns the root object. Override it to return <a href="Subscription.html#NO_UPDATE"><code>NO_UPDATE</code></a> if you want to skip updates sometimes. Or override it to return a different object.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="write_subscription-instance_method" class="legacy-anchor"></span>
+<div id="method-i-write_subscription" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-write_subscription" title="Link to this method">
+                    <span class="method-callseq">
+                      write_subscription() &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-write_subscription-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/subscription.rb, line 242</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">write_subscription</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">subscription_written?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Error</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">`write_subscription` was called but `</span><span class="ruby-string">#{</span><span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span><span class="ruby-string">}</span><span class="ruby-string">#subscription_written?` is already true. Remove a call to `write subscription`.</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@subscription_written</span> = <span class="ruby-keyword">true</span>
+    <span class="ruby-identifier">context</span>.<span class="ruby-identifier">schema</span>.<span class="ruby-identifier">subscriptions</span>.<span class="ruby-identifier">write_subscription</span>(<span class="ruby-identifier">context</span>.<span class="ruby-identifier">query</span>, [<span class="ruby-identifier">event</span>])
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Calls through to <code>schema.subscriptions</code> to register this subscription with the backend. This is automatically called by GraphQL-Ruby after a query finishes successfully, but if you need to commit the subscription during <a href="Subscription.html#method-i-subscribe"><code>subscribe</code></a>, you can call it there. (This method also sets a flag showing that this subscription was already written.)</p>
+
+<p>If you call this method yourself, you may also need to <a href="Subscription.html#method-i-unsubscribe">unsubscribe</a> or call <code>subscriptions.delete_subscription</code> to clean up the database if the query crashes with an error later in execution.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

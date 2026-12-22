@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Execution::Lookahead - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Execution::Lookahead"
+  >
+
+    <meta
+      name="description"
+      content="class GraphQL::Execution::Lookahead: Lookahead creates a uniform interface to inspect the forthcoming selections. It assumes that the AST it’s working with is valid. (So, it’s safe to use during …"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Execution::Lookahead - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta property="og:description" content="Lookahead creates a uniform interface to inspect the forthcoming selections. It assumes that the AST it’s working with is valid. (So, it’s safe to use during …">
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Execution::Lookahead - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta name="twitter:description" content="Lookahead creates a uniform interface to inspect the forthcoming selections. It assumes that the AST it’s working with is valid. (So, it’s safe to use during …">
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-alias_selection">alias_selection</a></li>
+
+        <li ><a href="#method-i-arguments">arguments</a></li>
+
+        <li ><a href="#method-i-inspect">inspect</a></li>
+
+        <li ><a href="#method-i-name">name</a></li>
+
+        <li ><a href="#method-i-selected-3F">selected?</a></li>
+
+        <li ><a href="#method-i-selection">selection</a></li>
+
+        <li ><a href="#method-i-selections">selections</a></li>
+
+        <li ><a href="#method-i-selects-3F">selects?</a></li>
+
+        <li ><a href="#method-i-selects_alias-3F">selects_alias?</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-execution-lookahead">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Execution.html">Execution</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Lookahead</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Execution::Lookahead" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-execution-lookahead" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Execution::Lookahead</span>
+  </h1>
+
+  <section class="description">
+    
+<p><a href="Lookahead.html"><code>Lookahead</code></a> creates a uniform interface to inspect the forthcoming selections.</p>
+
+<p>It assumes that the AST it’s working with is valid. (So, it’s safe to use during execution, but if you’re using it directly, be sure to validate first.)</p>
+
+<p>A field may get access to its lookahead by adding <code>extras: [:lookahead]</code> to its configuration.</p>
+
+<p><strong>Examples</strong></p>
+
+<p><strong>Example: looking ahead in a field</strong></p>
+
+<pre class="ruby"><span class="ruby-identifier">field</span> <span class="ruby-value">:</span><span class="ruby-value">articles</span>, [<span class="ruby-constant">Types</span><span class="ruby-operator">::</span><span class="ruby-constant">Article</span>], <span class="ruby-value">null</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>,
+  <span class="ruby-value">extras</span><span class="ruby-value">:</span> [<span class="ruby-value">:</span><span class="ruby-value">lookahead</span>]
+
+<span class="ruby-comment"># For example, imagine a faster database call</span>
+<span class="ruby-comment"># may be issued when only some fields are requested.</span>
+<span class="ruby-comment">#</span>
+<span class="ruby-comment"># Imagine that _full_ fetch must be made to satisfy `fullContent`,</span>
+<span class="ruby-comment"># we can look ahead to see if we need that field. If we do,</span>
+<span class="ruby-comment"># we make the expensive database call instead of the cheap one.</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">articles</span>(<span class="ruby-value">lookahead:</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">lookahead</span>.<span class="ruby-identifier">selects?</span>(<span class="ruby-value">:</span><span class="ruby-value">full_content</span>)
+    <span class="ruby-identifier">fetch_full_articles</span>(<span class="ruby-identifier">object</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">fetch_preview_articles</span>(<span class="ruby-identifier">object</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span>
+</pre>
+
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="NULL_LOOKAHEAD" class="anchor-link">NULL_LOOKAHEAD</dt>
+
+        <dd>
+
+          <p>A singleton, so that misses don’t come with overhead.</p>
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-ast_nodes" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-ast_nodes" title="Link to this attribute">
+            <span class="method-name">ast_nodes</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;GraphQL::Language::Nodes::Field&gt;</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-field" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-field" title="Link to this attribute">
+            <span class="method-name">field</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="../Schema/Field.html"><code>GraphQL::Schema::Field</code></a></p>
+</li></ul>
+
+        </div>
+      </div>
+
+      <div id="attribute-i-owner_type" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-owner_type" title="Link to this attribute">
+            <span class="method-name">owner_type</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>GraphQL::Schema::Object, GraphQL::Schema::Union, GraphQL::Schema::Interface</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(GraphQL::Query query:, Array[GraphQL::Language::Nodes::Field] | Array[GraphQL::Language::Nodes::OperationDefinition] ast_nodes:, GraphQL::Schema::Field field:, Class root_type:, owner_type:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 46</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">query:</span>, <span class="ruby-value">ast_nodes:</span>, <span class="ruby-value">field:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">root_type:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">owner_type:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-ivar">@ast_nodes</span> = <span class="ruby-identifier">ast_nodes</span>.<span class="ruby-identifier">freeze</span>
+  <span class="ruby-ivar">@field</span> = <span class="ruby-identifier">field</span>
+  <span class="ruby-ivar">@root_type</span> = <span class="ruby-identifier">root_type</span>
+  <span class="ruby-ivar">@query</span> = <span class="ruby-identifier">query</span>
+  <span class="ruby-ivar">@selected_type</span> = <span class="ruby-ivar">@field</span> <span class="ruby-operator">?</span> <span class="ruby-ivar">@field</span>.<span class="ruby-identifier">type</span>.<span class="ruby-identifier">unwrap</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">root_type</span>
+  <span class="ruby-ivar">@owner_type</span> = <span class="ruby-identifier">owner_type</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>query</code> (<a href="../Query.html"><code>GraphQL::Query</code></a>)</p>
+</li><li>
+<p><a href="Lookahead.html#attribute-i-ast_nodes"><code>ast_nodes</code></a> (<code>Array&lt;GraphQL::Language::Nodes::Field&gt;, Array&lt;GraphQL::Language::Nodes::OperationDefinition&gt;</code>)</p>
+</li><li>
+<p><code>field</code> (<a href="../Schema/Field.html"><code>GraphQL::Schema::Field</code></a>) — if <a href="Lookahead.html#attribute-i-ast_nodes"><code>ast_nodes</code></a> are fields, this is the field definition matching those nodes</p>
+</li><li>
+<p><code>root_type</code> (<code>Class</code>) — if <a href="Lookahead.html#attribute-i-ast_nodes"><code>ast_nodes</code></a> are operation definition, this is the root type for that operation</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="alias_selection-instance_method" class="legacy-anchor"></span>
+<div id="method-i-alias_selection" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-alias_selection" title="Link to this method">
+                    <span class="method-callseq">
+                      alias_selection(alias_name, selected_type:, arguments:) &rarr; GraphQL::Execution::Lookahead
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-alias_selection-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 208</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">alias_selection</span>(<span class="ruby-identifier">alias_name</span>, <span class="ruby-value">selected_type:</span> <span class="ruby-ivar">@selected_type</span>, <span class="ruby-value">arguments:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">alias_cache_key</span> = [<span class="ruby-identifier">alias_name</span>, <span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">arguments</span>]
+  <span class="ruby-keyword">return</span> <span class="ruby-identifier">alias_selections</span>[<span class="ruby-identifier">alias_cache_key</span>] <span class="ruby-keyword">if</span> <span class="ruby-identifier">alias_selections</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">alias_cache_key</span>)
+
+  <span class="ruby-identifier">alias_node</span> = <span class="ruby-identifier">lookup_alias_node</span>(<span class="ruby-identifier">ast_nodes</span>, <span class="ruby-identifier">alias_name</span>)
+  <span class="ruby-keyword">return</span> <span class="ruby-constant">NULL_LOOKAHEAD</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">alias_node</span>
+
+  <span class="ruby-identifier">next_field_defn</span> = <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">alias_node</span>.<span class="ruby-identifier">name</span>)
+
+  <span class="ruby-identifier">alias_arguments</span> = <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">arguments_for</span>(<span class="ruby-identifier">alias_node</span>, <span class="ruby-identifier">next_field_defn</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">alias_arguments</span>.<span class="ruby-identifier">is_a?</span>(::<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span><span class="ruby-operator">::</span><span class="ruby-constant">Arguments</span>)
+    <span class="ruby-identifier">alias_arguments</span> = <span class="ruby-identifier">alias_arguments</span>.<span class="ruby-identifier">keyword_arguments</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">return</span> <span class="ruby-constant">NULL_LOOKAHEAD</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">arguments</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">arguments</span> <span class="ruby-operator">!=</span> <span class="ruby-identifier">alias_arguments</span>
+
+  <span class="ruby-identifier">alias_selections</span>[<span class="ruby-identifier">alias_cache_key</span>] = <span class="ruby-identifier">lookahead_for_selection</span>(<span class="ruby-identifier">next_field_defn</span>, <span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">alias_arguments</span>, <span class="ruby-identifier">alias_name</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Like <a href="Lookahead.html#method-i-selection">selection</a>, but for aliases. It returns a null object (check with <a href="Lookahead.html#method-i-selected-3F">selected?</a>)</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Lookahead.html"><code>GraphQL::Execution::Lookahead</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="arguments-instance_method" class="legacy-anchor"></span>
+<div id="method-i-arguments" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-arguments" title="Link to this method">
+                    <span class="method-callseq">
+                      arguments() &rarr; Hash[Symbol, Object]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-arguments-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 76</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">arguments</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@arguments</span>)
+    <span class="ruby-ivar">@arguments</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@arguments</span> = <span class="ruby-keyword">if</span> <span class="ruby-ivar">@field</span>
+      <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">after_lazy</span>(<span class="ruby-ivar">@query</span>.<span class="ruby-identifier">arguments_for</span>(<span class="ruby-ivar">@ast_nodes</span>.<span class="ruby-identifier">first</span>, <span class="ruby-ivar">@field</span>)) <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">args</span><span class="ruby-operator">|</span>
+        <span class="ruby-keyword">case</span> <span class="ruby-identifier">args</span>
+        <span class="ruby-keyword">when</span> <span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Interpreter</span><span class="ruby-operator">::</span><span class="ruby-constant">Arguments</span>
+          <span class="ruby-identifier">args</span>.<span class="ruby-identifier">keyword_arguments</span>
+        <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">ExecutionError</span>
+          <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_HASH</span>
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-identifier">args</span>
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-keyword">nil</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Hash&lt;Symbol, Object&gt;</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="inspect-instance_method" class="legacy-anchor"></span>
+<div id="method-i-inspect" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-inspect" title="Link to this method">
+                  <span class="method-name">inspect</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-inspect-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 300</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">inspect</span>
+  <span class="ruby-string">&quot;</span><span class="ruby-string">#&lt;GraphQL::Execution::Lookahead </span><span class="ruby-string">#{</span><span class="ruby-ivar">@field</span> <span class="ruby-operator">?</span> <span class="ruby-string">&quot;</span><span class="ruby-string">@field=</span><span class="ruby-string">#{</span><span class="ruby-ivar">@field</span>.<span class="ruby-identifier">path</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span><span class="ruby-operator">:</span> <span class="ruby-string">&quot;</span><span class="ruby-string">@root_type=</span><span class="ruby-string">#{</span><span class="ruby-ivar">@root_type</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span><span class="ruby-string">}</span><span class="ruby-string"> @ast_nodes.size=</span><span class="ruby-string">#{</span><span class="ruby-ivar">@ast_nodes</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string">&gt;</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="name-instance_method" class="legacy-anchor"></span>
+<div id="method-i-name" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-name" title="Link to this method">
+                    <span class="method-callseq">
+                      name() &rarr; Symbol
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-name-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 296</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">name</span>
+  <span class="ruby-ivar">@field</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@field</span>.<span class="ruby-identifier">original_name</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>The method name of the field. It returns the method_sym of the Lookahead’s field.</p>
+
+<p><strong>Examples</strong></p>
+
+<p><strong>Example: getting the name of a selection</strong></p>
+
+<pre class="ruby"><span class="ruby-keyword">def</span> <span class="ruby-identifier">articles</span>(<span class="ruby-value">lookahead:</span>)
+  <span class="ruby-identifier">article</span>.<span class="ruby-identifier">selection</span>(<span class="ruby-value">:</span><span class="ruby-value">full_content</span>).<span class="ruby-identifier">name</span> <span class="ruby-comment"># =&gt; :full_content</span>
+  <span class="ruby-comment"># ...</span>
+<span class="ruby-keyword">end</span>
+</pre>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Symbol</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selected?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selected-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selected-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      selected?() &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selected-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 153</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selected?</span>
+  <span class="ruby-keyword">true</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — True if this lookahead represents a field that was requested</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selection-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selection" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selection" title="Link to this method">
+                    <span class="method-callseq">
+                      selection(String | Symbol field_name, selected_type:, arguments:) &rarr; GraphQL::Execution::Lookahead
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selection-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 170</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selection</span>(<span class="ruby-identifier">field_name</span>, <span class="ruby-value">selected_type:</span> <span class="ruby-ivar">@selected_type</span>, <span class="ruby-value">arguments:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">next_field_defn</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">field_name</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">String</span>
+    <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">field_name</span>)
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">Symbol</span>
+    <span class="ruby-comment"># Try to avoid the `.to_s` below, if possible</span>
+    <span class="ruby-identifier">all_fields</span> = <span class="ruby-keyword">if</span> <span class="ruby-identifier">selected_type</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">fields?</span>
+      <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">fields</span>(<span class="ruby-identifier">selected_type</span>)
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-comment"># Handle unions by checking possible</span>
+      <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>
+        .<span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">selected_type</span>)
+        .<span class="ruby-identifier">map</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">t</span><span class="ruby-operator">|</span> <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">fields</span>(<span class="ruby-identifier">t</span>) }
+        .<span class="ruby-identifier">tap</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">flatten!</span>)
+    <span class="ruby-keyword">end</span>
+
+
+    <span class="ruby-keyword">if</span> (<span class="ruby-identifier">match_by_orig_name</span> = <span class="ruby-identifier">all_fields</span>.<span class="ruby-identifier">find</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">f</span><span class="ruby-operator">|</span> <span class="ruby-identifier">f</span>.<span class="ruby-identifier">original_name</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">field_name</span> })
+      <span class="ruby-identifier">match_by_orig_name</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-comment"># Symbol#name is only present on 3.0+</span>
+      <span class="ruby-identifier">sym_s</span> = <span class="ruby-identifier">field_name</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">name</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">field_name</span>.<span class="ruby-identifier">name</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">field_name</span>.<span class="ruby-identifier">to_s</span>
+      <span class="ruby-identifier">guessed_name</span> = <span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Member</span><span class="ruby-operator">::</span><span class="ruby-constant">BuildType</span>.<span class="ruby-identifier">camelize</span>(<span class="ruby-identifier">sym_s</span>)
+      <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">guessed_name</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">lookahead_for_selection</span>(<span class="ruby-identifier">next_field_defn</span>, <span class="ruby-identifier">selected_type</span>, <span class="ruby-identifier">arguments</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Like <a href="Lookahead.html#method-i-selects-3F">selects?</a>, but can be used for chaining. It returns a null object (check with <a href="Lookahead.html#method-i-selected-3F">selected?</a>)</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>field_name</code> (<code>String, Symbol</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Lookahead.html"><code>GraphQL::Execution::Lookahead</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selections-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selections" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selections" title="Link to this method">
+                    <span class="method-callseq">
+                      selections(Hash arguments:) &rarr; Array[GraphQL::Execution::Lookahead]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selections-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 255</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selections</span>(<span class="ruby-value">arguments:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">subselections_by_type</span> = {}
+  <span class="ruby-identifier">subselections_on_type</span> = <span class="ruby-identifier">subselections_by_type</span>[<span class="ruby-ivar">@selected_type</span>] = {}
+
+  <span class="ruby-ivar">@ast_nodes</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">node</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">find_selections</span>(<span class="ruby-identifier">subselections_by_type</span>, <span class="ruby-identifier">subselections_on_type</span>, <span class="ruby-ivar">@selected_type</span>, <span class="ruby-identifier">node</span>.<span class="ruby-identifier">selections</span>, <span class="ruby-identifier">arguments</span>)
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">subselections</span> = []
+
+  <span class="ruby-identifier">subselections_by_type</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">type</span>, <span class="ruby-identifier">ast_nodes_by_response_key</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">ast_nodes_by_response_key</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">response_key</span>, <span class="ruby-identifier">ast_nodes</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">field_defn</span> = <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">ast_nodes</span>.<span class="ruby-identifier">first</span>.<span class="ruby-identifier">name</span>)
+      <span class="ruby-identifier">lookahead</span> = <span class="ruby-constant">Lookahead</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-ivar">@query</span>, <span class="ruby-value">ast_nodes</span><span class="ruby-value">:</span> <span class="ruby-identifier">ast_nodes</span>, <span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-identifier">field_defn</span>, <span class="ruby-value">owner_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">type</span>)
+      <span class="ruby-identifier">subselections</span>.<span class="ruby-identifier">push</span>(<span class="ruby-identifier">lookahead</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">subselections</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Like <a href="Lookahead.html#method-i-selection">selection</a>, but for all nodes. It returns a list of Lookaheads for all Selections</p>
+
+<p>If <code>arguments:</code> is provided, each provided key/value will be matched against the arguments in each selection. This method will filter the selections if any of the given <code>arguments:</code> do not match the given selection.</p>
+
+<p><strong>Examples</strong></p>
+
+<p><strong>Example: getting the name of a selection</strong></p>
+
+<pre class="ruby"><span class="ruby-keyword">def</span> <span class="ruby-identifier">articles</span>(<span class="ruby-value">lookahead:</span>)
+  <span class="ruby-identifier">next_lookaheads</span> = <span class="ruby-identifier">lookahead</span>.<span class="ruby-identifier">selections</span> <span class="ruby-comment"># =&gt; [#&lt;GraphQL::Execution::Lookahead ...&gt;, ...]</span>
+  <span class="ruby-identifier">next_lookaheads</span>.<span class="ruby-identifier">map</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">name</span>) <span class="ruby-comment">#=&gt; [:full_content, :title]</span>
+<span class="ruby-keyword">end</span>
+</pre>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>arguments</code> (<code>Hash</code>) — Arguments which must match in the selection</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;GraphQL::Execution::Lookahead&gt;</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selects?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selects-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selects-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      selects?(String | Symbol field_name, selected_type:, Hash arguments:) &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selects-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 118</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selects?</span>(<span class="ruby-identifier">field_name</span>, <span class="ruby-value">selected_type:</span> <span class="ruby-ivar">@selected_type</span>, <span class="ruby-value">arguments:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">selection</span>(<span class="ruby-identifier">field_name</span>, <span class="ruby-value">selected_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">selected_type</span>, <span class="ruby-value">arguments</span><span class="ruby-value">:</span> <span class="ruby-identifier">arguments</span>).<span class="ruby-identifier">selected?</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>True if this node has a selection on <code>field_name</code>. If <code>field_name</code> is a String, it is treated as a GraphQL-style (camelized) field name and used verbatim. If <code>field_name</code> is a Symbol, it is treated as a Ruby-style (underscored) name and camelized before comparing.</p>
+
+<p>If <code>arguments:</code> is provided, each provided key/value will be matched against the arguments in the next selection. This method will return false if any of the given <code>arguments:</code> are not present and matching in the next selection. (But, the next selection may contain <em>more</em> than the given arguments.)</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>field_name</code> (<code>String, Symbol</code>)</p>
+</li><li>
+<p><code>arguments</code> (<code>Hash</code>) — Arguments which must match in the selection</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="selects_alias?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-selects_alias-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-selects_alias-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      selects_alias?(String | Symbol alias_name, Hash arguments:) &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-selects_alias-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/lookahead.rb, line 143</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">selects_alias?</span>(<span class="ruby-identifier">alias_name</span>, <span class="ruby-value">arguments:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">alias_selection</span>(<span class="ruby-identifier">alias_name</span>, <span class="ruby-value">arguments</span><span class="ruby-value">:</span> <span class="ruby-identifier">arguments</span>).<span class="ruby-identifier">selected?</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>True if this node has a selection with alias matching <code>alias_name</code>. If <code>alias_name</code> is a String, it is treated as a GraphQL-style (camelized) field name and used verbatim. If <code>alias_name</code> is a Symbol, it is treated as a Ruby-style (underscored) name and camelized before comparing.</p>
+
+<p>If <code>arguments:</code> is provided, each provided key/value will be matched against the arguments in the next selection. This method will return false if any of the given <code>arguments:</code> are not present and matching in the next selection. (But, the next selection may contain <em>more</em> than the given arguments.)</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>alias_name</code> (<code>String, Symbol</code>)</p>
+</li><li>
+<p><code>arguments</code> (<code>Hash</code>) — Arguments which must match in the selection</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

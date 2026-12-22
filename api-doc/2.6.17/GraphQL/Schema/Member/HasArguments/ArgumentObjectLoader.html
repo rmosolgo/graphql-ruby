@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader module"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader module - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader module - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../../";
+  var index_rel_prefix = "../../../../";
+</script>
+
+<script
+  src="../../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../../css/graphql_highlighter.css">
+<script src="../../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-authorize_application_object">authorize_application_object</a></li>
+
+        <li ><a href="#method-i-load_and_authorize_application_object">load_and_authorize_application_object</a></li>
+
+        <li ><a href="#method-i-load_application_object">load_application_object</a></li>
+
+        <li ><a href="#method-i-load_application_object_failed">load_application_object_failed</a></li>
+
+        <li ><a href="#method-i-object_from_id">object_from_id</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-schema-member-hasarguments-argumentobjectloader">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Schema/Member.html">Member</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../../GraphQL/Schema/Member/HasArguments.html">HasArguments</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>ArgumentObjectLoader</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-schema-member-hasarguments-argumentobjectloader" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Schema::Member::HasArguments::ArgumentObjectLoader</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="authorize_application_object-instance_method" class="legacy-anchor"></span>
+<div id="method-i-authorize_application_object" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-authorize_application_object" title="Link to this method">
+                  <span class="method-name">authorize_application_object</span>
+                  <span class="method-args">(argument, id, context, loaded_application_object)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-authorize_application_object-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 428</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">authorize_application_object</span>(<span class="ruby-identifier">argument</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">loaded_application_object</span>)
+  <span class="ruby-identifier">context</span>.<span class="ruby-identifier">query</span>.<span class="ruby-identifier">after_lazy</span>(<span class="ruby-identifier">loaded_application_object</span>) <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">application_object</span><span class="ruby-operator">|</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">application_object</span>.<span class="ruby-identifier">nil?</span>
+      <span class="ruby-identifier">err</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">LoadApplicationObjectFailedError</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>, <span class="ruby-value">argument</span><span class="ruby-value">:</span> <span class="ruby-identifier">argument</span>, <span class="ruby-value">id</span><span class="ruby-value">:</span> <span class="ruby-identifier">id</span>, <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">application_object</span>) <span class="ruby-comment">#: GraphQL::RuntimeError</span>
+      <span class="ruby-identifier">application_object</span> = <span class="ruby-identifier">load_application_object_failed</span>(<span class="ruby-identifier">err</span>)
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-comment"># Double-check that the located object is actually of this type</span>
+    <span class="ruby-comment"># (Don&#39;t want to allow arbitrary access to objects this way)</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">application_object</span>.<span class="ruby-identifier">nil?</span>
+      <span class="ruby-keyword">nil</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">arg_loads_type</span> = <span class="ruby-identifier">argument</span>.<span class="ruby-identifier">loads</span>
+      <span class="ruby-identifier">maybe_lazy_resolve_type</span> = <span class="ruby-identifier">context</span>.<span class="ruby-identifier">schema</span>.<span class="ruby-identifier">resolve_type</span>(<span class="ruby-identifier">arg_loads_type</span>, <span class="ruby-identifier">application_object</span>, <span class="ruby-identifier">context</span>)
+      <span class="ruby-identifier">context</span>.<span class="ruby-identifier">query</span>.<span class="ruby-identifier">after_lazy</span>(<span class="ruby-identifier">maybe_lazy_resolve_type</span>) <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">resolve_type_result</span><span class="ruby-operator">|</span>
+        <span class="ruby-keyword">if</span> <span class="ruby-identifier">resolve_type_result</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">resolve_type_result</span>.<span class="ruby-identifier">size</span> <span class="ruby-operator">==</span> <span class="ruby-value">2</span>
+          <span class="ruby-identifier">application_object_type</span>, <span class="ruby-identifier">application_object</span> = <span class="ruby-identifier">resolve_type_result</span>
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-identifier">application_object_type</span> = <span class="ruby-identifier">resolve_type_result</span>
+          <span class="ruby-comment"># application_object is already assigned</span>
+        <span class="ruby-keyword">end</span>
+
+        <span class="ruby-identifier">passes_possible_types_check</span> = <span class="ruby-keyword">if</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">loadable?</span>(<span class="ruby-identifier">arg_loads_type</span>, <span class="ruby-identifier">context</span>)
+          <span class="ruby-keyword">if</span> <span class="ruby-identifier">arg_loads_type</span>.<span class="ruby-identifier">kind</span>.<span class="ruby-identifier">abstract?</span>
+            <span class="ruby-comment"># This union/interface is used in `loads:` but not otherwise visible to this query</span>
+            <span class="ruby-identifier">context</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">loadable_possible_types</span>(<span class="ruby-identifier">arg_loads_type</span>, <span class="ruby-identifier">context</span>).<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">application_object_type</span>)
+          <span class="ruby-keyword">else</span>
+            <span class="ruby-identifier">arg_loads_type</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">application_object_type</span>
+          <span class="ruby-keyword">end</span>
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-identifier">context</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">possible_types</span>(<span class="ruby-identifier">arg_loads_type</span>).<span class="ruby-identifier">include?</span>(<span class="ruby-identifier">application_object_type</span>)
+        <span class="ruby-keyword">end</span>
+        <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">passes_possible_types_check</span>
+          <span class="ruby-identifier">err</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">LoadApplicationObjectFailedError</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>, <span class="ruby-value">argument</span><span class="ruby-value">:</span> <span class="ruby-identifier">argument</span>, <span class="ruby-value">id</span><span class="ruby-value">:</span> <span class="ruby-identifier">id</span>, <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">application_object</span>)
+          <span class="ruby-identifier">application_object</span> = <span class="ruby-identifier">load_application_object_failed</span>(<span class="ruby-identifier">err</span>)
+        <span class="ruby-keyword">end</span>
+
+        <span class="ruby-keyword">if</span> <span class="ruby-identifier">application_object</span>.<span class="ruby-identifier">nil?</span>
+          <span class="ruby-keyword">nil</span>
+        <span class="ruby-keyword">else</span>
+          <span class="ruby-comment"># This object was loaded successfully</span>
+          <span class="ruby-comment"># and resolved to the right type,</span>
+          <span class="ruby-comment"># now apply the `.authorized?` class method if there is one</span>
+          <span class="ruby-identifier">context</span>.<span class="ruby-identifier">query</span>.<span class="ruby-identifier">after_lazy</span>(<span class="ruby-identifier">application_object_type</span>.<span class="ruby-identifier">authorized?</span>(<span class="ruby-identifier">application_object</span>, <span class="ruby-identifier">context</span>)) <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">authed</span><span class="ruby-operator">|</span>
+            <span class="ruby-keyword">if</span> <span class="ruby-identifier">authed</span>
+              <span class="ruby-identifier">application_object</span>
+            <span class="ruby-keyword">else</span>
+              <span class="ruby-identifier">err</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">UnauthorizedError</span>.<span class="ruby-identifier">new</span>(
+                <span class="ruby-value">object</span><span class="ruby-value">:</span> <span class="ruby-identifier">application_object</span>,
+                <span class="ruby-value">type</span><span class="ruby-value">:</span> <span class="ruby-identifier">application_object_type</span>,
+                <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>,
+              )
+              <span class="ruby-keyword">if</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">unauthorized_object</span>)
+                <span class="ruby-identifier">err</span>.<span class="ruby-identifier">set_backtrace</span>(<span class="ruby-identifier">caller</span>)
+                <span class="ruby-identifier">loader</span> = <span class="ruby-keyword">self</span> <span class="ruby-comment">#: untyped</span>
+                <span class="ruby-identifier">loader</span>.<span class="ruby-identifier">unauthorized_object</span>(<span class="ruby-identifier">err</span>)
+              <span class="ruby-keyword">else</span>
+                <span class="ruby-identifier">raise</span> <span class="ruby-identifier">err</span>
+              <span class="ruby-keyword">end</span>
+            <span class="ruby-keyword">end</span>
+          <span class="ruby-keyword">end</span>
+        <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="load_and_authorize_application_object-instance_method" class="legacy-anchor"></span>
+<div id="method-i-load_and_authorize_application_object" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-load_and_authorize_application_object" title="Link to this method">
+                  <span class="method-name">load_and_authorize_application_object</span>
+                  <span class="method-args">(argument, id, context)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-load_and_authorize_application_object-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 423</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">load_and_authorize_application_object</span>(<span class="ruby-identifier">argument</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">loaded_application_object</span> = <span class="ruby-identifier">load_application_object</span>(<span class="ruby-identifier">argument</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">authorize_application_object</span>(<span class="ruby-identifier">argument</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">loaded_application_object</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="load_application_object-instance_method" class="legacy-anchor"></span>
+<div id="method-i-load_application_object" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-load_application_object" title="Link to this method">
+                  <span class="method-name">load_application_object</span>
+                  <span class="method-args">(argument, id, context)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-load_application_object-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 415</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">load_application_object</span>(<span class="ruby-identifier">argument</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-comment"># See if any object can be found for this ID</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">id</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-keyword">return</span> <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">object_from_id</span>(<span class="ruby-identifier">argument</span>.<span class="ruby-identifier">loads</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="load_application_object_failed-instance_method" class="legacy-anchor"></span>
+<div id="method-i-load_application_object_failed" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-load_application_object_failed" title="Link to this method">
+                    <span class="method-callseq">
+                      load_application_object_failed(GraphQL::LoadApplicationObjectFailedError err) &rarr; Object | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-load_application_object_failed-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 509</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">load_application_object_failed</span>(<span class="ruby-identifier">err</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-identifier">err</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called when an argument’s <code>loads:</code> configuration fails to fetch an application object. By default, this method raises the given error, but you can override it to handle failures differently.</p>
+
+<p><strong>API:</strong> public</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>err</code> (<a href="../../../LoadApplicationObjectFailedError.html"><code>GraphQL::LoadApplicationObjectFailedError</code></a>) — The error that occurred</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Object, nil</code> — If a value is returned, it will be used instead of the failed load</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="object_from_id-instance_method" class="legacy-anchor"></span>
+<div id="method-i-object_from_id" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-object_from_id" title="Link to this method">
+                    <span class="method-callseq">
+                      object_from_id(Class | Module type, String id, GraphQL::Query::Context context)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-object_from_id-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 411</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">object_from_id</span>(<span class="ruby-identifier">type</span>, <span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">context</span>.<span class="ruby-identifier">schema</span>.<span class="ruby-identifier">object_from_id</span>(<span class="ruby-identifier">id</span>, <span class="ruby-identifier">context</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Look up the corresponding object for a provided ID. By default, it uses Relay-style <a href="../../../Schema.html#method-c-object_from_id"><code>Schema.object_from_id</code></a>, override this to find objects another way.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>type</code> (<code>Class, Module</code>) — A <a href="../../../../GraphQL.html"><code>GraphQL</code></a> type definition</p>
+</li><li>
+<p><code>id</code> (<code>String</code>) — A client-provided to look up</p>
+</li><li>
+<p><code>context</code> (<a href="../../../Query/Context.html"><code>GraphQL::Query::Context</code></a>) — the current context</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

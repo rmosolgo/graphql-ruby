@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Subscriptions - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Subscriptions"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Subscriptions class"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Subscriptions - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Subscriptions class - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Subscriptions - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Subscriptions class - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../";
+  var index_rel_prefix = "../";
+</script>
+
+<script
+  src="../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../css/graphql_highlighter.css">
+<script src="../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-new">new</a></li>
+
+        <li ><a href="#method-c-use">use</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-broadcastable-3F">broadcastable?</a></li>
+
+        <li ><a href="#method-i-build_id">build_id</a></li>
+
+        <li ><a href="#method-i-delete_subscription">delete_subscription</a></li>
+
+        <li ><a href="#method-i-deliver">deliver</a></li>
+
+        <li ><a href="#method-i-execute">execute</a></li>
+
+        <li ><a href="#method-i-execute_all">execute_all</a></li>
+
+        <li ><a href="#method-i-execute_update">execute_update</a></li>
+
+        <li ><a href="#method-i-finalizer">finalizer</a></li>
+
+        <li ><a href="#method-i-finish_subscriptions">finish_subscriptions</a></li>
+
+        <li ><a href="#method-i-initialize_subscriptions">initialize_subscriptions</a></li>
+
+        <li ><a href="#method-i-normalize_name">normalize_name</a></li>
+
+        <li ><a href="#method-i-read_subscription">read_subscription</a></li>
+
+        <li ><a href="#method-i-trigger">trigger</a></li>
+
+        <li ><a href="#method-i-validate_update-3F">validate_update?</a></li>
+
+        <li ><a href="#method-i-write_subscription">write_subscription</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-subscriptions">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Subscriptions</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Subscriptions" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-subscriptions" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Subscriptions</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-i-default_broadcastable" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-default_broadcastable" title="Link to this attribute">
+            <span class="method-name">default_broadcastable</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — Used when fields don’t have <code>broadcastable:</code> explicitly set</p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(Class schema:, bool validate_update:, broadcast:, default_broadcastable:, **rest)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 47</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">schema:</span>, <span class="ruby-value">validate_update:</span> <span class="ruby-keyword">true</span>, <span class="ruby-value">broadcast:</span> <span class="ruby-keyword">false</span>, <span class="ruby-value">default_broadcastable:</span> <span class="ruby-keyword">false</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">rest</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">broadcast</span>
+    <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">query_analyzer</span>(<span class="ruby-constant">Subscriptions</span><span class="ruby-operator">::</span><span class="ruby-constant">BroadcastAnalyzer</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@default_broadcastable</span> = <span class="ruby-identifier">default_broadcastable</span>
+  <span class="ruby-ivar">@schema</span> = <span class="ruby-identifier">schema</span>
+  <span class="ruby-ivar">@validate_update</span> = <span class="ruby-identifier">validate_update</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>schema</code> (<code>Class</code>) — the <a href="../GraphQL.html"><code>GraphQL</code></a> schema this manager belongs to</p>
+</li><li>
+<p><code>validate_update</code> (<code>Boolean</code>) — If false, then validation is skipped when executing updates</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="use-class_method" class="legacy-anchor"></span>
+<div id="method-c-use" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-use" title="Link to this method">
+                  <span class="method-name">use</span>
+                  <span class="method-args">(defn, options = {})</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-use-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 27</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">use</span>(<span class="ruby-identifier">defn</span>, <span class="ruby-identifier">options</span> = {})
+  <span class="ruby-identifier">schema</span> = <span class="ruby-identifier">defn</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Class</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">defn</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">defn</span>.<span class="ruby-identifier">target</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">subscriptions</span>(<span class="ruby-value">inherited</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>)
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Can&#39;t reinstall subscriptions. </span><span class="ruby-string">#{</span><span class="ruby-identifier">schema</span><span class="ruby-string">}</span><span class="ruby-string"> is using </span><span class="ruby-string">#{</span><span class="ruby-identifier">schema</span>.<span class="ruby-identifier">subscriptions</span><span class="ruby-string">}</span><span class="ruby-string">, can&#39;t also add </span><span class="ruby-string">#{</span><span class="ruby-keyword">self</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">options</span>[<span class="ruby-value">:</span><span class="ruby-value">schema</span>] = <span class="ruby-identifier">schema</span>
+  <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">subscriptions</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">new</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">options</span>)
+  <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">add_subscription_extension_if_necessary</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>See <a href="Subscriptions.html"><code>GraphQL::Subscriptions</code></a> for the base options; concrete implementations may add options.</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="broadcastable?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-broadcastable-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-broadcastable-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      broadcastable?(query_str, **query_options) &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-broadcastable-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 333</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">broadcastable?</span>(<span class="ruby-identifier">query_str</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">query_options</span>)
+  <span class="ruby-identifier">query</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-ivar">@schema</span>, <span class="ruby-identifier">query_str</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">query_options</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">query</span>.<span class="ruby-identifier">valid?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invalid query: </span><span class="ruby-string">#{</span><span class="ruby-identifier">query</span>.<span class="ruby-identifier">validation_errors</span>.<span class="ruby-identifier">map</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">to_h</span>).<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Analysis</span>.<span class="ruby-identifier">analyze_query</span>(<span class="ruby-identifier">query</span>, <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query_analyzers</span>)
+  <span class="ruby-identifier">query</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)[<span class="ruby-value">:</span><span class="ruby-value">subscription_broadcastable</span>]
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — if true, then a query like this one would be broadcasted</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="build_id-instance_method" class="legacy-anchor"></span>
+<div id="method-i-build_id" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-build_id" title="Link to this method">
+                    <span class="method-callseq">
+                      build_id() &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-build_id-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 303</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">build_id</span>
+  <span class="ruby-constant">SecureRandom</span>.<span class="ruby-identifier">uuid</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code> — A new unique identifier for a subscription</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="delete_subscription-instance_method" class="legacy-anchor"></span>
+<div id="method-i-delete_subscription" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-delete_subscription" title="Link to this method">
+                    <span class="method-callseq">
+                      delete_subscription(String subscription_id) &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-delete_subscription-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 293</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">delete_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>A subscription was terminated server-side. Clean up the database.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>subscription_id</code> (<code>String</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Object</code> — void.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="deliver-instance_method" class="legacy-anchor"></span>
+<div id="method-i-deliver" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-deliver" title="Link to this method">
+                    <span class="method-callseq">
+                      deliver(String subscription_id, Hash result) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-deliver-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 258</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">deliver</span>(<span class="ruby-identifier">subscription_id</span>, <span class="ruby-identifier">result</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>A subscription query was re-evaluated, returning <code>result</code>. The result should be send to <code>subscription_id</code>.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>subscription_id</code> (<code>String</code>)</p>
+</li><li>
+<p><code>result</code> (<code>Hash</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="execute-instance_method" class="legacy-anchor"></span>
+<div id="method-i-execute" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-execute" title="Link to this method">
+                    <span class="method-callseq">
+                      execute(subscription_id, event, object) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-execute-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 195</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">execute</span>(<span class="ruby-identifier">subscription_id</span>, <span class="ruby-identifier">event</span>, <span class="ruby-identifier">object</span>)
+  <span class="ruby-identifier">res</span> = <span class="ruby-identifier">execute_update</span>(<span class="ruby-identifier">subscription_id</span>, <span class="ruby-identifier">event</span>, <span class="ruby-identifier">object</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">res</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-identifier">deliver</span>(<span class="ruby-identifier">subscription_id</span>, <span class="ruby-identifier">res</span>)
+
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">res</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)[<span class="ruby-value">:</span><span class="ruby-value">unsubscribed</span>]
+      <span class="ruby-comment"># `unsubscribe` was called, clean up on our side</span>
+      <span class="ruby-comment"># The transport should also send `{more: false}` to client</span>
+      <span class="ruby-identifier">delete_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Run the update query for this subscription and deliver it See <a href="Subscriptions.html#method-i-execute_update">execute_update</a> See <a href="Subscriptions.html#method-i-deliver">deliver</a></p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="execute_all-instance_method" class="legacy-anchor"></span>
+<div id="method-i-execute_all" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-execute_all" title="Link to this method">
+                    <span class="method-callseq">
+                      execute_all(Subscriptions::Event event, Object object) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-execute_all-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 223</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">execute_all</span>(<span class="ruby-identifier">event</span>, <span class="ruby-identifier">object</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><a href="Subscriptions/Event.html"><code>Event</code></a> <code>event</code> occurred on <code>object</code>, Update all subscribers.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>event</code> (<a href="Subscriptions/Event.html"><code>Subscriptions::Event</code></a>)</p>
+</li><li>
+<p><code>object</code> (<code>Object</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="execute_update-instance_method" class="legacy-anchor"></span>
+<div id="method-i-execute_update" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-execute_update" title="Link to this method">
+                    <span class="method-callseq">
+                      execute_update(String subscription_id, GraphQL::Subscriptions::Event event, Object object) &rarr; GraphQL::Query::Result
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-execute_update-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 130</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">execute_update</span>(<span class="ruby-identifier">subscription_id</span>, <span class="ruby-identifier">event</span>, <span class="ruby-identifier">object</span>)
+  <span class="ruby-comment"># Lookup the saved data for this subscription</span>
+  <span class="ruby-identifier">query_data</span> = <span class="ruby-identifier">read_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">query_data</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-identifier">delete_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+    <span class="ruby-keyword">return</span> <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># Fetch the required keys from the saved data</span>
+  <span class="ruby-identifier">query_string</span> = <span class="ruby-identifier">query_data</span>.<span class="ruby-identifier">fetch</span>(<span class="ruby-value">:</span><span class="ruby-value">query_string</span>)
+  <span class="ruby-identifier">variables</span> = <span class="ruby-identifier">query_data</span>.<span class="ruby-identifier">fetch</span>(<span class="ruby-value">:</span><span class="ruby-value">variables</span>)
+  <span class="ruby-identifier">context</span> = <span class="ruby-identifier">query_data</span>.<span class="ruby-identifier">fetch</span>(<span class="ruby-value">:</span><span class="ruby-value">context</span>)
+  <span class="ruby-identifier">operation_name</span> = <span class="ruby-identifier">query_data</span>.<span class="ruby-identifier">fetch</span>(<span class="ruby-value">:</span><span class="ruby-value">operation_name</span>)
+  <span class="ruby-identifier">execute_options</span> = {
+    <span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-identifier">query_string</span>,
+    <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>,
+    <span class="ruby-value">subscription_topic</span><span class="ruby-value">:</span> <span class="ruby-identifier">event</span>.<span class="ruby-identifier">topic</span>,
+    <span class="ruby-value">operation_name</span><span class="ruby-value">:</span> <span class="ruby-identifier">operation_name</span>,
+    <span class="ruby-value">variables</span><span class="ruby-value">:</span> <span class="ruby-identifier">variables</span>,
+    <span class="ruby-value">root_value</span><span class="ruby-value">:</span> <span class="ruby-identifier">object</span>,
+  }
+
+   <span class="ruby-comment"># merge event&#39;s and query&#39;s context together</span>
+  <span class="ruby-identifier">context</span>.<span class="ruby-identifier">merge!</span>(<span class="ruby-identifier">event</span>.<span class="ruby-identifier">context</span>) <span class="ruby-keyword">unless</span> <span class="ruby-identifier">event</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">nil?</span>
+
+  <span class="ruby-identifier">execute_options</span>[<span class="ruby-value">:</span><span class="ruby-value">validate</span>] = <span class="ruby-identifier">validate_update?</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">execute_options</span>)
+  <span class="ruby-identifier">result</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">execute</span>(<span class="ruby-operator">**</span><span class="ruby-identifier">execute_options</span>)
+  <span class="ruby-identifier">subscriptions_context</span> = <span class="ruby-identifier">result</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">subscriptions_context</span>[<span class="ruby-value">:</span><span class="ruby-value">no_update</span>]
+    <span class="ruby-identifier">result</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">subscriptions_context</span>[<span class="ruby-value">:</span><span class="ruby-value">unsubscribed</span>] <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-identifier">subscriptions_context</span>[<span class="ruby-value">:</span><span class="ruby-value">final_update</span>]
+    <span class="ruby-comment"># `unsubscribe` was called, clean up on our side</span>
+    <span class="ruby-comment"># The transport should also send `{more: false}` to client</span>
+    <span class="ruby-identifier">delete_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+    <span class="ruby-identifier">result</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-identifier">result</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><code>event</code> was triggered on <code>object</code>, and <code>subscription_id</code> was subscribed, so it should be updated.</p>
+
+<p>Load <code>subscription_id</code>‘s <a href="../GraphQL.html"><code>GraphQL</code></a> data, re-evaluate the query and return the result.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>subscription_id</code> (<code>String</code>)</p>
+</li><li>
+<p><code>event</code> (<a href="Subscriptions/Event.html"><code>GraphQL::Subscriptions::Event</code></a>) — The event which was triggered</p>
+</li><li>
+<p><code>object</code> (<code>Object</code>) — The value for the subscription field</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Query/Result.html"><code>GraphQL::Query::Result</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="finalizer-instance_method" class="legacy-anchor"></span>
+<div id="method-i-finalizer" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-finalizer" title="Link to this method">
+                  <span class="method-name">finalizer</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-finalizer-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 380</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">finalizer</span>
+  <span class="ruby-constant">Finalizer</span>.<span class="ruby-identifier">new</span>(<span class="ruby-keyword">self</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="finish_subscriptions-instance_method" class="legacy-anchor"></span>
+<div id="method-i-finish_subscriptions" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-finish_subscriptions" title="Link to this method">
+                    <span class="method-callseq">
+                      finish_subscriptions(GraphQL::Query query) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-finish_subscriptions-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 373</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">finish_subscriptions</span>(<span class="ruby-identifier">query</span>)
+  <span class="ruby-keyword">if</span> (<span class="ruby-identifier">events</span> = <span class="ruby-identifier">query</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)[<span class="ruby-value">:</span><span class="ruby-value">events</span>]) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-identifier">events</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">write_subscription</span>(<span class="ruby-identifier">query</span>, <span class="ruby-identifier">events</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called during execution when a subscription operation has finished</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>query</code> (<a href="Query.html"><code>GraphQL::Query</code></a>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="initialize_subscriptions-instance_method" class="legacy-anchor"></span>
+<div id="method-i-initialize_subscriptions" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-initialize_subscriptions" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize_subscriptions(GraphQL::Query query) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-initialize_subscriptions-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 354</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize_subscriptions</span>(<span class="ruby-identifier">query</span>)
+  <span class="ruby-identifier">subs_namespace</span> = <span class="ruby-identifier">query</span>.<span class="ruby-identifier">context</span>.<span class="ruby-identifier">namespace</span>(<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>)
+  <span class="ruby-identifier">subs_namespace</span>[<span class="ruby-value">:</span><span class="ruby-value">events</span>] = []
+  <span class="ruby-identifier">subs_namespace</span>[<span class="ruby-value">:</span><span class="ruby-value">subscriptions</span>] = {}
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Called during execution when a new <code>subscription ...</code> operation is received</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>query</code> (<a href="Query.html"><code>GraphQL::Query</code></a>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="normalize_name-instance_method" class="legacy-anchor"></span>
+<div id="method-i-normalize_name" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-normalize_name" title="Link to this method">
+                    <span class="method-callseq">
+                      normalize_name(String | Symbol event_or_arg_name) &rarr; String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-normalize_name-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 323</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">normalize_name</span>(<span class="ruby-identifier">event_or_arg_name</span>)
+  <span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Member</span><span class="ruby-operator">::</span><span class="ruby-constant">BuildType</span>.<span class="ruby-identifier">camelize</span>(<span class="ruby-identifier">event_or_arg_name</span>.<span class="ruby-identifier">to_s</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Convert a user-provided event name or argument to the equivalent in <a href="../GraphQL.html"><code>GraphQL</code></a>.</p>
+
+<p>By default, it converts the identifier to camelcase. Override this in a subclass to change the transformation.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>event_or_arg_name</code> (<code>String, Symbol</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>String</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="read_subscription-instance_method" class="legacy-anchor"></span>
+<div id="method-i-read_subscription" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-read_subscription" title="Link to this method">
+                    <span class="method-callseq">
+                      read_subscription(String subscription_id) &rarr; Hash
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-read_subscription-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 240</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">read_subscription</span>(<span class="ruby-identifier">subscription_id</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>The system wants to send an update to this subscription. Read its data and return it.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>subscription_id</code> (<code>String</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Hash</code> — Containing required keys</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="trigger-instance_method" class="legacy-anchor"></span>
+<div id="method-i-trigger" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-trigger" title="Link to this method">
+                    <span class="method-callseq">
+                      trigger(String event_name, Hash[String | Symbol, Object] args, Object object, Symbol | String scope:, Hash context:) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-trigger-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 78</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">trigger</span>(<span class="ruby-identifier">event_name</span>, <span class="ruby-identifier">args</span>, <span class="ruby-identifier">object</span>, <span class="ruby-value">scope:</span> <span class="ruby-keyword">nil</span>, <span class="ruby-value">context:</span> {})
+  <span class="ruby-comment"># Make something as context-like as possible, even though there isn&#39;t a current query:</span>
+  <span class="ruby-identifier">dummy_query</span> = <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">query_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-ivar">@schema</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">{ __typename }</span><span class="ruby-string">&quot;</span>, <span class="ruby-value">validate</span><span class="ruby-value">:</span> <span class="ruby-keyword">false</span>, <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>)
+  <span class="ruby-identifier">context</span> = <span class="ruby-identifier">dummy_query</span>.<span class="ruby-identifier">context</span>
+  <span class="ruby-identifier">event_name</span> = <span class="ruby-identifier">event_name</span>.<span class="ruby-identifier">to_s</span>
+
+  <span class="ruby-comment"># Try with the verbatim input first:</span>
+  <span class="ruby-identifier">field</span> = <span class="ruby-identifier">dummy_query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">subscription</span>, <span class="ruby-identifier">event_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">field</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-comment"># And if it wasn&#39;t found, normalize it:</span>
+    <span class="ruby-identifier">normalized_event_name</span> = <span class="ruby-identifier">normalize_name</span>(<span class="ruby-identifier">event_name</span>)
+    <span class="ruby-identifier">field</span> = <span class="ruby-identifier">dummy_query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">field</span>(<span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">subscription</span>, <span class="ruby-identifier">normalized_event_name</span>) <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">field</span>.<span class="ruby-identifier">nil?</span>
+      <span class="ruby-identifier">raise</span> <span class="ruby-constant">InvalidTriggerError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">No subscription matching trigger: </span><span class="ruby-string">#{</span><span class="ruby-identifier">event_name</span><span class="ruby-string">}</span><span class="ruby-string"> (looked for </span><span class="ruby-string">#{</span><span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">subscription</span>.<span class="ruby-identifier">graphql_name</span><span class="ruby-string">}</span><span class="ruby-string">.</span><span class="ruby-string">#{</span><span class="ruby-identifier">normalized_event_name</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-comment"># Since we found a field, the original input was already normalized</span>
+    <span class="ruby-identifier">normalized_event_name</span> = <span class="ruby-identifier">event_name</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># Normalize symbol-keyed args to strings, try camelizing them</span>
+  <span class="ruby-comment"># Should this accept a real context somehow?</span>
+  <span class="ruby-identifier">normalized_args</span> = <span class="ruby-identifier">normalize_arguments</span>(<span class="ruby-identifier">normalized_event_name</span>, <span class="ruby-identifier">field</span>, <span class="ruby-identifier">args</span>, <span class="ruby-ivar">@schema</span>.<span class="ruby-identifier">null_context</span>)
+
+  <span class="ruby-identifier">event</span> = <span class="ruby-constant">Subscriptions</span><span class="ruby-operator">::</span><span class="ruby-constant">Event</span>.<span class="ruby-identifier">new</span>(
+    <span class="ruby-value">name</span><span class="ruby-value">:</span> <span class="ruby-identifier">normalized_event_name</span>,
+    <span class="ruby-value">arguments</span><span class="ruby-value">:</span> <span class="ruby-identifier">normalized_args</span>,
+    <span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-identifier">field</span>,
+    <span class="ruby-value">scope</span><span class="ruby-value">:</span> <span class="ruby-identifier">scope</span>,
+    <span class="ruby-value">context</span><span class="ruby-value">:</span> <span class="ruby-identifier">context</span>,
+  )
+  <span class="ruby-identifier">execute_all</span>(<span class="ruby-identifier">event</span>, <span class="ruby-identifier">object</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Fetch subscriptions matching this field + arguments pair And pass them off to the queue.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>event_name</code> (<code>String</code>)</p>
+</li><li>
+<p><code>args</code> (<code>Hash&lt;String, Symbol =&gt; Object&gt;</code>) — Arguments passed to the subscription resolver</p>
+</li><li>
+<p><code>object</code> (<code>Object</code>)</p>
+</li><li>
+<p><code>scope</code> (<code>Symbol, String</code>)</p>
+</li><li>
+<p><code>context</code> (<code>Hash</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate_update?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validate_update-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-validate_update-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      validate_update?(query:, context:, root_value:, subscription_topic:, operation_name:, variables:) &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validate_update-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 181</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validate_update?</span>(<span class="ruby-value">query:</span>, <span class="ruby-value">context:</span>, <span class="ruby-value">root_value:</span>, <span class="ruby-value">subscription_topic:</span>, <span class="ruby-value">operation_name:</span>, <span class="ruby-value">variables:</span>)
+  <span class="ruby-ivar">@validate_update</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Define this method to customize whether to validate this subscription when executing an update.</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — defaults to <code>true</code>, or false if <code>validate: false</code> is provided.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="write_subscription-instance_method" class="legacy-anchor"></span>
+<div id="method-i-write_subscription" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-write_subscription" title="Link to this method">
+                    <span class="method-callseq">
+                      write_subscription(GraphQL::Query query, Array[GraphQL::Subscriptions::Event] events) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-write_subscription-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/subscriptions.rb, line 276</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">write_subscription</span>(<span class="ruby-identifier">query</span>, <span class="ruby-identifier">events</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><code>query</code> was executed and found subscriptions to <code>events</code>. Update the database to reflect this new state.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>query</code> (<a href="Query.html"><code>GraphQL::Query</code></a>)</p>
+</li><li>
+<p><code>events</code> (<code>Array&lt;GraphQL::Subscriptions::Event&gt;</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

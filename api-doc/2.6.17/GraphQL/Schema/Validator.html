@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Schema::Validator - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Schema::Validator"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Schema::Validator class"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Schema::Validator - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Schema::Validator class - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Schema::Validator - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Schema::Validator class - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+<div id="includes-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-includes"></use></svg>
+      </span>
+      <span class="nav-section-title">Included Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul class="nav-list">
+
+      <li>
+
+        <a class="include" href="../EmptyObjects.html">GraphQL::EmptyObjects</a>
+
+      </li>
+
+    </ul>
+  </details>
+</div>
+
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-from_config">from_config</a></li>
+
+        <li ><a href="#method-c-install">install</a></li>
+
+        <li ><a href="#method-c-new">new</a></li>
+
+        <li ><a href="#method-c-uninstall">uninstall</a></li>
+
+        <li ><a href="#method-c-validate-21">validate!</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-partial_format">partial_format</a></li>
+
+        <li ><a href="#method-i-permitted_empty_value-3F">permitted_empty_value?</a></li>
+
+        <li ><a href="#method-i-validate">validate</a></li>
+
+        <li ><a href="#method-i-validation_parameter">validation_parameter</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-schema-validator">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Validator</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Schema::Validator" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-schema-validator" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Schema::Validator</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+    <section class="attribute-method-details method-section">
+      <header>
+
+        <h2 id="untitled-attributes"><a href="#untitled-attributes">Attributes</a></h2>
+
+      </header>
+
+
+      <div id="attribute-c-all_validators" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-c-all_validators" title="Link to this attribute">
+            <span class="method-name">all_validators</span>
+            <span class="attribute-access-type">[RW]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        
+
+        </div>
+      </div>
+
+      <div id="attribute-i-validated" class="method-detail anchor-link">
+        <div class="method-heading attribute-method-heading">
+          <a href="#attribute-i-validated" title="Link to this attribute">
+            <span class="method-name">validated</span>
+            <span class="attribute-access-type">[R]</span>
+          </a>
+
+        </div>
+
+        <div class="method-description">
+
+
+        <p>The thing being validated</p>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>GraphQL::Schema::Argument, GraphQL::Schema::Field, GraphQL::Schema::Resolver, Class&lt;GraphQL::Schema::InputObject&gt;</code></p>
+</li></ul>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="from_config-class_method" class="legacy-anchor"></span>
+<div id="method-c-from_config" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-from_config" title="Link to this method">
+                    <span class="method-callseq">
+                      from_config(GraphQL::Schema::Field | GraphQL::Schema::Argument | Class[GraphQL::Schema::InputObject] schema_member, Hash[Symbol, Hash] | Hash[Class, Hash] nil validates_hash) &rarr; Array[Validator]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-from_config-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 91</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">from_config</span>(<span class="ruby-identifier">schema_member</span>, <span class="ruby-identifier">validates_hash</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-constant">EMPTY_ARRAY</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">validates_hash</span> = <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">dup</span>
+
+    <span class="ruby-identifier">default_options</span> = {}
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">validates_hash</span>[<span class="ruby-value">:</span><span class="ruby-value">allow_null</span>]
+      <span class="ruby-identifier">default_options</span>[<span class="ruby-value">:</span><span class="ruby-value">allow_null</span>] = <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-value">:</span><span class="ruby-value">allow_null</span>)
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">validates_hash</span>[<span class="ruby-value">:</span><span class="ruby-value">allow_blank</span>]
+      <span class="ruby-identifier">default_options</span>[<span class="ruby-value">:</span><span class="ruby-value">allow_blank</span>] = <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-value">:</span><span class="ruby-value">allow_blank</span>)
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-comment"># allow_nil or allow_blank are the _only_ validations:</span>
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">empty?</span>
+      <span class="ruby-identifier">validates_hash</span> = <span class="ruby-identifier">default_options</span>
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-identifier">validates_hash</span>.<span class="ruby-identifier">map</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">validator_name</span>, <span class="ruby-identifier">options</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">validator_class</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">validator_name</span>
+      <span class="ruby-keyword">when</span> <span class="ruby-constant">Class</span>
+        <span class="ruby-identifier">validator_name</span>
+      <span class="ruby-keyword">else</span>
+        <span class="ruby-identifier">all_validators</span>[<span class="ruby-identifier">validator_name</span>] <span class="ruby-operator">||</span> <span class="ruby-identifier">raise</span>(<span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">unknown validation: </span><span class="ruby-string">#{</span><span class="ruby-identifier">validator_name</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>)
+      <span class="ruby-keyword">end</span>
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">options</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Hash</span>)
+        <span class="ruby-identifier">validator_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">validated</span><span class="ruby-value">:</span> <span class="ruby-identifier">schema_member</span>, <span class="ruby-operator">**</span>(<span class="ruby-identifier">default_options</span>.<span class="ruby-identifier">merge</span>(<span class="ruby-identifier">options</span>)))
+      <span class="ruby-keyword">else</span>
+        <span class="ruby-identifier">validator_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-identifier">options</span>, <span class="ruby-value">validated</span><span class="ruby-value">:</span> <span class="ruby-identifier">schema_member</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">default_options</span>)
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>schema_member</code> (<code>GraphQL::Schema::Field, GraphQL::Schema::Argument, Class&lt;GraphQL::Schema::InputObject&gt;</code>)</p>
+</li><li>
+<p><code>validates_hash</code> (<code>Hash{Symbol =&gt; Hash}, Hash{Class =&gt; Hash} nil</code>) — A configuration passed as <code>validates:</code></p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Array&lt;Validator&gt;</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="install-class_method" class="legacy-anchor"></span>
+<div id="method-c-install" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-install" title="Link to this method">
+                    <span class="method-callseq">
+                      install(Symbol name, Class validator_class) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-install-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 140</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">install</span>(<span class="ruby-identifier">name</span>, <span class="ruby-identifier">validator_class</span>)
+  <span class="ruby-identifier">all_validators</span>[<span class="ruby-identifier">name</span>] = <span class="ruby-identifier">validator_class</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Add <code>validator_class</code> to be initialized when <code>validates:</code> is given <code>name</code>. (It’s initialized with whatever options are given by the key <code>name</code>).</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>name</code> (<code>Symbol</code>)</p>
+</li><li>
+<p><code>validator_class</code> (<code>Class</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-new" title="Link to this method">
+                    <span class="method-callseq">
+                      initialize(GraphQL::Schema::Argument | GraphQL::Schema::Field | GraphQL::Schema::Resolver | Class[GraphQL::Schema::InputObject] validated:, bool allow_blank:, bool allow_null:)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 23</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">validated:</span>, <span class="ruby-value">allow_blank:</span> <span class="ruby-keyword">false</span>, <span class="ruby-value">allow_null:</span> <span class="ruby-keyword">false</span>)
+  <span class="ruby-ivar">@validated</span> = <span class="ruby-identifier">validated</span>
+  <span class="ruby-ivar">@allow_blank</span> = <span class="ruby-identifier">allow_blank</span> <span class="ruby-comment">#: bool | Proc | nil</span>
+  <span class="ruby-ivar">@allow_null</span> = <span class="ruby-identifier">allow_null</span> <span class="ruby-comment">#: bool | Proc | nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>validated</code> (<code>GraphQL::Schema::Argument, GraphQL::Schema::Field, GraphQL::Schema::Resolver, Class&lt;GraphQL::Schema::InputObject&gt;</code>) — The argument or argument owner this validator is attached to</p>
+</li><li>
+<p><code>allow_blank</code> (<code>Boolean</code>) — if <code>true</code>, then objects that respond to <code>.blank?</code> and return true for <code>.blank?</code> will skip this validation</p>
+</li><li>
+<p><code>allow_null</code> (<code>Boolean</code>) — if <code>true</code>, then incoming <code>null</code>s will skip this validation</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="uninstall-class_method" class="legacy-anchor"></span>
+<div id="method-c-uninstall" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-uninstall" title="Link to this method">
+                    <span class="method-callseq">
+                      uninstall(Symbol name) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-uninstall-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 157</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">uninstall</span>(<span class="ruby-identifier">name</span>)
+  <span class="ruby-identifier">all_validators</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">name</span>)
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Remove whatever validator class is <a href="Validator.html#method-c-install"><code>.install</code></a>ed at <code>name</code>, if there is one</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>name</code> (<code>Symbol</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate!-class_method" class="legacy-anchor"></span>
+<div id="method-c-validate-21" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-validate-21" title="Link to this method">
+                    <span class="method-callseq">
+                      validate!(Array[Validator] validators, Object object, Query::Context context, Object value, as:) &rarr; void | ValidationFailedError
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-validate-21-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 196</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">validate!</span>(<span class="ruby-identifier">validators</span>, <span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">value</span>, <span class="ruby-value">as:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-comment"># Assuming the default case is no errors, reduce allocations in that case.</span>
+  <span class="ruby-comment"># This will be replaced with a mutable array if we actually get any errors.</span>
+  <span class="ruby-identifier">all_errors</span> = <span class="ruby-constant">EMPTY_ARRAY</span>
+
+  <span class="ruby-identifier">validators</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">validator</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">validated</span> = <span class="ruby-identifier">as</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">validator</span>.<span class="ruby-identifier">validated</span>
+    <span class="ruby-identifier">errors</span> = <span class="ruby-identifier">validator</span>.<span class="ruby-identifier">validate</span>(<span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">value</span>)
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">errors</span> <span class="ruby-operator">&amp;&amp;</span>
+        (<span class="ruby-identifier">errors</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Array</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">errors</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">EMPTY_ARRAY</span>) <span class="ruby-operator">||</span>
+        (<span class="ruby-identifier">errors</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>))
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">all_errors</span>.<span class="ruby-identifier">frozen?</span> <span class="ruby-comment"># It&#39;s empty</span>
+        <span class="ruby-identifier">all_errors</span> = []
+      <span class="ruby-keyword">end</span>
+      <span class="ruby-identifier">interpolation_vars</span> = { <span class="ruby-value">validated</span><span class="ruby-value">:</span> <span class="ruby-identifier">validated</span>.<span class="ruby-identifier">graphql_name</span>, <span class="ruby-value">value</span><span class="ruby-value">:</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">inspect</span> }
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
+        <span class="ruby-identifier">all_errors</span> <span class="ruby-operator">&lt;&lt;</span> (<span class="ruby-identifier">errors</span> <span class="ruby-operator">%</span> <span class="ruby-identifier">interpolation_vars</span>)
+      <span class="ruby-keyword">else</span>
+        <span class="ruby-identifier">errors</span> = <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">map</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">e</span><span class="ruby-operator">|</span> <span class="ruby-identifier">e</span> <span class="ruby-operator">%</span> <span class="ruby-identifier">interpolation_vars</span> }
+        <span class="ruby-identifier">all_errors</span>.<span class="ruby-identifier">concat</span>(<span class="ruby-identifier">errors</span>)
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">all_errors</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-constant">ValidationFailedError</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">errors</span><span class="ruby-value">:</span> <span class="ruby-identifier">all_errors</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>validators</code> (<code>Array&lt;Validator&gt;</code>)</p>
+</li><li>
+<p><code>object</code> (<a href="Object.html"><code>Object</code></a>)</p>
+</li><li>
+<p><code>context</code> (<a href="../Query/Context.html"><code>Query::Context</code></a>)</p>
+</li><li>
+<p><code>value</code> (<a href="Object.html"><code>Object</code></a>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+<p><strong>Raises</strong></p>
+<ul><li>
+<p><a href="Validator/ValidationFailedError.html"><code>ValidationFailedError</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="partial_format-instance_method" class="legacy-anchor"></span>
+<div id="method-i-partial_format" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-partial_format" title="Link to this method">
+                  <span class="method-name">partial_format</span>
+                  <span class="method-args">(string, substitutions)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-partial_format-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 47</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">partial_format</span>(<span class="ruby-identifier">string</span>, <span class="ruby-identifier">substitutions</span>)
+  <span class="ruby-identifier">substitutions</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">key</span>, <span class="ruby-identifier">value</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">sub_v</span> = <span class="ruby-identifier">value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>) <span class="ruby-operator">?</span> <span class="ruby-identifier">value</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">to_s</span>
+    <span class="ruby-identifier">string</span> = <span class="ruby-identifier">string</span>.<span class="ruby-identifier">gsub</span>(<span class="ruby-string">&quot;</span><span class="ruby-string">%{</span><span class="ruby-string">#{</span><span class="ruby-identifier">key</span><span class="ruby-string">}</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>, <span class="ruby-identifier">sub_v</span>)
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">string</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>This is like <code>String#%</code>, but it supports the case that only some of <code>string</code>‘s values are present in <code>substitutions</code></p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="permitted_empty_value?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-permitted_empty_value-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-permitted_empty_value-3F" title="Link to this method">
+                    <span class="method-callseq">
+                      permitted_empty_value?(value) &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-permitted_empty_value-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 75</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">permitted_empty_value?</span>(<span class="ruby-identifier">value</span>)
+  (<span class="ruby-identifier">value</span>.<span class="ruby-identifier">nil?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@allow_null</span>) <span class="ruby-operator">||</span>
+    (<span class="ruby-ivar">@allow_blank</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">blank?</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">blank?</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — <code>true</code> if <code>value</code> is <code>nil</code> and this validator has <code>allow_null: true</code> or if value is <code>.blank?</code> and this validator has <code>allow_blank: true</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validate" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-validate" title="Link to this method">
+                    <span class="method-callseq">
+                      validate(Object object, GraphQL::Query::Context context, Object value) &rarr; nil | Array[String] | String
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validate-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 41</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validate</span>(<span class="ruby-identifier">object</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-identifier">raise</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">RequiredImplementationMissingError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">Validator classes should implement #validate</span><span class="ruby-string">&quot;</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>object</code> (<a href="Object.html"><code>Object</code></a>) — The application object that this argument’s field is being resolved for</p>
+</li><li>
+<p><code>context</code> (<a href="../Query/Context.html"><code>GraphQL::Query::Context</code></a>)</p>
+</li><li>
+<p><code>value</code> (<a href="Object.html"><code>Object</code></a>) — The client-provided value for this argument (after parsing and coercing by the input type)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>nil, Array&lt;String&gt;, String</code> — <a href="../Error.html"><code>Error</code></a> message or messages to add</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validation_parameter-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validation_parameter" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-validation_parameter" title="Link to this method">
+                    <span class="method-callseq">
+                      validation_parameter(config_value) &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validation_parameter-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/validator.rb, line 61</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validation_parameter</span>(<span class="ruby-identifier">config_value</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">config_value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Proc</span>)
+    <span class="ruby-identifier">config_value</span>.<span class="ruby-identifier">call</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">config_value</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a> — The current value to use for validation, based on <code>config_value</code> from configuration time. If a Proc is given, this calls it and returns it.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

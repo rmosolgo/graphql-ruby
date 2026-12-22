@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>module GraphQL::Schema::Member::HasArguments - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,module,GraphQL::Schema::Member::HasArguments"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Schema::Member::HasArguments module"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="module GraphQL::Schema::Member::HasArguments - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Schema::Member::HasArguments module - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="module GraphQL::Schema::Member::HasArguments - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Schema::Member::HasArguments module - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../../";
+  var index_rel_prefix = "../../../";
+</script>
+
+<script
+  src="../../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../../css/graphql_highlighter.css">
+<script src="../../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="module has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-extended">extended</a></li>
+
+        <li ><a href="#method-c-included">included</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-instance-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-i-add_argument">add_argument</a></li>
+
+        <li ><a href="#method-i-all_argument_definitions">all_argument_definitions</a></li>
+
+        <li ><a href="#method-i-any_arguments-3F">any_arguments?</a></li>
+
+        <li ><a href="#method-i-argument">argument</a></li>
+
+        <li ><a href="#method-i-argument_class">argument_class</a></li>
+
+        <li ><a href="#method-i-arguments">arguments</a></li>
+
+        <li ><a href="#method-i-arguments_statically_coercible-3F">arguments_statically_coercible?</a></li>
+
+        <li ><a href="#method-i-get_argument">get_argument</a></li>
+
+        <li ><a href="#method-i-own_arguments">own_arguments</a></li>
+
+        <li ><a href="#method-i-remove_argument">remove_argument</a></li>
+
+        <li ><a href="#method-i-validate_directive_argument">validate_directive_argument</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="module-graphql-schema-member-hasarguments">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema.html">Schema</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../../GraphQL/Schema/Member.html">Member</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>HasArguments</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="module-GraphQL::Schema::Member::HasArguments" class="legacy-anchor"></span>
+
+  <h1 id="module-graphql-schema-member-hasarguments" class="anchor-link module page-title">
+    <span class="page-title-kind">module</span>
+    <span class="page-title-name">GraphQL::Schema::Member::HasArguments</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+    <section class="constants-list">
+      <header>
+
+        <h2 id="untitled-constants"><a href="#untitled-constants">Constants</a></h2>
+
+      </header>
+      <dl>
+
+        <dt id="NO_ARGUMENTS" class="anchor-link">NO_ARGUMENTS</dt>
+
+        <dd>
+
+          
+        </dd>
+
+
+      </dl>
+    </section>
+
+
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="extended-class_method" class="legacy-anchor"></span>
+<div id="method-c-extended" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-extended" title="Link to this method">
+                  <span class="method-name">extended</span>
+                  <span class="method-args">(cls)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-extended-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 15</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">extended</span>(<span class="ruby-identifier">cls</span>)
+  <span class="ruby-identifier">cls</span>.<span class="ruby-identifier">extend</span>(<span class="ruby-constant">ArgumentClassAccessor</span>)
+  <span class="ruby-identifier">cls</span>.<span class="ruby-identifier">include</span>(<span class="ruby-constant">ArgumentObjectLoader</span>)
+  <span class="ruby-identifier">cls</span>.<span class="ruby-identifier">extend</span>(<span class="ruby-constant">ClassConfigured</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="included-class_method" class="legacy-anchor"></span>
+<div id="method-c-included" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-included" title="Link to this method">
+                  <span class="method-name">included</span>
+                  <span class="method-args">(cls)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-included-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 10</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">included</span>(<span class="ruby-identifier">cls</span>)
+  <span class="ruby-identifier">cls</span>.<span class="ruby-identifier">extend</span>(<span class="ruby-constant">ArgumentClassAccessor</span>)
+  <span class="ruby-identifier">cls</span>.<span class="ruby-identifier">include</span>(<span class="ruby-constant">ArgumentObjectLoader</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+     <section id="public-instance-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-instance-untitled-methods"><a href="#public-instance-untitled-methods">Public Instance Methods</a></h2>
+
+       </header>
+
+
+      <span id="add_argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-add_argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-add_argument" title="Link to this method">
+                    <span class="method-callseq">
+                      add_argument(GraphQL::Schema::Argument arg_defn) &rarr; GraphQL::Schema::Argument
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-add_argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 94</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">add_argument</span>(<span class="ruby-identifier">arg_defn</span>)
+  <span class="ruby-ivar">@own_arguments</span> ||= {}
+  <span class="ruby-identifier">prev_defn</span> = <span class="ruby-ivar">@own_arguments</span>[<span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>]
+  <span class="ruby-keyword">case</span> <span class="ruby-identifier">prev_defn</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-keyword">nil</span>
+    <span class="ruby-ivar">@own_arguments</span>[<span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>] = <span class="ruby-identifier">arg_defn</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">Array</span>
+    <span class="ruby-identifier">prev_defn</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">arg_defn</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Argument</span>
+    <span class="ruby-ivar">@own_arguments</span>[<span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>] = [<span class="ruby-identifier">prev_defn</span>, <span class="ruby-identifier">arg_defn</span>]
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: unexpected `@own_arguments[</span><span class="ruby-string">#{</span><span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">]`: </span><span class="ruby-string">#{</span><span class="ruby-identifier">prev_defn</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">arg_defn</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Register this argument with the class.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>arg_defn</code> (<a href="../Argument.html"><code>GraphQL::Schema::Argument</code></a>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="../Argument.html"><code>GraphQL::Schema::Argument</code></a></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="all_argument_definitions-instance_method" class="legacy-anchor"></span>
+<div id="method-i-all_argument_definitions" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-all_argument_definitions" title="Link to this method">
+                  <span class="method-name">all_argument_definitions</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-all_argument_definitions-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 257</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">all_argument_definitions</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">own_arguments</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">all_defns</span> = <span class="ruby-identifier">own_arguments</span>.<span class="ruby-identifier">values</span>
+    <span class="ruby-identifier">all_defns</span>.<span class="ruby-identifier">flatten!</span>
+    <span class="ruby-identifier">all_defns</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_ARRAY</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="any_arguments?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-any_arguments-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-any_arguments-3F" title="Link to this method">
+                  <span class="method-name">any_arguments?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-any_arguments-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 144</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">any_arguments?</span>
+  <span class="ruby-operator">!</span><span class="ruby-identifier">own_arguments</span>.<span class="ruby-identifier">empty?</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-argument" title="Link to this method">
+                    <span class="method-callseq">
+                      argument(Symbol arg_name, type_expr, String desc, Hash **kwargs, Proc &amp;definition_block) &rarr; GraphQL::Schema::Argument
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 54</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">argument</span>(<span class="ruby-identifier">arg_name</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">type_expr</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-identifier">desc</span> = <span class="ruby-keyword">nil</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">definition_block</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">loads</span>]
+    <span class="ruby-identifier">loads_name</span> = <span class="ruby-identifier">arg_name</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">name</span>]
+    <span class="ruby-identifier">loads_name_as_string</span> = <span class="ruby-identifier">loads_name</span>.<span class="ruby-identifier">to_s</span>
+
+    <span class="ruby-identifier">inferred_arg_name</span> = <span class="ruby-keyword">case</span> <span class="ruby-identifier">loads_name_as_string</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-regexp">/_id$/</span>
+      <span class="ruby-identifier">loads_name_as_string</span>.<span class="ruby-identifier">sub</span>(<span class="ruby-regexp">/_id$/</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>).<span class="ruby-identifier">to_sym</span>
+    <span class="ruby-keyword">when</span> <span class="ruby-regexp">/_ids$/</span>
+      <span class="ruby-identifier">loads_name_as_string</span>.<span class="ruby-identifier">sub</span>(<span class="ruby-regexp">/_ids$/</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">&quot;</span>)
+        .<span class="ruby-identifier">sub</span>(<span class="ruby-regexp">/([^s])$/</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">\\1s</span><span class="ruby-string">&quot;</span>)
+        .<span class="ruby-identifier">to_sym</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-identifier">loads_name</span>
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">as</span>] ||= <span class="ruby-identifier">inferred_arg_name</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-identifier">kwargs</span>[<span class="ruby-value">:</span><span class="ruby-value">owner</span>] = <span class="ruby-keyword">self</span>
+  <span class="ruby-identifier">arg_defn</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">argument_class</span>.<span class="ruby-identifier">new</span>(
+    <span class="ruby-identifier">arg_name</span>, <span class="ruby-identifier">type_expr</span>, <span class="ruby-identifier">desc</span>,
+    <span class="ruby-operator">**</span><span class="ruby-identifier">kwargs</span>,
+    <span class="ruby-operator">&amp;</span><span class="ruby-identifier">definition_block</span>
+  )
+  <span class="ruby-identifier">add_argument</span>(<span class="ruby-identifier">arg_defn</span>)
+  <span class="ruby-identifier">arg_defn</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>arg_name</code> (<code>Symbol</code>) — The underscore-cased name of this argument, <code>name:</code> keyword also accepted</p>
+</li><li>
+<p><code>type_expr</code> — The <a href="../../../GraphQL.html"><code>GraphQL</code></a> type of this argument; <code>type:</code> keyword also accepted</p>
+</li><li>
+<p><code>desc</code> (<code>String</code>) — <a href="../Argument.html"><code>Argument</code></a> description, <code>description:</code> keyword also accepted</p>
+</li><li>
+<p><code>definition_block</code> (<code>Proc</code>) — Called with the newly-created <a href="../Argument.html"><code>Argument</code></a></p>
+</li><li>
+<p><code>kwargs</code> (<code>Hash</code>) — Keywords for defining an argument. Any keywords not documented here must be handled by your base <a href="../Argument.html"><code>Argument</code></a> class.</p>
+</li></ul>
+
+<p><strong>Options</strong></p>
+<ul><li>
+<p><code>kwargs.:required</code> (<code>Boolean, :nullable</code>) — if true, this argument is non-null; if false, this argument is nullable. If <code>:nullable</code>, then the argument must be provided, though it may be <code>null</code>.</p>
+</li><li>
+<p><code>kwargs.:description</code> (<code>String</code>) — Positional argument also accepted</p>
+</li><li>
+<p><code>kwargs.:type</code> (<code>Class, Array&lt;Class&gt;</code>) — Input type; positional argument also accepted</p>
+</li><li>
+<p><code>kwargs.:name</code> (<code>Symbol</code>) — positional argument also accepted</p>
+</li><li>
+<p><code>kwargs.:default_value</code> (<a href="../Object.html"><code>Object</code></a>)</p>
+</li><li>
+<p><code>kwargs.:loads</code> (<code>Class, Array&lt;Class&gt;</code>) — A <a href="../../../GraphQL.html"><code>GraphQL</code></a> type to load for the given ID when one is present</p>
+</li><li>
+<p><code>kwargs.:as</code> (<code>Symbol</code>) — Override the keyword name when passed to a method</p>
+</li><li>
+<p><code>kwargs.:prepare</code> (<code>Symbol</code>) — A method to call to transform this argument’s valuebefore sending it to field resolution</p>
+</li><li>
+<p><code>kwargs.:camelize</code> (<code>Boolean</code>) — if true, the name will be camelized when building the schema</p>
+</li><li>
+<p><code>kwargs.:from_resolver</code> (<code>Boolean</code>) — if true, a <a href="../Resolver.html"><code>Resolver</code></a> class defined this argument</p>
+</li><li>
+<p><code>kwargs.:directives</code> (<code>Hash{Class =&gt; Hash}</code>)</p>
+</li><li>
+<p><code>kwargs.:deprecation_reason</code> (<code>String</code>)</p>
+</li><li>
+<p><code>kwargs.:comment</code> (<code>String</code>) — Private, used by GraphQL-Ruby when parsing <a href="../../../GraphQL.html"><code>GraphQL</code></a> schema files</p>
+</li><li>
+<p><code>kwargs.:ast_node</code> (<a href="../../Language/Nodes/InputValueDefinition.html"><code>GraphQL::Language::Nodes::InputValueDefinition</code></a>) — Private, used by GraphQL-Ruby when parsing schema files</p>
+</li><li>
+<p><code>kwargs.:validates</code> (<code>Hash, nil</code>) — Options for building validators, if any should be applied</p>
+</li><li>
+<p><code>kwargs.:replace_null_with_default</code> (<code>Boolean</code>) — if <code>true</code>, incoming values of <code>null</code> will be replaced with the configured <code>default_value</code></p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="../Argument.html"><code>GraphQL::Schema::Argument</code></a> — An instance of <a href="HasArguments.html#method-i-argument_class"><code>argument_class</code></a> created from these arguments</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="argument_class-instance_method" class="legacy-anchor"></span>
+<div id="method-i-argument_class" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-argument_class" title="Link to this method">
+                    <span class="method-callseq">
+                      argument_class(Class new_arg_class)
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-argument_class-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 290</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">argument_class</span>(<span class="ruby-identifier">new_arg_class</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">argument_class</span>(<span class="ruby-identifier">new_arg_class</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>new_arg_class</code> (<code>Class</code>) — A class to use for building argument definitions</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="arguments-instance_method" class="legacy-anchor"></span>
+<div id="method-i-arguments" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-arguments" title="Link to this method">
+                    <span class="method-callseq">
+                      arguments(context:, _require_defined_arguments) &rarr; Hash[String, GraphQL::Schema::Argument]
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-arguments-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 131</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">context</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Query</span><span class="ruby-operator">::</span><span class="ruby-constant">NullContext</span>.<span class="ruby-identifier">instance</span>, <span class="ruby-identifier">_require_defined_arguments</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">own_arguments</span>.<span class="ruby-identifier">empty?</span>
+    <span class="ruby-identifier">own_arguments_that_apply</span> = {}
+    <span class="ruby-identifier">own_arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">name</span>, <span class="ruby-identifier">args_entry</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">if</span> (<span class="ruby-identifier">visible_defn</span> = <span class="ruby-constant">Warden</span>.<span class="ruby-identifier">visible_entry?</span>(<span class="ruby-value">:</span><span class="ruby-value">visible_argument?</span>, <span class="ruby-identifier">args_entry</span>, <span class="ruby-identifier">context</span>))
+        <span class="ruby-identifier">own_arguments_that_apply</span>[<span class="ruby-identifier">visible_defn</span>.<span class="ruby-identifier">graphql_name</span>] = <span class="ruby-identifier">visible_defn</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-comment"># might be nil if there are actually no arguments</span>
+  <span class="ruby-identifier">own_arguments_that_apply</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">own_arguments</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Hash&lt;String =&gt; GraphQL::Schema::Argument&gt;</code> — Arguments defined on this thing, keyed by name. Includes inherited definitions</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="arguments_statically_coercible?-instance_method" class="legacy-anchor"></span>
+<div id="method-i-arguments_statically_coercible-3F" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-arguments_statically_coercible-3F" title="Link to this method">
+                  <span class="method-name">arguments_statically_coercible?</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-arguments_statically_coercible-3F-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 376</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">arguments_statically_coercible?</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@arguments_statically_coercible</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@arguments_statically_coercible</span>.<span class="ruby-identifier">nil?</span>
+    <span class="ruby-ivar">@arguments_statically_coercible</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-ivar">@arguments_statically_coercible</span> = <span class="ruby-identifier">all_argument_definitions</span>.<span class="ruby-identifier">all?</span>(<span class="ruby-operator">&amp;</span><span class="ruby-value">:</span><span class="ruby-value">statically_coercible?</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="get_argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-get_argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-get_argument" title="Link to this method">
+                    <span class="method-callseq">
+                      get_argument(argument_name, context:) &rarr; GraphQL::Schema::Argument | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-get_argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 273</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">get_argument</span>(<span class="ruby-identifier">argument_name</span>, <span class="ruby-identifier">context</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Query</span><span class="ruby-operator">::</span><span class="ruby-constant">NullContext</span>.<span class="ruby-identifier">instance</span>)
+  <span class="ruby-identifier">warden</span> = <span class="ruby-constant">Warden</span>.<span class="ruby-identifier">from_context</span>(<span class="ruby-identifier">context</span>)
+  <span class="ruby-keyword">if</span> (<span class="ruby-identifier">arg_config</span> = <span class="ruby-identifier">own_arguments</span>[<span class="ruby-identifier">argument_name</span>]) <span class="ruby-operator">&amp;&amp;</span> ((<span class="ruby-identifier">context</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">types</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">context</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Visibility</span><span class="ruby-operator">::</span><span class="ruby-constant">Profile</span>)) <span class="ruby-operator">||</span> (<span class="ruby-identifier">visible_arg</span> = <span class="ruby-constant">Warden</span>.<span class="ruby-identifier">visible_entry?</span>(<span class="ruby-value">:</span><span class="ruby-value">visible_argument?</span>, <span class="ruby-identifier">arg_config</span>, <span class="ruby-identifier">context</span>, <span class="ruby-identifier">warden</span>)))
+    <span class="ruby-identifier">visible_arg</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">arg_config</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-ivar">@resolver_class</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@resolver_class</span>
+    <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">get_field_argument</span>(<span class="ruby-identifier">argument_name</span>, <span class="ruby-identifier">context</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>GraphQL::Schema::Argument, nil</code> — <a href="../Argument.html"><code>Argument</code></a> defined on this thing, fetched by name.</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="own_arguments-instance_method" class="legacy-anchor"></span>
+<div id="method-i-own_arguments" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-own_arguments" title="Link to this method">
+                  <span class="method-name">own_arguments</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-own_arguments-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 515</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">own_arguments</span>
+  <span class="ruby-ivar">@own_arguments</span> <span class="ruby-operator">||</span> <span class="ruby-constant">NO_ARGUMENTS</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="remove_argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-remove_argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-remove_argument" title="Link to this method">
+                  <span class="method-name">remove_argument</span>
+                  <span class="method-args">(arg_defn)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-remove_argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 110</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">remove_argument</span>(<span class="ruby-identifier">arg_defn</span>)
+  <span class="ruby-identifier">prev_defn</span> = <span class="ruby-ivar">@own_arguments</span>[<span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>]
+  <span class="ruby-keyword">case</span> <span class="ruby-identifier">prev_defn</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-keyword">nil</span>
+    <span class="ruby-comment"># done</span>
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">Array</span>
+    <span class="ruby-identifier">prev_defn</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">arg_defn</span>)
+  <span class="ruby-keyword">when</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Argument</span>
+    <span class="ruby-ivar">@own_arguments</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">raise</span> <span class="ruby-string">&quot;</span><span class="ruby-string">Invariant: unexpected `@own_arguments[</span><span class="ruby-string">#{</span><span class="ruby-identifier">arg_defn</span>.<span class="ruby-identifier">name</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">]`: </span><span class="ruby-string">#{</span><span class="ruby-identifier">prev_defn</span>.<span class="ruby-identifier">inspect</span><span class="ruby-string">}</span><span class="ruby-string">&quot;</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="validate_directive_argument-instance_method" class="legacy-anchor"></span>
+<div id="method-i-validate_directive_argument" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-validate_directive_argument" title="Link to this method">
+                  <span class="method-name">validate_directive_argument</span>
+                  <span class="method-args">(arg_defn, value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-validate_directive_argument-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/member/has_arguments.rb, line 361</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">validate_directive_argument</span>(<span class="ruby-identifier">arg_defn</span>, <span class="ruby-identifier">value</span>)
+  <span class="ruby-comment"># this is only implemented on directives.</span>
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Usually, this is validated statically by RequiredArgumentsArePresent, but not for directives. TODO apply static validations on schema definitions?</p>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+

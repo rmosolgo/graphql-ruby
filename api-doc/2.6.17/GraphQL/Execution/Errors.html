@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>class GraphQL::Execution::Errors - GraphQL Ruby 2.6.17 API Documentation</title>
+
+
+  <meta
+    name="keywords"
+    content="ruby,class,GraphQL::Execution::Errors"
+  >
+
+    <meta
+      name="description"
+      content="Documentation for the GraphQL::Execution::Errors class"
+    >
+
+
+
+
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="class GraphQL::Execution::Errors - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      property="og:description"
+      content="Documentation for GraphQL::Execution::Errors class - API reference and code examples"
+    >
+
+
+
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="class GraphQL::Execution::Errors - GraphQL Ruby 2.6.17 API Documentation">
+
+
+
+    <meta
+      name="twitter:description"
+      content="Documentation for GraphQL::Execution::Errors class - API reference and code examples"
+    >
+
+
+
+<script type="text/javascript">
+  var rdoc_rel_prefix = "../../";
+  var index_rel_prefix = "../../";
+</script>
+
+<script
+  src="../../js/theme-toggle.js?v=8.2.0"
+></script>
+
+<script
+  src="../../js/search_navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_data.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/navigation.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_ranker.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/search_controller.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/c_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/bash_highlighter.js?v=8.2.0"
+  defer
+></script>
+
+<script
+  src="../../js/aliki.js?v=8.2.0"
+  defer
+></script>
+
+<link
+  href="../../css/rdoc.css?v=8.2.0"
+  rel="stylesheet"
+>
+
+
+
+
+<!-- graphql-ruby: graphql highlighter -->
+<link rel="stylesheet" href="../../css/graphql_highlighter.css">
+<script src="../../js/graphql_highlighter.js" defer></script>
+<body role="document" class="class has-toc">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Chevron (right arrow) - used for expand/collapse -->
+  <symbol
+    id="icon-chevron"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </symbol>
+
+  <!-- File/Document - Pages section -->
+  <symbol
+    id="icon-file"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+    ></path>
+
+    <polyline points="14 2 14 8 20 8"></polyline>
+  </symbol>
+
+  <!-- Layers/Stack - Classes and Modules section -->
+  <symbol
+    id="icon-layers"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </symbol>
+
+  <!-- Curly braces with C - Class Methods section -->
+  <symbol
+    id="icon-class-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      C
+    </text>
+  </symbol>
+
+  <!-- Curly braces with I - Instance Methods section -->
+  <symbol
+    id="icon-instance-methods"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M6 3C3.5 3 2 4.5 2 7v3c0 1.5-1 2-1 2s1 .5 1 2v5c0 2.5 1.5 4 4 4"></path>
+    <path d="M18 3c2.5 0 4 1.5 4 4v3c0 1.5 1 2 1 2s-1 .5-1 2v5c0 2.5-1.5 4-4 4"></path>
+
+    <text
+      x="12"
+      y="17"
+      text-anchor="middle"
+      font-size="13"
+      font-weight="bold"
+      fill="currentColor"
+      stroke="none"
+    >
+      I
+    </text>
+  </symbol>
+
+  <!-- Double chevrons up - Ancestors section -->
+  <symbol
+    id="icon-ancestors"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="17 11 12 6 7 11"></polyline>
+    <polyline points="17 18 12 13 7 18"></polyline>
+  </symbol>
+
+  <!-- User with plus - Included Modules section -->
+  <symbol
+    id="icon-includes"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+
+    <line
+      x1="20"
+      y1="8"
+      x2="20"
+      y2="14"
+    ></line>
+
+    <line
+      x1="23"
+      y1="11"
+      x2="17"
+      y2="11"
+    ></line>
+  </symbol>
+
+  <!-- User with check - Extended Modules section -->
+  <symbol
+    id="icon-extends"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="8.5" cy="7" r="4"></circle>
+    <polyline points="17 11 19 13 23 9"></polyline>
+  </symbol>
+
+  <!-- List - Sections section -->
+  <symbol
+    id="icon-list"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <line
+      x1="8"
+      y1="6"
+      x2="21"
+      y2="6"
+    ></line>
+
+    <line
+      x1="8"
+      y1="12"
+      x2="21"
+      y2="12"
+    ></line>
+
+    <line
+      x1="8"
+      y1="18"
+      x2="21"
+      y2="18"
+    ></line>
+
+    <line
+      x1="3"
+      y1="6"
+      x2="3.01"
+      y2="6"
+    ></line>
+
+    <line
+      x1="3"
+      y1="12"
+      x2="3.01"
+      y2="12"
+    ></line>
+
+    <line
+      x1="3"
+      y1="18"
+      x2="3.01"
+      y2="18"
+    ></line>
+  </symbol>
+</svg>
+
+<header class="top-navbar">
+  <a href="../../index.html" class="navbar-brand">
+    GraphQL Ruby 2.6.17 API Documentation
+  </a>
+
+  <div class="navbar-search" data-search-container>
+    <button id="search-toggle" class="navbar-search-mobile" aria-label="Open search"
+            aria-controls="search-surface" aria-expanded="false" type="button">
+      <span aria-hidden="true">🔍</span>
+    </button>
+
+    <div class="search-backdrop" data-search-close></div>
+    <div id="search-surface" class="search-surface">
+      <form class="search-form" role="search" action="#" method="get" accept-charset="utf-8">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-field" role="combobox" aria-label="Search"
+               aria-autocomplete="list" aria-controls="search-results"
+               type="text" name="search" placeholder="Search (/) for a class, method..."
+               spellcheck="false" autocomplete="off"
+               title="Type to search, Up and Down to navigate, Enter to load">
+        <button type="button" class="search-close" aria-label="Close search" data-search-close>
+          <span aria-hidden="true">esc</span>
+        </button>
+      </form>
+
+      <div class="search-body">
+        <ul id="search-results" aria-label="Search Results"
+            aria-busy="false" aria-expanded="false"
+            aria-atomic="false" class="initially-hidden search-results"></ul>
+        <div class="search-empty">
+          <p>No recent searches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme toggle button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" type="button">
+    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+  </button>
+</header>
+
+<div id="sidebar-navigation-toggle" role="button" tabindex="0" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar-navigation">
+  <span aria-hidden="true">&#9776;</span>
+</div>
+
+
+<nav id="sidebar-navigation" role="navigation" hidden>
+  
+
+
+
+
+
+  
+
+  
+<div id="parent-class-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-ancestors"></use></svg>
+      </span>
+      <span class="nav-section-title">Ancestors</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+    <ul><li>Object</li></ul>
+  </details>
+</div>
+
+
+  
+
+  
+
+  
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li ><a href="#method-c-find_handler_for">find_handler_for</a></li>
+
+        <li ><a href="#method-c-register_rescue_from">register_rescue_from</a></li>
+
+      </ul>
+    </details>
+  </div>
+
+
+
+
+  <div id="classindex-section" class="nav-section">
+  <details class="nav-section-collapsible" open>
+    <summary class="nav-section-header">
+      <span class="nav-section-icon">
+        <svg><use href="#icon-layers"></use></svg>
+      </span>
+      <span class="nav-section-title">Classes and Modules</span>
+      <span class="nav-section-chevron">
+        <svg><use href="#icon-chevron"></use></svg>
+      </span>
+    </summary>
+
+    <ul id="namespace-navigation" class="link-list nav-list"></ul>
+  </details>
+</div>
+
+</nav>
+
+<main role="main" aria-labelledby="class-graphql-execution-errors">
+  
+  
+    <ol role="navigation" aria-label="Breadcrumb navigation" class="breadcrumb">
+      
+      <li>
+        
+        <a href="../../GraphQL.html">GraphQL</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <a href="../../GraphQL/Execution.html">Execution</a><span class="separator">::</span>
+        
+      </li>
+      
+      <li>
+        
+        <span>Errors</span>
+        
+      </li>
+      
+    </ol>
+  
+
+
+  <span id="class-GraphQL::Execution::Errors" class="legacy-anchor"></span>
+
+  <h1 id="class-graphql-execution-errors" class="anchor-link class page-title">
+    <span class="page-title-kind">class</span>
+    <span class="page-title-name">GraphQL::Execution::Errors</span>
+  </h1>
+
+  <section class="description">
+    
+  </section>
+
+
+
+  <span id="5Buntitled-5D" class="legacy-anchor"></span>
+
+  <section class="documentation-section anchor-link">
+
+
+
+
+
+
+
+
+
+
+
+
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="find_handler_for-class_method" class="legacy-anchor"></span>
+<div id="method-c-find_handler_for" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-find_handler_for" title="Link to this method">
+                    <span class="method-callseq">
+                      find_handler_for(schema, error_class) &rarr; Proc | nil
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+            <pre class="method-type-signature"><code>(singleton(GraphQL::Schema) schema, singleton(Exception) error_class) &rarr; handler_entry?</code></pre>
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-find_handler_for-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/errors.rb, line 79</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">find_handler_for</span>(<span class="ruby-identifier">schema</span>, <span class="ruby-identifier">error_class</span>)
+  <span class="ruby-identifier">handlers</span> = <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">error_handlers</span>[<span class="ruby-value">:</span><span class="ruby-value">subclass_handlers</span>]
+  <span class="ruby-identifier">handler</span> = <span class="ruby-keyword">nil</span> <span class="ruby-comment">#: handler_entry?</span>
+  <span class="ruby-keyword">while</span> (<span class="ruby-identifier">handlers</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-identifier">_err_class</span>, <span class="ruby-identifier">next_handler</span> = <span class="ruby-identifier">handlers</span>.<span class="ruby-identifier">find</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">err_class</span>, <span class="ruby-identifier">handler</span><span class="ruby-operator">|</span> <span class="ruby-identifier">error_class</span> <span class="ruby-operator">&lt;=</span> <span class="ruby-identifier">err_class</span> }
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">next_handler</span>
+      <span class="ruby-identifier">handlers</span> = <span class="ruby-identifier">next_handler</span>[<span class="ruby-value">:</span><span class="ruby-value">subclass_handlers</span>]
+      <span class="ruby-identifier">handler</span> = <span class="ruby-identifier">next_handler</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-comment"># Don&#39;t reassign `handler` --</span>
+      <span class="ruby-comment"># let the previous assignment carry over outside this block.</span>
+      <span class="ruby-keyword">break</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># check for a handler from a parent class:</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">superclass</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">error_handlers</span>)
+    <span class="ruby-identifier">parent_handler</span> = <span class="ruby-identifier">find_handler_for</span>(
+      <span class="ruby-identifier">schema</span>.<span class="ruby-identifier">superclass</span>, <span class="ruby-comment">#: as singleton(GraphQL::Schema)</span>
+      <span class="ruby-identifier">error_class</span>,
+    )
+  <span class="ruby-keyword">end</span>
+
+  <span class="ruby-comment"># If the inherited handler is more specific than the one defined here,</span>
+  <span class="ruby-comment"># use it.</span>
+  <span class="ruby-comment"># If it&#39;s a tie (or there is no parent handler), use the one defined here.</span>
+  <span class="ruby-comment"># If there&#39;s an inherited one, but not one defined here, use the inherited one.</span>
+  <span class="ruby-comment"># Otherwise, there&#39;s no handler for this error, return `nil`.</span>
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">parent_handler</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">handler</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">parent_handler</span>[<span class="ruby-value">:</span><span class="ruby-value">class</span>] <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">handler</span>[<span class="ruby-value">:</span><span class="ruby-value">class</span>]
+    <span class="ruby-identifier">parent_handler</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">handler</span>
+    <span class="ruby-identifier">handler</span>
+  <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">parent_handler</span>
+    <span class="ruby-identifier">parent_handler</span>
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-keyword">nil</span>
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Proc, nil</code> — The handler for <code>error_class</code>, if one was registered on this schema or inherited</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="register_rescue_from-class_method" class="legacy-anchor"></span>
+<div id="method-c-register_rescue_from" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-c-register_rescue_from" title="Link to this method">
+                    <span class="method-callseq">
+                      register_rescue_from(Class[Exception] error_class, Hash error_handlers, Proc error_handler) &rarr; void
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+            <pre class="method-type-signature"><code>(singleton(Exception) error_class, Hash[singleton(Exception), handler_entry] error_handlers, Proc error_handler) &rarr; void</code></pre>
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-register_rescue_from-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/errors.rb, line 29</span>
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">register_rescue_from</span>(<span class="ruby-identifier">error_class</span>, <span class="ruby-identifier">error_handlers</span>, <span class="ruby-identifier">error_handler</span>)
+  <span class="ruby-identifier">subclasses_handlers</span> = {} <span class="ruby-comment">#: Hash[singleton(Exception), handler_entry]</span>
+  <span class="ruby-identifier">this_level_subclasses</span> = [] <span class="ruby-comment">#: Array[singleton(Exception)]</span>
+  <span class="ruby-comment"># During this traversal, do two things:</span>
+  <span class="ruby-comment"># - Identify any already-registered subclasses of this error class</span>
+  <span class="ruby-comment">#   and gather them up to be inserted _under_ this class</span>
+  <span class="ruby-comment"># - Find the point in the index where this handler should be inserted</span>
+  <span class="ruby-comment">#   (That is, _under_ any superclasses, or at top-level, if there are no superclasses registered)</span>
+  <span class="ruby-keyword">while</span> (<span class="ruby-identifier">error_handlers</span>) <span class="ruby-keyword">do</span>
+    <span class="ruby-identifier">this_level_subclasses</span>.<span class="ruby-identifier">clear</span>
+    <span class="ruby-comment"># First, identify already-loaded handlers that belong</span>
+    <span class="ruby-comment"># _under_ this one. (That is, they&#39;re handlers</span>
+    <span class="ruby-comment"># for subclasses of `error_class`.)</span>
+    <span class="ruby-identifier">error_handlers</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">err_class</span>, <span class="ruby-identifier">handler</span><span class="ruby-operator">|</span>
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">err_class</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">error_class</span>
+        <span class="ruby-identifier">subclasses_handlers</span>[<span class="ruby-identifier">err_class</span>] = <span class="ruby-identifier">handler</span>
+        <span class="ruby-identifier">this_level_subclasses</span> <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">err_class</span>
+      <span class="ruby-keyword">end</span>
+    <span class="ruby-keyword">end</span>
+    <span class="ruby-comment"># Any handlers that we&#39;ll be moving, delete them from this point in the index</span>
+    <span class="ruby-identifier">this_level_subclasses</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">err_class</span><span class="ruby-operator">|</span>
+      <span class="ruby-identifier">error_handlers</span>.<span class="ruby-identifier">delete</span>(<span class="ruby-identifier">err_class</span>)
+    <span class="ruby-keyword">end</span>
+
+    <span class="ruby-comment"># See if any keys in this hash are superclasses of this new class:</span>
+    <span class="ruby-identifier">next_index_point</span> = <span class="ruby-identifier">error_handlers</span>.<span class="ruby-identifier">find</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">err_class</span>, <span class="ruby-identifier">handler</span><span class="ruby-operator">|</span> <span class="ruby-identifier">error_class</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">err_class</span> }
+    <span class="ruby-keyword">if</span> <span class="ruby-identifier">next_index_point</span>
+      <span class="ruby-identifier">error_handlers</span> = <span class="ruby-identifier">next_index_point</span>[<span class="ruby-value">1</span>][<span class="ruby-value">:</span><span class="ruby-value">subclass_handlers</span>] <span class="ruby-comment">#: as Hash[singleton(Exception), handler_entry]</span>
+    <span class="ruby-keyword">else</span>
+      <span class="ruby-comment"># this new handler doesn&#39;t belong to any sub-handlers,</span>
+      <span class="ruby-comment"># so insert it in the current set of `handlers`</span>
+      <span class="ruby-keyword">break</span>
+    <span class="ruby-keyword">end</span>
+  <span class="ruby-keyword">end</span>
+  <span class="ruby-comment"># Having found the point at which to insert this handler,</span>
+  <span class="ruby-comment"># register it and merge any subclass handlers back in at this point.</span>
+  <span class="ruby-comment"># `error_handlers` has a default proc, so this is never `nil`:</span>
+  <span class="ruby-identifier">this_class_handlers</span> = <span class="ruby-identifier">error_handlers</span>[<span class="ruby-identifier">error_class</span>] <span class="ruby-comment">#: as !nil</span>
+  <span class="ruby-identifier">this_class_handlers</span>[<span class="ruby-value">:</span><span class="ruby-value">handler</span>] = <span class="ruby-identifier">error_handler</span>
+  <span class="ruby-identifier">this_class_handlers</span>[<span class="ruby-value">:</span><span class="ruby-value">subclass_handlers</span>].<span class="ruby-identifier">merge!</span>(<span class="ruby-identifier">subclasses_handlers</span>)
+  <span class="ruby-keyword">nil</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p>Register this handler, updating the internal handler index to maintain least-to-most specific.</p>
+
+<p><strong>Parameters</strong></p>
+<ul><li>
+<p><code>error_class</code> (<code>Class&lt;Exception&gt;</code>)</p>
+</li><li>
+<p><code>error_handlers</code> (<code>Hash</code>)</p>
+</li><li>
+<p><code>error_handler</code> (<code>Proc</code>)</p>
+</li></ul>
+
+<p><strong>Returns</strong></p>
+<ul><li>
+<p><code>void</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+  </section>
+
+</main>
+
+<aside id="table-of-contents" class="table-of-contents" role="complementary" aria-label="Table of Contents">
+  <div class="toc-sticky">
+    <h3 class="toc-heading">On This Page</h3>
+    <nav class="toc-nav" id="toc-nav" aria-label="Page sections">
+      <!-- Generated by JavaScript based on page headings -->
+    </nav>
+  </div>
+</aside>
+
+
+<footer class="site-footer">
+  
+
+  <div class="footer-bottom">
+    <p>
+      Generated by <a href="https://ruby.github.io/rdoc/">RDoc 8.2.0</a>
+      using the Aliki theme by <a href="http://st0012.dev">Stan Lo</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+
