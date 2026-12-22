@@ -240,6 +240,11 @@ GRAPHQL
     🂢"""').first.to_s
         end
 
+        it "trims block strings with CR LF line endings and tab indentation" do
+          assert_equal "Hello\nWorld", subject.tokenize(%Q{"""\r\n  Hello\r\n  World\r\n"""}).first.to_s
+          assert_equal "Hello\nWorld", subject.tokenize(%Q{"""\n\tHello\n\tWorld\n"""}).first.to_s
+        end
+
         it "doesn't accept unicode outside strings or comments" do
           assert_equal :UNKNOWN_CHAR, subject.tokenize('😘 ').first.name
         end
