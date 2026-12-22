@@ -569,6 +569,76 @@ describe "Next Execution" do
     end
   end
 
+  describe "when a non-null field errors after a lazy non-null sibling" do
+    class NextLazySiblingErrorSchema < GraphQL::Schema
+      class Lazy
+        def initialize(&block)
+          @block = block
+        end
+
+        def value
+          @block.call
+        end
+      end
+
+      class Thing
+        def lazy_name
+          Lazy.new { "lazy" }
+        end
+
+        def boom
+          raise GraphQL::ExecutionError, "boom failed"
+        end
+
+        def nested
+          self
+        end
+      end
+
+      class NestedType < GraphQL::Schema::Object
+        field :boom, String, null: false
+      end
+
+      class ThingType < GraphQL::Schema::Object
+        field :lazy_name, String, null: false
+        field :boom, String, null: false
+        field :nested, NestedType, null: false
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :thing, ThingType
+      end
+
+      Root = Struct.new(:thing)
+
+      query(Query)
+      lazy_resolve(Lazy, :value)
+      use GraphQL::Execution::Next
+    end
+
+    def assert_reports_error_and_nulls_thing(query_str, error_path:, column:)
+      root = NextLazySiblingErrorSchema::Root.new(NextLazySiblingErrorSchema::Thing.new)
+      expected_result = {
+        "errors" => [{ "message" => "boom failed", "locations" => [{ "line" => 1, "column" => column }], "path" => error_path }],
+        "data" => { "thing" => nil },
+      }
+      assert_equal expected_result, NextLazySiblingErrorSchema.execute(query_str, root_value: root).to_h
+      assert_equal expected_result, NextLazySiblingErrorSchema.execute_next(query_str, root_value: root).to_h
+    end
+
+    it "reports the error" do
+      assert_reports_error_and_nulls_thing("{ thing { lazyName boom } }", error_path: ["thing", "boom"], column: 20)
+    end
+
+    it "reports an error nested under a later sibling" do
+      assert_reports_error_and_nulls_thing("{ thing { lazyName nested { boom } } }", error_path: ["thing", "nested", "boom"], column: 29)
+    end
+
+    it "reports an error in a later fragment" do
+      assert_reports_error_and_nulls_thing("{ thing { ... on Thing { lazyName } ...F } } fragment F on Thing { boom }", error_path: ["thing", "boom"], column: 68)
+    end
+  end
+
   it "doesn't use the query trace return value as the result" do
     trace_class = Class.new(GraphQL::Tracing::Trace) do
       def execute_query(query:)
@@ -579,6 +649,53 @@ describe "Next Execution" do
 
     result = run_next("{ __typename }", context: { trace: trace_class.new })
     assert_equal({ "data" => { "__typename" => "Query" } }, result.to_h)
+  end
+
+  class NextPathlessErrorSchema < GraphQL::Schema
+    class Query < GraphQL::Schema::Object
+      field :greeting, String, resolve_static: true
+
+      def self.greeting(context)
+        context.add_error(GraphQL::ExecutionError.new("added"))
+        "hello"
+      end
+
+      def greeting
+        self.class.greeting(context)
+      end
+
+      field :legacy_greeting, String, resolve_legacy_instance_method: true
+
+      def legacy_greeting
+        context.add_error(GraphQL::ExecutionError.new("added"))
+        "hello"
+      end
+    end
+
+    query(Query)
+    use GraphQL::Execution::Next
+  end
+
+  it "returns errors without a path that were added to the context" do
+    legacy_result = NextPathlessErrorSchema.execute("{ greeting }").to_h
+    next_result = NextPathlessErrorSchema.execute_next("{ greeting }").to_h
+
+    expected_result = {
+      "errors" => [{ "message" => "added" }],
+      "data" => { "greeting" => "hello" },
+    }
+    assert_equal expected_result, legacy_result
+    assert_equal expected_result, next_result
+
+    legacy_result = NextPathlessErrorSchema.execute("{ legacyGreeting }").to_h
+    next_result = NextPathlessErrorSchema.execute_next("{ legacyGreeting }").to_h
+
+    expected_result = {
+      "errors" => [{ "message" => "added" }],
+      "data" => { "legacyGreeting" => "hello" },
+    }
+    assert_equal expected_result, legacy_result
+    assert_equal expected_result, next_result
   end
 
   class NextEnumerableListSchema < GraphQL::Schema
@@ -606,6 +723,58 @@ describe "Next Execution" do
   it "runs lists of non-Array enumerables" do
     result = NextEnumerableListSchema.execute_next("{ itemSet { n } intSet }")
     assert_equal({ "data" => { "itemSet" => [{ "n" => 1 }, { "n" => 2 }], "intSet" => [3, 4] } }, result.to_h)
+  end
+
+  class NextListFieldErrorSchema < GraphQL::Schema
+    class Thing < GraphQL::Schema::Object
+      field :name, String, hash_key: :name
+    end
+
+    class UnauthorizedField < GraphQL::Schema::Field
+      def authorized?(_obj, _args, _ctx)
+        false
+      end
+    end
+
+    class Query < GraphQL::Schema::Object
+      field :broken_list, [String], resolve_static: true
+      field :broken_things, [Thing], resolve_static: true
+      field :fine, String, resolve_static: true
+
+      field_class UnauthorizedField
+      field :unauthorized_list, [String], resolve_static: true
+
+      def self.broken_list(_ctx)
+        raise GraphQL::ExecutionError, "broken_list failed"
+      end
+
+      def self.broken_things(_ctx)
+        raise GraphQL::ExecutionError, "broken_things failed"
+      end
+
+      def self.unauthorized_list(_ctx)
+        ["unreachable"]
+      end
+
+      def self.fine(_ctx)
+        "ok"
+      end
+    end
+
+    def self.unauthorized_field(err)
+      raise GraphQL::ExecutionError, "#{err.field.graphql_name} is unauthorized"
+    end
+
+    query(Query)
+    use GraphQL::Execution::Next
+  end
+
+  it "only nulls a list field that returns an error, not its siblings" do
+    query_str = "{ brokenList other: brokenList brokenThings { name } unauthorizedList fine }"
+    result = NextListFieldErrorSchema.execute_next(query_str).to_h
+
+    assert_equal({ "brokenList" => nil, "other" => nil, "brokenThings" => nil, "unauthorizedList" => nil, "fine" => "ok" }, result["data"])
+    assert_equal [["brokenList"], ["other"], ["brokenThings"], ["unauthorizedList"]], result["errors"].map { |e| e["path"] }
   end
 
   if testing_rails?

@@ -41,6 +41,68 @@ describe GraphQL::Language::Parser do
     end
   end
 
+  describe "type extensions" do
+    it "rejects extensions that don't add anything to the type" do
+      empty_extensions = [
+        "extend scalar Foo",
+        "extend union Foo",
+        "extend enum Foo",
+        "extend enum Foo {}",
+        "extend input Foo",
+        "extend input Foo {}",
+        "extend schema",
+        "extend schema {}",
+      ]
+
+      # The C parser's grammar still accepts empty object and interface extensions.
+      unless USING_C_PARSER
+        empty_extensions += [
+          "extend type Foo",
+          "extend type Foo {}",
+          "extend type Foo implements",
+          "extend interface Foo",
+          "extend interface Foo {}",
+          "extend interface Foo implements",
+        ]
+      end
+
+      # Also when another definition follows:
+      empty_extensions += empty_extensions.map { |extension| "#{extension} type Query { f: Int }" }
+
+      empty_extensions.each do |query_string|
+        error = assert_raises(GraphQL::ParseError, query_string) { subject.parse(query_string) }
+        if !USING_C_PARSER
+          assert_includes error.message, "Expected at least one"
+        end
+      end
+    end
+
+    it "accepts extensions that add something to the type" do
+      [
+        "extend scalar Foo @a",
+        "extend type Foo implements Bar",
+        "extend type Foo @a",
+        "extend type Foo { f: Int }",
+        "extend type Foo implements Bar @a { f: Int }",
+        "extend interface Foo implements Bar",
+        "extend interface Foo @a",
+        "extend interface Foo { f: Int }",
+        "extend union Foo @a",
+        "extend union Foo = A | B",
+        "extend union Foo @a = A | B",
+        "extend enum Foo @a",
+        "extend enum Foo { A }",
+        "extend input Foo @a",
+        "extend input Foo { a: Int }",
+        "extend schema @a",
+        "extend schema { query: Q }",
+        "extend schema @a { query: Q }",
+      ].each do |query_string|
+        assert_instance_of GraphQL::Language::Nodes::Document, subject.parse(query_string), query_string
+      end
+    end
+  end
+
   it "parses a document after a CR-terminated comment" do
     document = subject.parse("# c\r{ a }")
 
@@ -638,6 +700,17 @@ createRecord(data: {
       assert_equal "thing", thing_defn.name
       assert_equal true, thing_defn.repeatable
       assert_equal "thing description", thing_defn.description
+    end
+
+    it "is parsed for schema definitions" do
+      document = subject.parse <<-GRAPHQL
+      "schema description"
+      schema { query: Query }
+      GRAPHQL
+
+      schema_defn = document.definitions[0]
+      assert_equal "Query", schema_defn.query
+      assert_equal "schema description", schema_defn.description
     end
   end
 

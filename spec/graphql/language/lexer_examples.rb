@@ -169,7 +169,7 @@ module LexerExamples
           let(:query_string) { %|{ a(b: """\nc\n \\""" d\n""" """""e""""")}|}
 
           it "tokenizes them" do
-            assert_equal "c\n \\\"\"\" d", tokens[5].value
+            assert_equal "c\n \"\"\" d", tokens[5].value
             assert_equal "\"\"e\"\"", tokens[6].value
           end
 
@@ -240,6 +240,11 @@ GRAPHQL
     🂢"""').first.to_s
         end
 
+        it "trims block strings with CR LF line endings and tab indentation" do
+          assert_equal "Hello\nWorld", subject.tokenize(%Q{"""\r\n  Hello\r\n  World\r\n"""}).first.to_s
+          assert_equal "Hello\nWorld", subject.tokenize(%Q{"""\n\tHello\n\tWorld\n"""}).first.to_s
+        end
+
         it "doesn't accept unicode outside strings or comments" do
           assert_equal :UNKNOWN_CHAR, subject.tokenize('😘 ').first.name
         end
@@ -284,6 +289,12 @@ GRAPHQL
           assert_bad_unicode(text2, 'Bad unicode escape in "\\xED\\xB0\\x80\\xED\\xBC\\xAC"')
         end
 
+        it "rejects unicode escapes outside the valid range" do
+          assert_bad_unicode('"\\u{FFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFF}"')
+          assert_bad_unicode('"\\u{FFFFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFFFF}"')
+          assert_bad_unicode('"\\u{FFFFFFFF}\\uDC00"', 'Bad unicode escape in "\\\\u{FFFFFFFF}\\\\uDC00"')
+        end
+
         it "counts string position properly" do
           tokens = subject.tokenize('{ a(b: "c")}')
           str_token = tokens[5]
@@ -306,7 +317,7 @@ string with \\"""
           tokens = subject.tokenize doc
           token = tokens.first
           assert_equal :STRING, token.name
-          assert_equal 'string with \"""', token.value
+          assert_equal 'string with """', token.value
         end
 
         it "counts block string line properly" do

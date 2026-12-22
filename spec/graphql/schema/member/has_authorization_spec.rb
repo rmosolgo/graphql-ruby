@@ -161,5 +161,41 @@ describe 'Has Authorization' do
         assert_equal true, Class.new(Class.new(test_obj)).authorizes?({})
       end
     end
+
+    describe "connection and edge types" do
+      it "is false for the built-in authorized? methods, which always return true" do
+        assert_equal false, GraphQL::Types::Relay::BaseEdge.authorizes?({})
+        assert_equal false, GraphQL::Types::Relay::BaseConnection.authorizes?({})
+        assert_equal false, Class.new(GraphQL::Types::Relay::BaseEdge).authorizes?({})
+        assert_equal false, Class.new(GraphQL::Types::Relay::BaseConnection).authorizes?({})
+        assert_equal false, HasAuthorization::UnauthorizedObject.edge_type.authorizes?({})
+        assert_equal false, HasAuthorization::UnauthorizedObject.connection_type.authorizes?({})
+        # The node type's `authorized?` is called for the node, not for its edge or connection:
+        authorized_obj = Class.new(GraphQL::Schema::Object) do
+          graphql_name "AuthorizedNode"
+          extend HasAuthorization::DefinesAuthorized
+        end
+        assert_equal true, authorized_obj.authorizes?({})
+        assert_equal false, authorized_obj.edge_type.authorizes?({})
+        assert_equal false, authorized_obj.connection_type.authorizes?({})
+      end
+
+      it "is true when a class overrides authorized?" do
+        [GraphQL::Types::Relay::BaseEdge, GraphQL::Types::Relay::BaseConnection].each do |base_class|
+          direct = Class.new(base_class) do
+            def self.authorized?(obj, ctx)
+              false
+            end
+          end
+          assert_equal true, direct.authorizes?({})
+          assert_equal true, Class.new(direct).authorizes?({})
+
+          indirect = Class.new(base_class) do
+            extend HasAuthorization::DefinesAuthorized
+          end
+          assert_equal true, indirect.authorizes?({})
+        end
+      end
+    end
   end
 end

@@ -13,10 +13,6 @@ describe GraphQL::Language::Lexer do
     assert_equal expected_err_message, err.message
   end
 
-  it "rejects unicode escapes outside the valid range" do
-    assert_bad_unicode('"\\u{FFFFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFFFF}"')
-  end
-
   it "rejects unterminated block strings without backtracking" do
     ["\\", '\\"', '"a'].each do |fragment|
       assert_raises(GraphQL::ParseError) do

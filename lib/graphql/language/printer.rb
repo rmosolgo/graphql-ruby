@@ -240,11 +240,19 @@ module GraphQL
           (schema.mutation.nil? || schema.mutation == 'Mutation') &&
           (schema.subscription.nil? || schema.subscription == 'Subscription')
 
-        if has_conventional_names && schema.directives.empty?
+        description = extension ? nil : schema.description
+        if has_conventional_names && schema.directives.empty? && description.nil?
           return
         end
 
-        extension ? print_string("extend schema") : print_string("schema")
+        print_root_types = !has_conventional_names || !description.nil?
+
+        if extension
+          print_string("extend schema")
+        else
+          print_description(schema)
+          print_string("schema")
+        end
 
         if !schema.directives.empty?
           schema.directives.each do |dir|
@@ -252,12 +260,12 @@ module GraphQL
             print_node(dir)
           end
 
-          if !has_conventional_names
+          if print_root_types
             print_string("\n")
           end
         end
 
-        if !has_conventional_names
+        if print_root_types
           if schema.directives.empty?
             print_string(" ")
           end
@@ -281,7 +289,9 @@ module GraphQL
         extension ? print_string("extend ") : print_description_and_comment(object_type)
         print_string("type ")
         print_string(object_type.name)
-        print_implements(object_type) unless object_type.interfaces.empty?
+        # `interfaces:` is optional when nodes are built by hand, so it may be `nil`:
+        interfaces = object_type.interfaces
+        print_implements(object_type) if interfaces && !interfaces.empty?
         print_directives(object_type.directives)
         print_field_definitions(object_type.fields)
       end
@@ -358,10 +368,12 @@ module GraphQL
         print_string("union ")
         print_string(union_type.name)
         print_directives(union_type.directives)
-        if !union_type.types.empty?
+        # `types:` is optional when nodes are built by hand, so it may be `nil`:
+        types = union_type.types
+        if types && !types.empty?
           print_string(" = ")
           i = 0
-          union_type.types.each do |t|
+          types.each do |t|
             if i > 0
               print_string(" | ")
             end
@@ -562,6 +574,10 @@ module GraphQL
           print_input_object_type_definition(node, extension: true)
         when Nodes::DirectiveDefinition
           print_directive_definition(node)
+        when Float::INFINITY
+          print_string("1e1000")
+        when -Float::INFINITY
+          print_string("-1e1000")
         when FalseClass, Float, Integer, NilClass, String, TrueClass, Symbol
           print_string(GraphQL::Language.serialize(node))
         when Array

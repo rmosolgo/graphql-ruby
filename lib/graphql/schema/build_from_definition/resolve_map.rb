@@ -14,6 +14,8 @@ module GraphQL
       #
       # Interface/union resolution can be provided as a `resolve_type:` key.
       #
+      # Each entry in a type's hash must respond to `call`; anything else is rejected when the map is created.
+      #
       class ResolveMap # :nodoc:
         module NullScalarCoerce
           def self.call(val, _ctx)
@@ -43,6 +45,11 @@ module GraphQL
             case fields
             when Hash
               fields.each do |field_name, resolve_fn|
+                # Check this here, when the schema is built, instead of getting a `NoMethodError`
+                # from `#call`, `#coerce_input` or `#coerce_result` when a query happens to use this entry.
+                if !resolve_fn.respond_to?(:call)
+                  raise ArgumentError, "Unexpected resolve hash value for #{type_name_s}.#{field_name}: #{resolve_fn.inspect} (#{resolve_fn.class}). Each entry in `default_resolve` must respond to `call`."
+                end
                 @resolve_hash[type_name_s][field_name.to_s] = resolve_fn
               end
             when Proc

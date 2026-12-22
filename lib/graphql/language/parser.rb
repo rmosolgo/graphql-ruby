@@ -216,6 +216,9 @@ module GraphQL
             advance_token
             name = parse_name
             directives = parse_directives
+            if directives.empty?
+              raise_parse_error("Expected at least one directive for scalar type extension")
+            end
             ScalarTypeExtension.new(pos: loc, name: name, directives: directives, filename: @filename, source: self)
           when :TYPE
             advance_token
@@ -223,6 +226,9 @@ module GraphQL
             implements_interfaces = parse_implements
             directives = parse_directives
             field_defns = at?(:LCURLY) ? parse_field_definitions : EMPTY_ARRAY
+            if implements_interfaces.empty? && directives.empty? && field_defns.empty?
+              raise_parse_error("Expected at least one interface, directive, or field for object type extension")
+            end
 
             ObjectTypeExtension.new(pos: loc, name: name, interfaces: implements_interfaces, directives: directives, fields: field_defns, filename: @filename, source: self)
           when :INTERFACE
@@ -231,24 +237,36 @@ module GraphQL
             directives = parse_directives
             interfaces = parse_implements
             fields_definition = at?(:LCURLY) ? parse_field_definitions : EMPTY_ARRAY
+            if directives.empty? && interfaces.empty? && fields_definition.empty?
+              raise_parse_error("Expected at least one interface, directive, or field for interface type extension")
+            end
             InterfaceTypeExtension.new(pos: loc, name: name, directives: directives, fields: fields_definition, interfaces: interfaces, filename: @filename, source: self)
           when :UNION
             advance_token
             name = parse_name
             directives = parse_directives
             union_member_types = parse_union_members
+            if directives.empty? && union_member_types.empty?
+              raise_parse_error("Expected at least one directive or member type for union type extension")
+            end
             UnionTypeExtension.new(pos: loc, name: name, directives: directives, types: union_member_types, filename: @filename, source: self)
           when :ENUM
             advance_token
             name = parse_name
             directives = parse_directives
             enum_values_definition = parse_enum_value_definitions
+            if directives.empty? && enum_values_definition.empty?
+              raise_parse_error("Expected at least one directive or value for enum type extension")
+            end
             Nodes::EnumTypeExtension.new(pos: loc, name: name, directives: directives, values: enum_values_definition, filename: @filename, source: self)
           when :INPUT
             advance_token
             name = parse_name
             directives = parse_directives
             input_fields_definition = parse_input_object_field_definitions
+            if directives.empty? && input_fields_definition.empty?
+              raise_parse_error("Expected at least one directive or field for input object type extension")
+            end
             InputObjectTypeExtension.new(pos: loc, name: name, directives: directives, fields: input_fields_definition, filename: @filename, source: self)
           when :SCHEMA
             advance_token
@@ -274,6 +292,9 @@ module GraphQL
                 end
               end
               expect_token :RCURLY
+            end
+            if directives.empty? && query.nil? && mutation.nil? && subscription.nil?
+              raise_parse_error("Expected at least one directive or root operation type for schema extension")
             end
             SchemaExtension.new(
               subscription: subscription,
@@ -315,7 +336,7 @@ module GraphQL
               end
             end
             expect_token :RCURLY
-            SchemaDefinition.new(pos: loc, definition_pos: defn_loc, query: query, mutation: mutation, subscription: subscription, directives: directives, filename: @filename, source: self)
+            SchemaDefinition.new(pos: loc, definition_pos: defn_loc, description: desc, query: query, mutation: mutation, subscription: subscription, directives: directives, filename: @filename, source: self)
           when :DIRECTIVE
             advance_token
             expect_token :DIR_SIGN

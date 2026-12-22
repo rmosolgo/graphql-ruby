@@ -8,6 +8,11 @@ describe GraphQL::StaticValidation::OneOfInputObjectsAreValid do
     GraphQL::Schema.from_definition(%|
       type Query {
         oneOfArgField(oneOfArg: OneOfArgInput): String
+        wrappedOneOfArgField(wrapper: WrapperInput): String
+      }
+
+      input WrapperInput {
+        oneOf: OneOfArgInput
       }
 
       input OneOfArgInput @oneOf {
@@ -159,6 +164,43 @@ describe GraphQL::StaticValidation::OneOfInputObjectsAreValid do
       ]
 
       assert_equal expected, errors
+    end
+  end
+
+  describe "with exactly one null field in a variable default value" do
+    let(:query_string) {%|
+      query ($oneOf: OneOfArgInput = { stringField: null }) {
+        oneOfArgField(oneOfArg: $oneOf)
+      }
+    |}
+
+    it "finds errors" do
+      expected = [
+        {
+          "message" => "Argument 'OneOfArgInput.stringField' must be non-null.",
+          "locations" => [{ "line" => 2, "column" => 14 }],
+          "path" => ["query"],
+          "extensions" => {
+            "code" => "defaultValueInvalidType",
+            "variableName" => "oneOf",
+            "typeName" => "OneOfArgInput"
+          }
+        }
+      ]
+
+      assert_equal expected, errors
+    end
+  end
+
+  describe "with exactly one null field nested in a variable default value" do
+    let(:query_string) {%|
+      query ($wrapper: WrapperInput = { oneOf: { stringField: null } }) {
+        wrappedOneOfArgField(wrapper: $wrapper)
+      }
+    |}
+
+    it "finds errors" do
+      assert_equal ["Argument 'OneOfArgInput.stringField' must be non-null."], errors.map { |e| e["message"] }
     end
   end
 end

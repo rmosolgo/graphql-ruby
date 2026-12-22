@@ -43,6 +43,7 @@ module GraphQL
 
       def context=(new_ctx)
         @context = new_ctx
+        @schema_cursor_encoder = nil
         if @was_authorized_by_scope_items.nil?
           @was_authorized_by_scope_items = detect_was_authorized_by_scope_items
         end
@@ -372,11 +373,17 @@ module GraphQL
       end
 
       def decode(cursor)
-        context.schema.cursor_encoder.decode(cursor, nonce: true)
+        schema_cursor_encoder.decode(cursor, nonce: true)
       end
 
       def encode(cursor)
-        context.schema.cursor_encoder.encode(cursor, nonce: true)
+        schema_cursor_encoder.encode(cursor, nonce: true)
+      end
+
+      # `Schema.cursor_encoder` searches the schema's superclasses,
+      # so look it up once for this connection instead of once for each cursor.
+      def schema_cursor_encoder
+        @schema_cursor_encoder ||= context.schema.cursor_encoder
       end
 
       # A wrapper around paginated items. It includes a [cursor](rdoc-ref:#cursor) for pagination

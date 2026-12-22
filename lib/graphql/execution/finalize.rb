@@ -25,6 +25,8 @@ module GraphQL
         end
 
         query.context.errors.each do |err|
+          # Errors added with `context.add_error` have no path; they're reported at the top level, not placed in the result
+          next if err.path.nil?
           err_path = err.path - @current_exec_path
           key = err_path.pop
           targets = [data]
@@ -111,6 +113,9 @@ module GraphQL
           parent_type = @runner.runtime_type_at[result_h]
         end
 
+        # Keep walking after an invalid null, so finalizers (errors) under later selections still run
+        new_invalid_null = false #: bool
+
         ast_selections.each do |ast_selection|
           case ast_selection
           when Language::Nodes::Field
@@ -143,7 +148,8 @@ module GraphQL
               end
 
               if new_result_value.nil? && result_type_non_null
-                return nil
+                new_invalid_null = true
+                break if @finalizers_count == 0
               elsif :unassigned.equal?(new_result_value)
                 # Do nothing
                 break if @finalizers_count == 0
@@ -161,20 +167,28 @@ module GraphQL
               (t = ast_selection.type).nil? ||
                 @runner.type_condition_applies?(@query.context, static_type_at_result, t.name)
               )
-              result_h = check_object_result(result_h, parent_type, ast_selection.selections)
-              return nil if result_h.nil?
+              if check_object_result(result_h, parent_type, ast_selection.selections).nil?
+                new_invalid_null = true
+                break if @finalizers_count == 0
+              end
             end
           when Language::Nodes::FragmentSpread
             fragment_defn = @query.document.definitions.find { |defn| defn.is_a?(Language::Nodes::FragmentDefinition) && defn.name == ast_selection.name }
             static_type_at_result = @static_type_at[result_h]
             if static_type_at_result && @runner.type_condition_applies?(@query.context, static_type_at_result, fragment_defn.type.name)
-              result_h = check_object_result(result_h, parent_type, fragment_defn.selections)
-              return nil if result_h.nil?
+              if check_object_result(result_h, parent_type, fragment_defn.selections).nil?
+                new_invalid_null = true
+                break if @finalizers_count == 0
+              end
             end
           end
         end
 
-        result_h
+        if new_invalid_null
+          nil
+        else
+          result_h
+        end
       end
 
       def check_list_result(result_arr, inner_type, ast_selections)

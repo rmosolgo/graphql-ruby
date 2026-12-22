@@ -83,5 +83,42 @@ describe GraphQL::Language::BlockString do
         assert_equal(after, transformed_str, "Example ##{idx + 1}")
       end
     end
+
+    it "splits lines on any line terminator and removes tab indentation" do
+      assert_equal "Hello\nWorld", trim_whitespace("\r\n  Hello\r\n  World\r\n")
+      assert_equal "Hello\nWorld", trim_whitespace("\r  Hello\r  World\r")
+      assert_equal "Hello\n World", trim_whitespace("\n\tHello\n\t World\n")
+      assert_equal "Hello\nWorld", trim_whitespace("\n \tHello\n\t World\n")
+      assert_equal "", trim_whitespace("\t")
+    end
+  end
+
+  describe "printing" do
+    def print_block_string(str, indent: "")
+      GraphQL::Language::BlockString.print(str, indent: indent)
+    end
+
+    # This line is long enough that it used to be wrapped by `print`
+    json_line = %|{"message": "This is a long JSON string value that the schema printer used to wrap in the middle of the string, which made the JSON invalid", "count": 1}|
+    description = "Example request body:\n\n```json\n#{json_line}\n```"
+
+    it "doesn't add line breaks to long lines" do
+      assert_equal(
+        "\"\"\"\nExample request body:\n\n```json\n#{json_line}\n```\n\"\"\"\n",
+        print_block_string(description)
+      )
+    end
+
+    it "doesn't add line breaks to long lines when indented" do
+      assert_equal(
+        "  \"\"\"\n  Example request body:\n\n  ```json\n  #{json_line}\n  ```\n  \"\"\"\n",
+        print_block_string(description, indent: "  ")
+      )
+    end
+
+    it "prints single-line strings on one line" do
+      assert_equal "\"\"\"\nHello, World!\n\"\"\"\n", print_block_string("Hello, World!")
+      assert_equal "  \"\"\"\n  Hello, World!\n  \"\"\"\n", print_block_string("Hello, World!", indent: "  ")
+    end
   end
 end

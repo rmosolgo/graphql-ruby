@@ -124,8 +124,6 @@ module GraphQL
           else
             field_defn
           end
-          ps = field_resolve_step.pending_steps ||= []
-
           if argument_definition.type.list?
             results = Array.new(arg_value.size, nil)
             argument_values[argument_key] = results
@@ -138,7 +136,7 @@ module GraphQL
                 arguments: results,
                 argument_key: idx,
               )
-              ps.push(loads_step)
+              field_resolve_step.add_pending_step(loads_step)
               field_resolve_step.runner.add_step(loads_step)
             end
           else
@@ -150,7 +148,7 @@ module GraphQL
               arguments: argument_values,
               argument_key: argument_key,
             )
-            ps.push(loads_step)
+            field_resolve_step.add_pending_step(loads_step)
             field_resolve_step.runner.add_step(loads_step)
           end
         else
@@ -243,8 +241,13 @@ module GraphQL
               coerced_obj[arg_key] = value_from_ast(arg_value, arg.type, validate: validate)
             end
           elsif value_node.is_a?(Language::Nodes::InputObject)
-            if validate && type.one_of? && value_node.arguments.size != 1 # rubocop:disable Development/ContextIsPassedCop
-              raise InvalidLiteralError, "`#{type.graphql_name}` is a OneOf type, so only one argument may be given (instead of #{value_node.arguments.size})" # rubocop:disable Development/ContextIsPassedCop
+            if validate && type.one_of?
+              if value_node.arguments.size != 1 # rubocop:disable Development/ContextIsPassedCop
+                raise InvalidLiteralError, "`#{type.graphql_name}` is a OneOf type, so only one argument may be given (instead of #{value_node.arguments.size})" # rubocop:disable Development/ContextIsPassedCop
+              end
+              if (null_arg_node = value_node.arguments.find { |arg_node| arg_node.value.is_a?(Language::Nodes::NullValue) }) # rubocop:disable Development/ContextIsPassedCop
+                raise InvalidLiteralError, "Argument '#{type.graphql_name}.#{null_arg_node.name}' must be non-null."
+              end
             end
             arg_nodes_by_name = value_node.arguments.each_with_object({}) do |arg_node, acc| # rubocop:disable Development/ContextIsPassedCop
               acc[arg_node.name] = arg_node
