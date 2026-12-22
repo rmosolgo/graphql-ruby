@@ -60,7 +60,7 @@ module GraphQL
       #: (String str, ?indent: String) -> String
       def self.print(str, indent: '')
         line_length = 120 - indent.length
-        str = str.gsub('"""', '\"""')
+        str = str.gsub('"""', '\"""') if str.include?('"""')
         block_str = "".dup
         triple_quotes = "\"\"\"\n"
         block_str << indent
