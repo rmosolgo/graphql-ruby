@@ -402,8 +402,10 @@ void emit(GraphQLTokenType tt, char *ts, char *te, Meta *meta) {
           RB_TEST(rb_funcall(token_content, rb_intern("valid_encoding?"), 0)) &&
             RB_TEST(rb_funcall(token_content, rb_intern("match?"), 1, valid_string_pattern))
         ) {
-          rb_funcall(mGraphQLLanguageLexer, rb_intern("replace_escaped_characters_in_place"), 1, token_content);
-          if (!RB_TEST(rb_funcall(token_content, rb_intern("valid_encoding?"), 0))) {
+          if (
+            !RB_TEST(rb_funcall(mGraphQLLanguageLexer, rb_intern("replace_escaped_characters_in_place"), 1, token_content)) ||
+              !RB_TEST(rb_funcall(token_content, rb_intern("valid_encoding?"), 0))
+          ) {
             token_sym = ID2SYM(rb_intern("BAD_UNICODE_ESCAPE"));
             tt = BAD_UNICODE_ESCAPE;
           }

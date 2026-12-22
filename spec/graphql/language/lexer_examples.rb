@@ -285,9 +285,9 @@ GRAPHQL
         end
 
         it "rejects unicode escapes outside the valid range" do
-          assert_bad_unicode('"\\u{FFFFFFFF}"', 'Bad unicode escape in "\\xFF"')
-          assert_bad_unicode('"\\u{FFFFFFFFFF}"', 'Bad unicode escape in "\\xFF"')
-          assert_bad_unicode('"\\u{FFFFFFFF}\\uDC00"', 'Bad unicode escape in "\\xFF"')
+          assert_bad_unicode('"\\u{FFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFF}"')
+          assert_bad_unicode('"\\u{FFFFFFFFFF}"', 'Bad unicode escape in "\\\\u{FFFFFFFFFF}"')
+          assert_bad_unicode('"\\u{FFFFFFFF}\\uDC00"', 'Bad unicode escape in "\\\\u{FFFFFFFF}\\\\uDC00"')
         end
 
         it "counts string position properly" do
