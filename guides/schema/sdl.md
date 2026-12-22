@@ -68,6 +68,8 @@ The hash may contain:
 - A key for each scalar type name, containing a sub-hash with keys `"coerce_result"` and `"coerce_input"`, each pointing to a `->(value, ctx) { ... }` for handling scalar values at runtime
 - A `"resolve_type"` key pointing to a `->(abstract_type, object, ctx) { ... }` callable, used for resolving `object` to one of `abstract_type`'s possible types
 
+Each entry in a type's sub-hash must respond to `call` (a `Proc` or any other callable object). Anything else is rejected with an `ArgumentError` when the schema is built, naming the type and field.
+
 ## Plugins
 
 [GraphQL::Schema.from_definition](rdoc-ref:GraphQL::Schema.from_definition) accepts a `using:` argument, which may be given as a map of `plugin => args` pairs. For example:
