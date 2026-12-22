@@ -8,6 +8,7 @@ module GraphQL
       # See "Block Strings" in https://github.com/facebook/graphql/blob/master/spec/Section%202%20--%20Language.md
       #: (String str) -> String
       def self.trim_whitespace(str)
+        str = str.gsub('\"""', '"""') if str.include?('\"""')
         # Early return for the most common cases:
         if str == ""
           return "".dup
@@ -59,6 +60,7 @@ module GraphQL
       #: (String str, ?indent: String) -> String
       def self.print(str, indent: '')
         line_length = 120 - indent.length
+        str = str.gsub('"""', '\"""') if str.include?('"""')
         block_str = "".dup
         triple_quotes = "\"\"\"\n"
         block_str << indent
