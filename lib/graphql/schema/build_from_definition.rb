@@ -88,6 +88,12 @@ module GraphQL
               end
             end
           end
+          # Built-in scalars are shared by every schema, so extending one here would also change the others.
+          definitions.each do |d|
+            if d.is_a?(GraphQL::Language::Nodes::ScalarTypeExtension) && !type_classes.key?(d.name) && GraphQL::Schema::BUILT_IN_TYPES.key?(d.name)
+              raise InvalidDocumentError, "Built-in scalar \"#{d.name}\" can't be extended."
+            end
+          end
           type_resolver = TypeResolver.new(types, directives, queued_directives, type_classes) { |type_name|
             types[type_name] ||= if (type_class = type_classes[type_name])
               type_class

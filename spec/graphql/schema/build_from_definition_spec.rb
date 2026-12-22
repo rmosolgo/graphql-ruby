@@ -2012,6 +2012,22 @@ type ReachableType implements Node {
       assert_equal ["a", "b"], schema.get_type("T").directives.map(&:graphql_name).sort
     end
 
+    it "Doesn't extend built-in scalars, which are shared with other schemas" do
+      GraphQL::Schema::BUILT_IN_TYPES.each do |name, built_in_type|
+        directives_before = built_in_type.directives
+        sdl = %|
+          directive @a(b: String) on SCALAR
+          extend scalar #{name} @a(b: "c")
+          type Query { t: #{name} }
+        |
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+          GraphQL::Schema.from_definition(sdl)
+        end
+        assert_equal "Built-in scalar \"#{name}\" can't be extended.", err.message
+        assert_equal directives_before, built_in_type.directives
+      end
+    end
+
     it "Extends enum types with values and directives" do
       sdl = %|
         directive @a on ENUM
