@@ -1810,6 +1810,257 @@ type ReachableType implements Node {
     assert_equal schema_sdl, schema.to_definition
   end
 
+  describe "root operation types in `extend schema`" do
+    it "uses a query type declared in an extension when there is no `Query` type" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        extend schema {
+          query: CustomQuery
+        }
+
+        type CustomQuery {
+          something: Int
+        }
+      EOS
+
+      assert_equal "CustomQuery", schema.query.graphql_name
+      assert_nil schema.mutation
+      assert_nil schema.subscription
+      assert_equal({ "data" => { "something" => 1 } }, schema.execute("{ something }", root_value: OpenStruct.new(something: 1)))
+    end
+
+    it "uses mutation and subscription types declared in an extension" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        type MySubscription {
+          somethingHappened: Int
+        }
+
+        extend schema {
+          mutation: MyMutation
+          subscription: MySubscription
+        }
+      EOS
+
+      assert_equal "Query", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal "MySubscription", schema.subscription.graphql_name
+    end
+
+    it "prefers a type declared in an extension over a type with the default name" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        type Query {
+          something: Int
+        }
+
+        type Mutation {
+          unused: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        extend schema {
+          mutation: MyMutation
+        }
+      EOS
+
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal ["doSomething"], schema.mutation.fields.keys
+    end
+
+    it "combines a schema definition with extensions" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        schema {
+          query: MyQuery
+        }
+
+        extend schema {
+          mutation: MyMutation
+        }
+
+        extend schema {
+          subscription: MySubscription
+        }
+
+        type MyQuery {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        type MySubscription {
+          somethingHappened: Int
+        }
+      EOS
+
+      assert_equal "MyQuery", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal "MySubscription", schema.subscription.graphql_name
+    end
+
+    it "uses extensions when the schema definition doesn't declare any root operation types" do
+      document = GraphQL::Language::Parser.parse(<<~EOS)
+        extend schema {
+          mutation: MyMutation
+        }
+
+        directive @customDirective on SCHEMA
+
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+      # The parser requires a `schema { ... }` block to contain a root operation type,
+      # so build the directives-only schema definition by hand:
+      schema_definition = GraphQL::Language::Nodes::SchemaDefinition.new(
+        directives: [GraphQL::Language::Nodes::Directive.new(name: "customDirective")]
+      )
+      document = GraphQL::Language::Nodes::Document.new(definitions: [schema_definition, *document.definitions])
+
+      schema = GraphQL::Schema::BuildFromDefinition.from_document(GraphQL::Schema, document, default_resolve: {})
+      assert_equal "Query", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_nil schema.subscription
+      assert_equal ["customDirective"], schema.schema_directives.map(&:graphql_name)
+    end
+
+    it "applies directives on an extension that declares root types" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        extend schema @customDirective {
+          mutation: MyMutation
+        }
+
+        directive @customDirective on SCHEMA
+
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal ["customDirective"], schema.schema_directives.map(&:graphql_name)
+    end
+
+    it "raises when an extension names a type that isn't in the document" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type Query {
+            something: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+        EOS
+      end
+      assert_equal 'Specified mutation type "MyMutation" not found in document.', err.message
+    end
+
+    it "raises when a root operation type is declared twice with different names" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          schema {
+            query: MyQuery
+          }
+
+          extend schema {
+            query: OtherQuery
+          }
+
+          type MyQuery {
+            something: Int
+          }
+
+          type OtherQuery {
+            somethingElse: Int
+          }
+        EOS
+      end
+      assert_equal 'Must provide only one query type in schema definition or extensions, found "MyQuery" and "OtherQuery".', err.message
+
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type Query {
+            something: Int
+          }
+
+          type MyMutation {
+            doSomething: Int
+          }
+
+          type OtherMutation {
+            doSomethingElse: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+
+          extend schema {
+            mutation: OtherMutation
+          }
+        EOS
+      end
+      assert_equal 'Must provide only one mutation type in schema definition or extensions, found "MyMutation" and "OtherMutation".', err.message
+    end
+
+    it "allows a root operation type to be repeated with the same name" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        schema {
+          query: MyQuery
+        }
+
+        extend schema {
+          query: MyQuery
+          mutation: MyMutation
+        }
+
+        type MyQuery {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+
+      assert_equal "MyQuery", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+    end
+
+    it "still requires a query type" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type MyMutation {
+            doSomething: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+        EOS
+      end
+      assert_equal 'Must provide schema definition with query type or a type named Query.', err.message
+    end
+  end
 
   it "supports extending schemas with directives" do
     schema_sdl = <<~EOS
