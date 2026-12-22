@@ -410,6 +410,9 @@ module GraphQL
       # **Returns**
       #
       # - `Boolean` — Apply tracing to this field? (Default: skip scalars, this is the override value)
+      #
+      # :call-seq:
+      #   trace() -> bool
       def trace
         uncommon_option(:trace, nil)
       end
@@ -514,6 +517,9 @@ module GraphQL
       # **Returns**
       #
       # - `Object` — Boolean
+      #
+      # :call-seq:
+      #   relay_node_field() -> Object
       def relay_node_field
         uncommon_option(:relay_node_field, false)
       end
@@ -521,6 +527,9 @@ module GraphQL
       # **Returns**
       #
       # - `Object` — Boolean
+      #
+      # :call-seq:
+      #   relay_nodes_field() -> Object
       def relay_nodes_field
         uncommon_option(:relay_nodes_field, false)
       end
