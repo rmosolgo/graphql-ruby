@@ -289,7 +289,9 @@ module GraphQL
         extension ? print_string("extend ") : print_description_and_comment(object_type)
         print_string("type ")
         print_string(object_type.name)
-        print_implements(object_type) unless object_type.interfaces.empty?
+        # `interfaces:` is optional when nodes are built by hand, so it may be `nil`:
+        interfaces = object_type.interfaces
+        print_implements(object_type) if interfaces && !interfaces.empty?
         print_directives(object_type.directives)
         print_field_definitions(object_type.fields)
       end
@@ -366,10 +368,12 @@ module GraphQL
         print_string("union ")
         print_string(union_type.name)
         print_directives(union_type.directives)
-        if !union_type.types.empty?
+        # `types:` is optional when nodes are built by hand, so it may be `nil`:
+        types = union_type.types
+        if types && !types.empty?
           print_string(" = ")
           i = 0
-          union_type.types.each do |t|
+          types.each do |t|
             if i > 0
               print_string(" | ")
             end
