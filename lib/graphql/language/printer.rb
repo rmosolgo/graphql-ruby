@@ -570,6 +570,10 @@ module GraphQL
           print_input_object_type_definition(node, extension: true)
         when Nodes::DirectiveDefinition
           print_directive_definition(node)
+        when Float::INFINITY
+          print_string("1e1000")
+        when -Float::INFINITY
+          print_string("-1e1000")
         when FalseClass, Float, Integer, NilClass, String, TrueClass, Symbol
           print_string(GraphQL::Language.serialize(node))
         when Array

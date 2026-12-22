@@ -447,12 +447,20 @@ describe GraphQL::Language::Printer do
       query(query_type)
     end
     query_str = "query {\n  issue(number: 9999.9e999)\n}"
-    printed_query_str = "query {\n  issue(number: Infinity)\n}"
+    printed_query_str = "query {\n  issue(number: 1e1000)\n}"
 
     assert_equal printed_query_str, GraphQL.parse(query_str).to_query_string
 
     result = schema.execute(query_str)
     expected_err = "Argument 'number' on Field 'issue' has an invalid value. Expected type 'Int!'."
     assert_equal [expected_err], result["errors"].map { |e| e["message"] }
+  end
+
+  it "prints out-of-range floats as float literals" do
+    document = GraphQL.parse("query { f(a: 1e400, b: -1e400) }")
+    printed_query_str = "query {\n  f(a: 1e1000, b: -1e1000)\n}"
+
+    assert_equal printed_query_str, document.to_query_string
+    assert_equal document, GraphQL.parse(printed_query_str)
   end
 end
