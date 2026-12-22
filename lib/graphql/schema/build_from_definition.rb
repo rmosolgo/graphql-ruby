@@ -198,7 +198,7 @@ module GraphQL
           raise InvalidDocumentError.new('Must provide schema definition with query type or a type named Query.') unless query_root_type
 
           # Directive applications on types with extensions, for `validate_extension_directives`
-          extension_directives = nil
+          extension_directives = nil #: Hash[String?, Hash[String, untyped]]?
           schema_extensions&.each do |ext|
             next if ext.is_a?(GraphQL::Language::Nodes::SchemaExtension)
 
