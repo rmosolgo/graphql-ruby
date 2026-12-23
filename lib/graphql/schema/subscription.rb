@@ -202,6 +202,17 @@ module GraphQL
       # The default implementation creates a string using the field name, subscription scope, and argument keys and values.
       # In that implementation, only `.trigger` calls with _exact matches_ result in updates to subscribers.
       #
+      # To preserve argument boundaries when values contain colons, opt in on a subscription class:
+      #
+      # ```ruby
+      # def self.topic_for(arguments:, field:, scope:)
+      #   GraphQL::Subscriptions::Serialize.dump_topic([scope, field.graphql_name, arguments])
+      # end
+      # ```
+      #
+      # Changing the format requires re-registering stored subscriptions for that field.
+      # Registration and trigger processes must use the same format.
+      #
       # To implement a filtered stream-type subscription flow, override this method to return a string with field name and subscription scope.
       # Then, implement [update](rdoc-ref:#update) to compare its arguments to the current `object` and return [NO_UPDATE](rdoc-ref:NO_UPDATE) when an
       # update should be filtered out.
