@@ -390,6 +390,13 @@ describe GraphQL::StaticValidation::VariableUsagesAreAllowed do
         "Nullability mismatch on variable $d and argument lln ([[String]!]! / [[String!]!])",
       ], schema.validate(query_str).map(&:message)
     end
+
+    it "accepts a list variable next to a nested list literal when legacy usages are allowed" do
+      schema = GraphQL::Schema.from_definition("type Query { f(ll: [[Int]]): Int }")
+      assert_equal [], schema.validate("query($v: [Int]) { f(ll: [$v, [2]]) }").map(&:message)
+      assert_equal [], schema.validate("query Q($v: [Int]) { ...F } fragment F on Query { f(ll: [$v, [2]]) }").map(&:message)
+      assert_equal ["Type mismatch on variable $v and argument ll ([[String]!]! / [[Int]])"], schema.validate("query($v: String) { f(ll: [$v, [2]]) }").map(&:message)
+    end
   end
 
   describe "variables with a null default value" do

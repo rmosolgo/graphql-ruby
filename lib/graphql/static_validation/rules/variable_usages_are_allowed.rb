@@ -237,8 +237,12 @@ module GraphQL
         var_type = usage_variable_type(ast_var, legacy: true)
         return if var_type.nil?
 
-        list_depth = depth_of_array(arg_node.value) if list_depth == 1
         arg_defn = types.argument(argument_owner, arg_node.name)
+        if list_depth == 1 && (value_depth = depth_of_array(arg_node.value)) != 1
+          # The depth of the whole list value is wrong for a variable in a mixed list, so don't reject a valid usage
+          return if usage_error(arg_defn, usage_variable_type(ast_var), list_depth).nil?
+          list_depth = value_depth
+        end
         error_message = usage_error(arg_defn, var_type, list_depth)
         return if error_message.nil?
 
