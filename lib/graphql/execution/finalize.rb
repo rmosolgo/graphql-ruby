@@ -24,10 +24,16 @@ module GraphQL
           end
         end
 
+        errors_by_path = {}
         query.context.errors.each do |err|
           # Errors added with `context.add_error` have no path; they're reported at the top level, not placed in the result
           next if err.path.nil?
-          err_path = err.path - @current_exec_path
+          (errors_by_path[err.path] ||= {}.compare_by_identity)[err] = true
+        end
+
+        # Errors from the items of a list share a path, so walk the result once per path, not once per error
+        errors_by_path.each do |path, path_errors|
+          err_path = path - @current_exec_path
           key = err_path.pop
           targets = [data]
           while (part = err_path.shift)
@@ -38,17 +44,17 @@ module GraphQL
           targets.each_with_index do |target, idx|
             if target.is_a?(Hash)
               value_at_key = target[key]
-              if value_at_key.equal?(err)
+              if path_errors.key?(value_at_key)
                 tf = @finalizers[target] ||= {}.compare_by_identity
-                tf[key] = err
+                tf[key] = value_at_key
                 @finalizers_count += 1
               elsif value_at_key.is_a?(Array)
                 pending_arrays = [value_at_key]
                 while (array = pending_arrays.pop)
                   array.each_with_index do |el, idx|
-                    if el.equal?(err)
+                    if path_errors.key?(el)
                       array_tf = @finalizers[array] ||= {}.compare_by_identity
-                      array_tf[idx] = err
+                      array_tf[idx] = el
                       @finalizers_count += 1
                     elsif el.is_a?(Array)
                       pending_arrays << el
