@@ -104,7 +104,7 @@ module GraphQL
       # Visitor Hooks
       [
         :operation_definition, :fragment_definition,
-        :inline_fragment, :field, :directive, :argument, :fragment_spread
+        :inline_fragment, :field, :directive, :argument
       ].each do |node_type|
         module_eval <<-RUBY, __FILE__, __LINE__
         def call_on_enter_#{node_type}(node, parent)
@@ -126,6 +126,23 @@ module GraphQL
         RUBY
       end
       # rubocop:enable Development/NoEvalCop
+
+      def call_on_enter_fragment_spread(node, parent)
+        @analyzers.select do |analyzer|
+          !analyzer.on_enter_fragment_spread(node, parent, self).equal?(Analyzer::SKIP_FRAGMENT_SPREAD_CHILDREN)
+        rescue AnalysisError => err
+          @rescued_errors << err
+          true
+        end
+      end
+
+      def call_on_leave_fragment_spread(node, parent)
+        @analyzers.each do |analyzer|
+          analyzer.on_leave_fragment_spread(node, parent, self)
+        rescue AnalysisError => err
+          @rescued_errors << err
+        end
+      end
 
       def on_operation_definition(node, parent)
         check_timeout
@@ -232,14 +249,20 @@ module GraphQL
         @skipping = @skip_stack.last || skip?(node)
         @skip_stack << @skipping
 
-        call_on_enter_fragment_spread(node, parent)
+        child_analyzers = call_on_enter_fragment_spread(node, parent)
         # Spreading the same fragment again into this selection set adds no new selections, so don't visit it again.
         inlined_fragments = @inlined_fragments_stack.last
         inlined_key = [node.name, @object_types.last, @skipping]
         if (inline_fragment = !inlined_fragments.key?(inlined_key))
           inlined_fragments[inlined_key] = true
+          all_analyzers = @analyzers
+          @analyzers = child_analyzers
+          begin
+            enter_fragment_spread_inline(node)
+          ensure
+            @analyzers = all_analyzers
+          end
         end
-        enter_fragment_spread_inline(node) if inline_fragment
         super
         @skipping = @skip_stack.pop
         leave_fragment_spread_inline(node) if inline_fragment
@@ -332,7 +355,7 @@ module GraphQL
 
         object_types << object_type
 
-        on_fragment_definition_children(fragment_def)
+        on_fragment_definition_children(fragment_def) unless @analyzers.empty?
       end
 
       # Visit a fragment spread inline instead of visiting the definition
