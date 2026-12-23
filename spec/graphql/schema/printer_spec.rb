@@ -194,7 +194,7 @@ In some cases, you need to provide options to alter GraphQL's execution behavior
 type __Directive {
   args(includeDeprecated: Boolean = false): [__InputValue!]!
   description: String
-  isRepeatable: Boolean
+  isRepeatable: Boolean!
   locations: [__DirectiveLocation!]!
   name: String!
   onField: Boolean! @deprecated(reason: "Use `locations`.")

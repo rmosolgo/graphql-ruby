@@ -21,7 +21,7 @@ module GraphQL
       field :on_fragment, Boolean, null: false, deprecation_reason: "Use `locations`.", method: :on_fragment?
       field :on_field, Boolean, null: false, deprecation_reason: "Use `locations`.", method: :on_field?
 
-      field :is_repeatable, Boolean, method: :repeatable?
+      field :is_repeatable, Boolean, null: false, method: :repeatable?
 
       #: (singleton(GraphQL::Schema::Directive) object, GraphQL::Query::Context context, include_deprecated: bool) -> Array[GraphQL::Schema::Argument]
       def self.resolve_args(object, context, include_deprecated:)
