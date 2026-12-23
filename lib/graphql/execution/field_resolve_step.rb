@@ -26,6 +26,8 @@ module GraphQL
         @results = nil
         @finish_extension_idx = nil
         @was_scoped = nil
+        # Only completed batches can be marked eager. A pending resolver can still return a lazy value.
+        @field_results_are_eager = false
         @pending_steps = nil
         @field_authorization_objects = @field_authorization_results = @field_authorization_errors = nil
         @field_authorization_next_idx = @field_authorization_pending = nil
@@ -341,6 +343,7 @@ module GraphQL
           end
           @finish_extension_idx += 1
           if any_lazy_results?
+            @field_results_are_eager = false
             @runner.dataloader.lazy_at_depth(path.size, self)
             return
           end
@@ -374,13 +377,24 @@ module GraphQL
 
           is_list = return_type.list?
           is_non_null = return_type.non_null?
-          i = 0
-          s = @results.size
-          while i < s do
-            result_h = @results[i]
-            result = @field_results[i]
-            i += 1
-            build_graphql_result(result_h, @key, result, return_type, is_non_null, is_list, false)
+          if skip_prepare_object_steps?(return_type)
+            i = 0
+            s = @results.size
+            while i < s do
+              result_h = @results[i]
+              result = @field_results[i]
+              i += 1
+              build_graphql_result_without_prepare_object_step(result_h, @key, result, return_type, is_non_null, is_list, false)
+            end
+          else
+            i = 0
+            s = @results.size
+            while i < s do
+              result_h = @results[i]
+              result = @field_results[i]
+              i += 1
+              build_graphql_result(result_h, @key, result, return_type, is_non_null, is_list, false)
+            end
           end
           @enqueued_authorization = true
 
@@ -616,6 +630,7 @@ module GraphQL
         if any_lazy_results?
           @runner.dataloader.lazy_at_depth(path.size, self)
         elsif @pending_steps.nil? || @pending_steps.empty?
+          @field_results_are_eager = true
           if has_extensions
             finish_extensions
           else
@@ -802,6 +817,51 @@ module GraphQL
           @runner.static_type_at[next_result_h] = @static_type
           graphql_result[key] = next_result_h
         end
+      end
+
+      def build_graphql_result_without_prepare_object_step(graphql_result, key, field_result, return_type, is_nn, is_list, is_from_array) # rubocop:disable Metrics/ParameterLists
+        if field_result.nil? || field_result.is_a?(Finalizer) || (is_list && !field_result.is_a?(Array))
+          build_graphql_result(graphql_result, key, field_result, return_type, is_nn, is_list, is_from_array)
+        elsif is_list
+          if is_nn
+            return_type = return_type.of_type
+          end
+          inner_type = return_type.of_type
+          inner_type_nn = inner_type.non_null?
+          inner_type_l = inner_type.list?
+          list_result = graphql_result[key] = []
+          i = 0
+          s = field_result.size
+          while i < s
+            inner_f_r = field_result[i]
+            build_graphql_result_without_prepare_object_step(list_result, i, inner_f_r, inner_type, inner_type_nn, inner_type_l, true)
+            i += 1
+          end
+        else
+          next_result_h = {}.compare_by_identity
+          @all_next_results << next_result_h
+          @all_next_objects << field_result
+          @runner.static_type_at[next_result_h] = @static_type
+          graphql_result[key] = next_result_h
+        end
+      end
+
+      def skip_prepare_object_steps?(return_type)
+        return false unless @field_results_are_eager &&
+          !@was_scoped &&
+          @post_processors.nil? &&
+          @directive_finalizers.nil? &&
+          @static_type.kind.object? &&
+          !@runner.authorizes?(@static_type, @selections_step.query.context)
+
+        if @runner.resolves_lazies
+          trace = @selections_step.query.current_trace
+          return false if trace.method(:begin_authorized).owner != Tracing::Trace ||
+            trace.method(:end_authorized).owner != Tracing::Trace
+        end
+
+        outer_type = return_type.non_null? ? return_type.of_type : return_type
+        !outer_type.list? || !outer_type.of_type.list?
       end
 
       def resolve_batch(objects, context, args_hash)
