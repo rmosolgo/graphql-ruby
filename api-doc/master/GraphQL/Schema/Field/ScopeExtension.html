@@ -398,6 +398,25 @@
   
 
   
+  <div class="nav-section">
+    <details class="nav-section-collapsible" open>
+      <summary class="nav-section-header">
+        <span class="nav-section-icon">
+          <svg><use href="#icon-class-methods"></use></svg>
+        </span>
+        <span class="nav-section-title">Class Methods</span>
+        <span class="nav-section-chevron">
+          <svg><use href="#icon-chevron"></use></svg>
+        </span>
+      </summary>
+      <ul class="nav-list" role="directory">
+
+        <li class="calls-super" ><a href="#method-c-new">new</a></li>
+
+      </ul>
+    </details>
+  </div>
+
 
 
   <div class="nav-section">
@@ -499,6 +518,73 @@
 
 
 
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
+       <header>
+
+         <h2 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h2>
+
+       </header>
+
+
+      <span id="new-class_method" class="legacy-anchor"></span>
+<div id="method-c-new" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-c-new" title="Link to this method">
+                  <span class="method-name">new</span>
+                  <span class="method-args">(field:, options:)</span>
+                </a>
+              </div>
+
+
+
+            <pre class="method-type-signature"><code>(field: <a href="../Field.html" class="rbs-type">GraphQL::Schema::Field</a>, options: Hash[Symbol, untyped]) &rarr; void</code></pre>
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-c-new-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field/scope_extension.rb, line 10</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-value">field:</span>, <span class="ruby-value">options:</span>)
+  <span class="ruby-keyword">super</span>(<span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-identifier">field</span>, <span class="ruby-value">options</span><span class="ruby-value">:</span> <span class="ruby-identifier">options</span>.<span class="ruby-identifier">empty?</span> <span class="ruby-operator">?</span> <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_HASH</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">options</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+            <div class="method-calls-super">
+              Calls superclass method
+              <a href="../FieldExtension.html#method-c-new"><code>GraphQL::Schema::FieldExtension::new</code></a>
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+    </section>
+
 
 
 
@@ -542,7 +628,7 @@
 
 
           <div class="method-source-code" id="method-i-after_resolve-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field/scope_extension.rb, line 10</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field/scope_extension.rb, line 15</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">after_resolve</span>(<span class="ruby-value">object:</span>, <span class="ruby-value">arguments:</span>, <span class="ruby-value">context:</span>, <span class="ruby-value">value:</span>, <span class="ruby-value">memo:</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">object</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Object</span>)
     <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">nil?</span>

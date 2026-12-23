@@ -524,6 +524,10 @@
       </summary>
       <ul class="nav-list" role="directory">
 
+        <li ><a href="#method-i-ast_node">ast_node</a></li>
+
+        <li ><a href="#method-i-ast_node-3D">ast_node=</a></li>
+
         <li ><a href="#method-i-authorized-3F">authorized?</a></li>
 
         <li ><a href="#method-i-authorizes-3F">authorizes?</a></li>
@@ -545,6 +549,10 @@
         <li ><a href="#method-i-description">description</a></li>
 
         <li class="calls-super" ><a href="#method-i-directives">directives</a></li>
+
+        <li ><a href="#method-i-dynamic_introspection">dynamic_introspection</a></li>
+
+        <li ><a href="#method-i-dynamic_introspection-3D">dynamic_introspection=</a></li>
 
         <li ><a href="#method-i-extension">extension</a></li>
 
@@ -572,6 +580,10 @@
 
         <li ><a href="#method-i-owner_type">owner_type</a></li>
 
+        <li ><a href="#method-i-relay_node_field">relay_node_field</a></li>
+
+        <li ><a href="#method-i-relay_nodes_field">relay_nodes_field</a></li>
+
         <li ><a href="#method-i-resolve">resolve</a></li>
 
         <li ><a href="#method-i-resolver">resolver</a></li>
@@ -583,6 +595,10 @@
         <li ><a href="#method-i-scoped-3F">scoped?</a></li>
 
         <li ><a href="#method-i-subscription_scope">subscription_scope</a></li>
+
+        <li ><a href="#method-i-subscription_scope-3D">subscription_scope=</a></li>
+
+        <li ><a href="#method-i-trace">trace</a></li>
 
         <li ><a href="#method-i-type">type</a></li>
 
@@ -882,7 +898,7 @@
 
 <p>A few <code>extras</code> are available:</p>
 <ul><li>
-<p><code>ast_node</code></p>
+<p><a href="Field.html#method-i-ast_node"><code>ast_node</code></a></p>
 </li><li>
 <p><a href="Field.html#attribute-i-graphql_name"><code>graphql_name</code></a> (the field’s name)</p>
 </li><li>
@@ -978,23 +994,6 @@
           <a href="#attribute-i-dig_keys" title="Link to this attribute">
             <span class="method-name">dig_keys</span>
             <span class="attribute-access-type">[R]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        
-
-        </div>
-      </div>
-
-      <div id="attribute-i-dynamic_introspection" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-dynamic_introspection" title="Link to this attribute">
-            <span class="method-name">dynamic_introspection</span>
-            <span class="attribute-access-type">[RW]</span>
           </a>
 
         </div>
@@ -1144,83 +1143,6 @@
         </div>
       </div>
 
-      <div id="attribute-i-relay_node_field" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-relay_node_field" title="Link to this attribute">
-            <span class="method-name">relay_node_field</span>
-            <span class="attribute-access-type">[R]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        <p><strong>Returns</strong></p>
-<ul><li>
-<p><a href="Object.html"><code>Object</code></a> — Boolean</p>
-</li></ul>
-
-        </div>
-      </div>
-
-      <div id="attribute-i-relay_nodes_field" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-relay_nodes_field" title="Link to this attribute">
-            <span class="method-name">relay_nodes_field</span>
-            <span class="attribute-access-type">[R]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        <p><strong>Returns</strong></p>
-<ul><li>
-<p><a href="Object.html"><code>Object</code></a> — Boolean</p>
-</li></ul>
-
-        </div>
-      </div>
-
-      <div id="attribute-i-subscription_scope" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-subscription_scope" title="Link to this attribute">
-            <span class="method-name">subscription_scope</span>
-            <span class="attribute-access-type">[W]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        
-
-        </div>
-      </div>
-
-      <div id="attribute-i-trace" class="method-detail anchor-link">
-        <div class="method-heading attribute-method-heading">
-          <a href="#attribute-i-trace" title="Link to this attribute">
-            <span class="method-name">trace</span>
-            <span class="attribute-access-type">[R]</span>
-          </a>
-
-        </div>
-
-        <div class="method-description">
-
-
-        <p><strong>Returns</strong></p>
-<ul><li>
-<p><code>Boolean</code> — Apply tracing to this field? (Default: skip scalars, this is the override value)</p>
-</li></ul>
-
-        </div>
-      </div>
-
       <div id="attribute-i-type" class="method-detail anchor-link">
         <div class="method-heading attribute-method-heading">
           <a href="#attribute-i-type" title="Link to this attribute">
@@ -1283,7 +1205,7 @@
 
 
           <div class="method-source-code" id="method-c-connection_extension-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 501</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 509</span>
 <span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">connection_extension</span>(<span class="ruby-identifier">new_extension_class</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_extension_class</span>
     <span class="ruby-ivar">@connection_extension</span> = <span class="ruby-identifier">new_extension_class</span>
@@ -1356,7 +1278,7 @@
 
 
           <div class="method-source-code" id="method-c-new-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 573</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 592</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(
   <span class="ruby-value">type:</span> <span class="ruby-keyword">nil</span>,
   <span class="ruby-value">name:</span> <span class="ruby-keyword">nil</span>,
@@ -1410,13 +1332,22 @@
       <span class="ruby-identifier">raise</span> <span class="ruby-constant">ArgumentError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">missing second `type` argument, keyword `type:`, or a block containing `type(...)`</span><span class="ruby-string">&quot;</span>
     <span class="ruby-keyword">end</span>
   <span class="ruby-keyword">end</span>
+  <span class="ruby-ivar">@uncommon_options</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">comment</span>, <span class="ruby-identifier">comment</span>) <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">comment</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">dynamic_introspection</span>, <span class="ruby-identifier">dynamic_introspection</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">dynamic_introspection</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">broadcastable</span>, <span class="ruby-identifier">broadcastable</span>) <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">broadcastable</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">trace</span>, <span class="ruby-identifier">trace</span>) <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">trace</span>.<span class="ruby-identifier">nil?</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">relay_node_field</span>, <span class="ruby-identifier">relay_node_field</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">relay_node_field</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">relay_nodes_field</span>, <span class="ruby-identifier">relay_nodes_field</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">relay_nodes_field</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">ast_node</span>, <span class="ruby-identifier">ast_node</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">ast_node</span>
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>, <span class="ruby-identifier">fallback_value</span>) <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">fallback_value</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>, <span class="ruby-identifier">subscription_scope</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">subscription_scope</span>
   <span class="ruby-ivar">@original_name</span> = <span class="ruby-identifier">name</span>
   <span class="ruby-identifier">name_s</span> = <span class="ruby-operator">-</span><span class="ruby-identifier">name</span>.<span class="ruby-identifier">to_s</span>
 
   <span class="ruby-ivar">@name</span> = <span class="ruby-operator">-</span>(<span class="ruby-identifier">camelize</span> <span class="ruby-operator">?</span> <span class="ruby-constant">Member</span><span class="ruby-operator">::</span><span class="ruby-constant">BuildType</span>.<span class="ruby-identifier">camelize</span>(<span class="ruby-identifier">name_s</span>) <span class="ruby-operator">:</span> <span class="ruby-identifier">name_s</span>)
   <span class="ruby-constant">NameValidator</span>.<span class="ruby-identifier">validate!</span>(<span class="ruby-ivar">@name</span>)
   <span class="ruby-ivar">@description</span> = <span class="ruby-identifier">description</span>
-  <span class="ruby-ivar">@comment</span> = <span class="ruby-identifier">comment</span>
   <span class="ruby-ivar">@type</span> = <span class="ruby-ivar">@owner_type</span> = <span class="ruby-ivar">@own_validators</span> = <span class="ruby-ivar">@own_directives</span> = <span class="ruby-ivar">@own_arguments</span> = <span class="ruby-ivar">@arguments_statically_coercible</span> = <span class="ruby-keyword">nil</span> <span class="ruby-comment"># these will be prepared later if necessary</span>
 
   <span class="ruby-keyword">self</span>.<span class="ruby-identifier">deprecation_reason</span> = <span class="ruby-identifier">deprecation_reason</span>
@@ -1479,7 +1410,6 @@
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-ivar">@complexity</span> = <span class="ruby-identifier">complexity</span>
-  <span class="ruby-ivar">@dynamic_introspection</span> = <span class="ruby-identifier">dynamic_introspection</span>
   <span class="ruby-ivar">@return_type_expr</span> = <span class="ruby-identifier">type</span>
   <span class="ruby-ivar">@return_type_null</span> = <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-identifier">null</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-identifier">null</span>
@@ -1493,15 +1423,9 @@
   <span class="ruby-ivar">@default_page_size</span> = <span class="ruby-identifier">default_page_size</span>
   <span class="ruby-ivar">@introspection</span> = <span class="ruby-identifier">introspection</span>
   <span class="ruby-ivar">@extras</span> = <span class="ruby-identifier">extras</span>
-  <span class="ruby-ivar">@broadcastable</span> = <span class="ruby-identifier">broadcastable</span>
   <span class="ruby-ivar">@resolver_class</span> = <span class="ruby-identifier">resolver_class</span>
   <span class="ruby-ivar">@scope</span> = <span class="ruby-identifier">scope</span>
-  <span class="ruby-ivar">@trace</span> = <span class="ruby-identifier">trace</span>
-  <span class="ruby-ivar">@relay_node_field</span> = <span class="ruby-identifier">relay_node_field</span>
-  <span class="ruby-ivar">@relay_nodes_field</span> = <span class="ruby-identifier">relay_nodes_field</span>
-  <span class="ruby-ivar">@ast_node</span> = <span class="ruby-identifier">ast_node</span>
   <span class="ruby-ivar">@method_conflict_warning</span> = <span class="ruby-identifier">method_conflict_warning</span>
-  <span class="ruby-ivar">@fallback_value</span> = <span class="ruby-identifier">fallback_value</span>
   <span class="ruby-ivar">@definition_block</span> = <span class="ruby-identifier">definition_block</span>
 
   <span class="ruby-identifier">arguments</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">name</span>, <span class="ruby-identifier">arg</span><span class="ruby-operator">|</span>
@@ -1518,7 +1442,6 @@
   <span class="ruby-keyword">end</span>
 
   <span class="ruby-ivar">@owner</span> = <span class="ruby-identifier">owner</span>
-  <span class="ruby-ivar">@subscription_scope</span> = <span class="ruby-identifier">subscription_scope</span>
 
   <span class="ruby-ivar">@extensions</span> = <span class="ruby-constant">EMPTY_ARRAY</span>
   <span class="ruby-ivar">@call_after_define</span> = <span class="ruby-keyword">false</span>
@@ -1618,7 +1541,7 @@
 </li><li>
 <p><code>broadcastable</code> (<code>Boolean</code>) — Whether or not this field can be distributed in subscription broadcasts</p>
 </li><li>
-<p><code>ast_node</code> (<code>Language::Nodes::FieldDefinition, nil</code>) — If this schema was parsed from definition, this AST node defined the field</p>
+<p><a href="Field.html#method-i-ast_node"><code>ast_node</code></a> (<code>Language::Nodes::FieldDefinition, nil</code>) — If this schema was parsed from definition, this AST node defined the field</p>
 </li><li>
 <p><code>method_conflict_warning</code> (<code>Boolean</code>) — If false, skip the warning if this field’s method conflicts with a built-in method</p>
 </li><li>
@@ -1626,11 +1549,11 @@
 </li><li>
 <p><code>fallback_value</code> (<a href="Object.html"><code>Object</code></a>) — A fallback value if the method is not defined</p>
 </li><li>
-<p><a href="Field.html#attribute-i-dynamic_introspection"><code>dynamic_introspection</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+<p><a href="Field.html#method-i-dynamic_introspection"><code>dynamic_introspection</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
 </li><li>
-<p><a href="Field.html#attribute-i-relay_node_field"><code>relay_node_field</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+<p><a href="Field.html#method-i-relay_node_field"><code>relay_node_field</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
 </li><li>
-<p><a href="Field.html#attribute-i-relay_nodes_field"><code>relay_nodes_field</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
+<p><a href="Field.html#method-i-relay_nodes_field"><code>relay_nodes_field</code></a> (<code>Boolean</code>) — (Private, used by GraphQL-Ruby)</p>
 </li><li>
 <p><code>extras</code> (<code>Array&lt;:ast_node, :parent, :lookahead, :owner, :execution_errors, :graphql_name, :argument_details, Symbol&gt;</code>) — Extra arguments to be injected into the resolver for this field</p>
 </li><li>
@@ -1663,6 +1586,110 @@
        </header>
 
 
+      <span id="ast_node-instance_method" class="legacy-anchor"></span>
+<div id="method-i-ast_node" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-ast_node" title="Link to this method">
+                  <span class="method-name">ast_node</span>
+                  <span class="method-args">(new_ast_node = nil)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-ast_node-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 815</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">ast_node</span>(<span class="ruby-identifier">new_ast_node</span> = <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_ast_node</span>
+    <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">ast_node</span>, <span class="ruby-identifier">new_ast_node</span>)
+  <span class="ruby-keyword">else</span>
+    <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">ast_node</span>, <span class="ruby-keyword">nil</span>)
+  <span class="ruby-keyword">end</span>
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="ast_node=-instance_method" class="legacy-anchor"></span>
+<div id="method-i-ast_node-3D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-ast_node-3D" title="Link to this method">
+                  <span class="method-name">ast_node=</span>
+                  <span class="method-args">(new_ast_node)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-ast_node-3D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 823</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">ast_node=</span>(<span class="ruby-identifier">new_ast_node</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">ast_node</span>, <span class="ruby-identifier">new_ast_node</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
       <span id="authorized?-instance_method" class="legacy-anchor"></span>
 <div id="method-i-authorized-3F" class="method-detail anchor-link ">
         <div class="method-header">
@@ -1690,7 +1717,7 @@
 
 
           <div class="method-source-code" id="method-i-authorized-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1172</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1211</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">authorized?</span>(<span class="ruby-identifier">object</span>, <span class="ruby-identifier">args</span>, <span class="ruby-identifier">context</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@resolver_class</span>
     <span class="ruby-comment"># The resolver _instance_ will check itself during `resolve()`</span>
@@ -1780,7 +1807,7 @@
 
 
           <div class="method-source-code" id="method-i-authorizes-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1166</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1205</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">authorizes?</span>(<span class="ruby-identifier">context</span>)
   <span class="ruby-identifier">method</span>(<span class="ruby-value">:</span><span class="ruby-value">authorized?</span>).<span class="ruby-identifier">owner</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Schema</span><span class="ruby-operator">::</span><span class="ruby-constant">Field</span> <span class="ruby-operator">||</span>
     ((<span class="ruby-identifier">args</span> = <span class="ruby-identifier">context</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">arguments</span>(<span class="ruby-keyword">self</span>)) <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">args</span>.<span class="ruby-identifier">any?</span> { <span class="ruby-operator">|</span><span class="ruby-identifier">a</span><span class="ruby-operator">|</span> <span class="ruby-identifier">a</span>.<span class="ruby-identifier">authorizes?</span>(<span class="ruby-identifier">context</span>) })) <span class="ruby-operator">||</span>
@@ -1835,10 +1862,11 @@
 
 
           <div class="method-source-code" id="method-i-broadcastable-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 798</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 836</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">broadcastable?</span>
-  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@broadcastable</span>)
-    <span class="ruby-ivar">@broadcastable</span>
+  <span class="ruby-identifier">own_broadcastable</span> = <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">broadcastable</span>, <span class="ruby-constant">NOT_CONFIGURED</span>)
+  <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">own_broadcastable</span>)
+    <span class="ruby-identifier">own_broadcastable</span>
   <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@resolver_class</span>
     <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">broadcastable?</span>
   <span class="ruby-keyword">else</span>
@@ -1896,7 +1924,7 @@
 
 
           <div class="method-source-code" id="method-i-calculate_complexity-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 970</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1009</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">calculate_complexity</span>(<span class="ruby-value">query:</span>, <span class="ruby-value">nodes:</span>, <span class="ruby-value">child_complexity:</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">complexity_for</span>)
     <span class="ruby-identifier">lookahead</span> = <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">Lookahead</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">query</span><span class="ruby-value">:</span> <span class="ruby-identifier">query</span>, <span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">ast_nodes</span><span class="ruby-value">:</span> <span class="ruby-identifier">nodes</span>, <span class="ruby-value">owner_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">owner</span>)
@@ -2006,12 +2034,12 @@
 
 
           <div class="method-source-code" id="method-i-comment-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 840</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 879</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">comment</span>(<span class="ruby-identifier">text</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">text</span>
-    <span class="ruby-ivar">@comment</span> = <span class="ruby-identifier">text</span>
-  <span class="ruby-keyword">elsif</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@comment</span>)
-    <span class="ruby-ivar">@comment</span>
+    <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">comment</span>, <span class="ruby-identifier">text</span>)
+  <span class="ruby-keyword">elsif</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">own_comment</span> = <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">comment</span>, <span class="ruby-constant">NOT_CONFIGURED</span>))
+    <span class="ruby-identifier">own_comment</span>
   <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@resolver_class</span>
     <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">comment</span>
   <span class="ruby-keyword">else</span>
@@ -2072,7 +2100,7 @@
 
 
           <div class="method-source-code" id="method-i-complexity-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1031</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1070</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">complexity</span>(<span class="ruby-identifier">new_complexity</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">case</span> <span class="ruby-identifier">new_complexity</span>
   <span class="ruby-keyword">when</span> <span class="ruby-constant">Proc</span>
@@ -2145,7 +2173,7 @@
 
 
           <div class="method-source-code" id="method-i-connection-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 434</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 442</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">connection?</span>
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@connection</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-comment"># Provide default based on type name</span>
@@ -2221,7 +2249,7 @@
 
 
           <div class="method-source-code" id="method-i-default_page_size-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1097</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1136</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">default_page_size</span>
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@default_page_size</span>)
     <span class="ruby-ivar">@default_page_size</span>
@@ -2344,7 +2372,7 @@
 
 
           <div class="method-source-code" id="method-i-description-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 818</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 857</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">description</span>(<span class="ruby-identifier">text</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">text</span>
     <span class="ruby-ivar">@description</span> = <span class="ruby-identifier">text</span>
@@ -2455,6 +2483,106 @@
       </div>
 
 
+      <span id="dynamic_introspection-instance_method" class="legacy-anchor"></span>
+<div id="method-i-dynamic_introspection" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-dynamic_introspection" title="Link to this method">
+                  <span class="method-name">dynamic_introspection</span>
+                  <span class="method-args">()</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-dynamic_introspection-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 807</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">dynamic_introspection</span>
+  <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">dynamic_introspection</span>, <span class="ruby-keyword">false</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="dynamic_introspection=-instance_method" class="legacy-anchor"></span>
+<div id="method-i-dynamic_introspection-3D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-dynamic_introspection-3D" title="Link to this method">
+                  <span class="method-name">dynamic_introspection=</span>
+                  <span class="method-args">(new_value)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-dynamic_introspection-3D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 811</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">dynamic_introspection=</span>(<span class="ruby-identifier">new_value</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">dynamic_introspection</span>, <span class="ruby-identifier">new_value</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
       <span id="extension-instance_method" class="legacy-anchor"></span>
 <div id="method-i-extension" class="method-detail anchor-link ">
         <div class="method-header">
@@ -2485,7 +2613,7 @@
 
 
           <div class="method-source-code" id="method-i-extension-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 927</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 966</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">extension</span>(<span class="ruby-identifier">extension_class</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">options</span>)
   <span class="ruby-identifier">extension_inst</span> = <span class="ruby-identifier">extension_class</span>.<span class="ruby-identifier">new</span>(<span class="ruby-value">field</span><span class="ruby-value">:</span> <span class="ruby-keyword">self</span>, <span class="ruby-value">options</span><span class="ruby-value">:</span> <span class="ruby-identifier">options</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@extensions</span>.<span class="ruby-identifier">frozen?</span>
@@ -2570,7 +2698,7 @@
 
 
           <div class="method-source-code" id="method-i-extensions-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 886</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 925</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">extensions</span>(<span class="ruby-identifier">new_extensions</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_extensions</span>
     <span class="ruby-identifier">new_extensions</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">extension_config</span><span class="ruby-operator">|</span>
@@ -2660,7 +2788,7 @@
 
 
           <div class="method-source-code" id="method-i-extras-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 952</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 991</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">extras</span>(<span class="ruby-identifier">new_extras</span> = <span class="ruby-keyword">nil</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">new_extras</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-comment"># Read the value</span>
@@ -2737,7 +2865,7 @@
 
 
           <div class="method-source-code" id="method-i-fetch_extra-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1338</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1377</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">fetch_extra</span>(<span class="ruby-identifier">extra_name</span>, <span class="ruby-identifier">ctx</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">extra_name</span> <span class="ruby-operator">!=</span> <span class="ruby-value">:</span><span class="ruby-value">path</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">extra_name</span> <span class="ruby-operator">!=</span> <span class="ruby-value">:</span><span class="ruby-value">ast_node</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">respond_to?</span>(<span class="ruby-identifier">extra_name</span>)
     <span class="ruby-keyword">self</span>.<span class="ruby-identifier">public_send</span>(<span class="ruby-identifier">extra_name</span>)
@@ -2796,7 +2924,7 @@
 
 
           <div class="method-source-code" id="method-i-freeze-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1107</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1146</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">freeze</span>
   <span class="ruby-identifier">type</span>
   <span class="ruby-identifier">owner_type</span>
@@ -2858,7 +2986,7 @@
 
 
           <div class="method-source-code" id="method-i-has_default_page_size-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1087</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1126</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">has_default_page_size?</span>
   <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@default_page_size</span>) <span class="ruby-operator">||</span> (<span class="ruby-ivar">@resolver_class</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">has_default_page_size?</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -2914,7 +3042,7 @@
 
 
           <div class="method-source-code" id="method-i-has_max_page_size-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1061</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1100</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">has_max_page_size?</span>
   <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@max_page_size</span>) <span class="ruby-operator">||</span> (<span class="ruby-ivar">@resolver_class</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">has_max_page_size?</span>)
 <span class="ruby-keyword">end</span></pre>
@@ -3076,7 +3204,7 @@
 
 
           <div class="method-source-code" id="method-i-max_page_size-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1071</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1110</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">max_page_size</span>
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-ivar">@max_page_size</span>)
     <span class="ruby-ivar">@max_page_size</span>
@@ -3138,7 +3266,7 @@
 
 
           <div class="method-source-code" id="method-i-method_conflict_warning-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 524</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 543</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">method_conflict_warning?</span>
   <span class="ruby-ivar">@method_conflict_warning</span>
 <span class="ruby-keyword">end</span></pre>
@@ -3258,6 +3386,118 @@
       </div>
 
 
+      <span id="relay_node_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-relay_node_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-relay_node_field" title="Link to this method">
+                    <span class="method-callseq">
+                      relay_node_field() &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-relay_node_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 523</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">relay_node_field</span>
+  <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">relay_node_field</span>, <span class="ruby-keyword">false</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a> — Boolean</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="relay_nodes_field-instance_method" class="legacy-anchor"></span>
+<div id="method-i-relay_nodes_field" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-relay_nodes_field" title="Link to this method">
+                    <span class="method-callseq">
+                      relay_nodes_field() &rarr; Object
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-relay_nodes_field-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 533</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">relay_nodes_field</span>
+  <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">relay_nodes_field</span>, <span class="ruby-keyword">false</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><a href="Object.html"><code>Object</code></a> — Boolean</p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
       <span id="resolve-instance_method" class="legacy-anchor"></span>
 <div id="method-i-resolve" class="method-detail anchor-link ">
         <div class="method-header">
@@ -3288,7 +3528,7 @@
 
 
           <div class="method-source-code" id="method-i-resolve-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1227</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1266</span>
       <span class="ruby-keyword">def</span> <span class="ruby-identifier">resolve</span>(<span class="ruby-identifier">object</span>, <span class="ruby-identifier">args</span>, <span class="ruby-identifier">query_ctx</span>)
         <span class="ruby-comment"># Unwrap the GraphQL object to get the application object.</span>
         <span class="ruby-identifier">application_object</span> = <span class="ruby-identifier">object</span>.<span class="ruby-identifier">object</span>
@@ -3322,7 +3562,7 @@
                 <span class="ruby-keyword">if</span> <span class="ruby-identifier">hash_value</span> <span class="ruby-operator">==</span> <span class="ruby-keyword">false</span>
                   <span class="ruby-identifier">hash_value</span>
                 <span class="ruby-keyword">else</span>
-                  <span class="ruby-identifier">hash_value</span> <span class="ruby-operator">||</span> (<span class="ruby-ivar">@fallback_value</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">NOT_CONFIGURED</span> <span class="ruby-operator">?</span> <span class="ruby-ivar">@fallback_value</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>)
+                  <span class="ruby-identifier">hash_value</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>, <span class="ruby-keyword">nil</span>)
                 <span class="ruby-keyword">end</span>
               <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">obj</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-identifier">resolver_method</span>)
                 <span class="ruby-identifier">method_to_call</span> = <span class="ruby-identifier">resolver_method</span>
@@ -3340,8 +3580,8 @@
                   <span class="ruby-identifier">inner_object</span>[<span class="ruby-ivar">@method_sym</span>]
                 <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">inner_object</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-ivar">@method_str</span>) <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">inner_object</span>.<span class="ruby-identifier">default_proc</span>.<span class="ruby-identifier">nil?</span>
                   <span class="ruby-identifier">inner_object</span>[<span class="ruby-ivar">@method_str</span>]
-                <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@fallback_value</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">NOT_CONFIGURED</span>
-                  <span class="ruby-ivar">@fallback_value</span>
+                <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@uncommon_options</span>&amp;.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>)
+                  <span class="ruby-ivar">@uncommon_options</span>[<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>]
                 <span class="ruby-keyword">else</span>
                   <span class="ruby-keyword">nil</span>
                 <span class="ruby-keyword">end</span>
@@ -3353,8 +3593,8 @@
                 <span class="ruby-keyword">else</span>
                   <span class="ruby-identifier">inner_object</span>.<span class="ruby-identifier">public_send</span>(<span class="ruby-ivar">@method_sym</span>)
                 <span class="ruby-keyword">end</span>
-              <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@fallback_value</span> <span class="ruby-operator">!=</span> <span class="ruby-constant">NOT_CONFIGURED</span>
-                <span class="ruby-ivar">@fallback_value</span>
+              <span class="ruby-keyword">elsif</span> <span class="ruby-ivar">@uncommon_options</span>&amp;.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>)
+                <span class="ruby-ivar">@uncommon_options</span>[<span class="ruby-value">:</span><span class="ruby-value">fallback_value</span>]
               <span class="ruby-keyword">else</span>
                 <span class="ruby-identifier">raise</span> <span class="ruby-string">&lt;&lt;-ERR</span>
 <span class="ruby-string">              Failed to implement </span><span class="ruby-string">#{</span><span class="ruby-ivar">@owner</span>.<span class="ruby-identifier">graphql_name</span><span class="ruby-string">}</span><span class="ruby-string">.</span><span class="ruby-string">#{</span><span class="ruby-ivar">@name</span><span class="ruby-string">}</span><span class="ruby-string">, tried:
@@ -3568,7 +3808,7 @@
 
 
           <div class="method-source-code" id="method-i-run_next_extensions_before_resolve-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1445</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1493</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">run_next_extensions_before_resolve</span>(<span class="ruby-identifier">objs</span>, <span class="ruby-identifier">args</span>, <span class="ruby-identifier">ctx</span>, <span class="ruby-identifier">extended</span>, <span class="ruby-value">idx:</span> <span class="ruby-value">0</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
   <span class="ruby-identifier">extension</span> = <span class="ruby-ivar">@extensions</span>[<span class="ruby-identifier">idx</span>]
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">extension</span>
@@ -3640,7 +3880,7 @@
 
 
           <div class="method-source-code" id="method-i-scoped-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 462</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 470</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">scoped?</span>
   <span class="ruby-keyword">if</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@scope</span>.<span class="ruby-identifier">nil?</span>
     <span class="ruby-comment"># The default was overridden</span>
@@ -3711,9 +3951,9 @@
 
 
           <div class="method-source-code" id="method-i-subscription_scope-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 421</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 426</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_scope</span>
-  <span class="ruby-ivar">@subscription_scope</span> <span class="ruby-operator">||</span> (<span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">subscription_scope</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>)
+  <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>, <span class="ruby-keyword">nil</span>) <span class="ruby-operator">||</span> (<span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>) <span class="ruby-operator">?</span> <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">subscription_scope</span> <span class="ruby-operator">:</span> <span class="ruby-keyword">nil</span>)
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -3725,6 +3965,112 @@
           <p><strong>Returns</strong></p>
 <ul><li>
 <p><code>String, nil</code></p>
+</li></ul>
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="subscription_scope=-instance_method" class="legacy-anchor"></span>
+<div id="method-i-subscription_scope-3D" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+              <div class="method-heading">
+                <a href="#method-i-subscription_scope-3D" title="Link to this method">
+                  <span class="method-name">subscription_scope=</span>
+                  <span class="method-args">(new_scope)</span>
+                </a>
+              </div>
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-subscription_scope-3D-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 430</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">subscription_scope=</span>(<span class="ruby-identifier">new_scope</span>)
+  <span class="ruby-identifier">set_uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">subscription_scope</span>, <span class="ruby-identifier">new_scope</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+      <span id="trace-instance_method" class="legacy-anchor"></span>
+<div id="method-i-trace" class="method-detail anchor-link ">
+        <div class="method-header">
+          <div class="method-heading-group">
+
+
+                <div class="method-heading">
+                  <a href="#method-i-trace" title="Link to this method">
+                    <span class="method-callseq">
+                      trace() &rarr; bool
+                    </span>
+                  </a>
+                </div>
+
+
+
+
+          </div>
+
+
+            <div class="method-controls">
+              <details class="method-source-toggle">
+                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
+              </details>
+            </div>
+
+        </div>
+
+
+          <div class="method-source-code" id="method-i-trace-source">
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 416</span>
+<span class="ruby-keyword">def</span> <span class="ruby-identifier">trace</span>
+  <span class="ruby-identifier">uncommon_option</span>(<span class="ruby-value">:</span><span class="ruby-value">trace</span>, <span class="ruby-keyword">nil</span>)
+<span class="ruby-keyword">end</span></pre>
+          </div>
+
+
+
+        <div class="method-description">
+
+
+          <p><strong>Returns</strong></p>
+<ul><li>
+<p><code>Boolean</code> — Apply tracing to this field? (Default: skip scalars, this is the override value)</p>
 </li></ul>
 
 
@@ -3767,7 +4113,7 @@
 
 
           <div class="method-source-code" id="method-i-type-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1132</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1171</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">type</span>(<span class="ruby-identifier">new_type</span> = <span class="ruby-constant">NOT_CONFIGURED</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-constant">NOT_CONFIGURED</span>.<span class="ruby-identifier">equal?</span>(<span class="ruby-identifier">new_type</span>)
     <span class="ruby-keyword">if</span> <span class="ruby-ivar">@resolver_class</span>
@@ -3851,7 +4197,7 @@
 
 
           <div class="method-source-code" id="method-i-visible-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1158</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/schema/field.rb, line 1197</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">context</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@resolver_class</span>
     <span class="ruby-ivar">@resolver_class</span>.<span class="ruby-identifier">visible?</span>(<span class="ruby-identifier">context</span>)

@@ -555,6 +555,7 @@
   <span class="ruby-ivar">@schema</span> = <span class="ruby-identifier">query</span>.<span class="ruby-identifier">schema</span>
   <span class="ruby-ivar">@variable_values</span> = <span class="ruby-keyword">nil</span>
   <span class="ruby-ivar">@coerced_literals</span> = <span class="ruby-keyword">nil</span>
+  <span class="ruby-ivar">@validated_input_objects</span> = <span class="ruby-keyword">nil</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
@@ -618,7 +619,7 @@
 
 
           <div class="method-source-code" id="method-i-argument_values-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 26</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 27</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">argument_values</span>(<span class="ruby-identifier">owner_defn</span>, <span class="ruby-identifier">argument_nodes</span>, <span class="ruby-identifier">field_resolve_step</span>)
   <span class="ruby-identifier">arg_defns</span> = <span class="ruby-ivar">@query</span>.<span class="ruby-identifier">types</span>.<span class="ruby-identifier">arguments</span>(<span class="ruby-identifier">owner_defn</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">arg_defns</span>.<span class="ruby-identifier">empty?</span>
@@ -698,7 +699,7 @@
 
 
           <div class="method-source-code" id="method-i-value_from_ast-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 204</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 205</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">value_from_ast</span>(<span class="ruby-identifier">value_node</span>, <span class="ruby-identifier">type</span>, <span class="ruby-value">validate:</span> <span class="ruby-keyword">false</span>)
   <span class="ruby-keyword">if</span> <span class="ruby-identifier">type</span>.<span class="ruby-identifier">non_null?</span>
     <span class="ruby-identifier">type</span> = <span class="ruby-identifier">type</span>.<span class="ruby-identifier">of_type</span>
@@ -739,6 +740,11 @@
         <span class="ruby-identifier">coerced_obj</span>[<span class="ruby-identifier">arg_key</span>] = <span class="ruby-identifier">value_from_ast</span>(<span class="ruby-identifier">arg_value</span>, <span class="ruby-identifier">arg</span>.<span class="ruby-identifier">type</span>, <span class="ruby-value">validate</span><span class="ruby-value">:</span> <span class="ruby-identifier">validate</span>)
       <span class="ruby-keyword">end</span>
     <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">value_node</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">Language</span><span class="ruby-operator">::</span><span class="ruby-constant">Nodes</span><span class="ruby-operator">::</span><span class="ruby-constant">InputObject</span>)
+      <span class="ruby-keyword">if</span> <span class="ruby-identifier">validate</span>
+        <span class="ruby-comment"># Validation checks each nested argument, so don&#39;t check this object again</span>
+        <span class="ruby-identifier">validated</span> = (<span class="ruby-ivar">@validated_input_objects</span> ||= {}.<span class="ruby-identifier">compare_by_identity</span>)[<span class="ruby-identifier">type</span>] ||= {}.<span class="ruby-identifier">compare_by_identity</span>
+        <span class="ruby-keyword">return</span> <span class="ruby-identifier">coerced_obj</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">validated</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-identifier">value_node</span>)
+      <span class="ruby-keyword">end</span>
       <span class="ruby-keyword">if</span> <span class="ruby-identifier">validate</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">type</span>.<span class="ruby-identifier">one_of?</span>
         <span class="ruby-keyword">if</span> <span class="ruby-identifier">value_node</span>.<span class="ruby-identifier">arguments</span>.<span class="ruby-identifier">size</span> <span class="ruby-operator">!=</span> <span class="ruby-value">1</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
           <span class="ruby-identifier">raise</span> <span class="ruby-constant">InvalidLiteralError</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">`</span><span class="ruby-string">#{</span><span class="ruby-identifier">type</span>.<span class="ruby-identifier">graphql_name</span><span class="ruby-string">}</span><span class="ruby-string">` is a OneOf type, so only one argument may be given (instead of </span><span class="ruby-string">#{</span><span class="ruby-identifier">value_node</span>.<span class="ruby-identifier">arguments</span>.<span class="ruby-identifier">size</span><span class="ruby-string">}</span><span class="ruby-string">)</span><span class="ruby-string">&quot;</span> <span class="ruby-comment"># rubocop:disable Development/ContextIsPassedCop</span>
@@ -772,6 +778,7 @@
             <span class="ruby-identifier">raise</span> <span class="ruby-constant">InvalidLiteralError</span>
           <span class="ruby-keyword">end</span>
         <span class="ruby-keyword">end</span>
+        <span class="ruby-identifier">validated</span>[<span class="ruby-identifier">value_node</span>] = <span class="ruby-keyword">true</span>
       <span class="ruby-keyword">end</span>
     <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">validate</span>
       <span class="ruby-identifier">raise</span> <span class="ruby-constant">InvalidLiteralError</span>
@@ -860,7 +867,7 @@
 
 
           <div class="method-source-code" id="method-i-variable_values-source">
-            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 18</span>
+            <pre class="ruby"><span class="ruby-comment"># File lib/graphql/execution/input_values.rb, line 19</span>
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">variable_values</span>
   <span class="ruby-ivar">@variable_values</span> ||= <span class="ruby-constant">GraphQL</span><span class="ruby-operator">::</span><span class="ruby-constant">Execution</span><span class="ruby-operator">::</span><span class="ruby-constant">VariableValues</span>.<span class="ruby-identifier">new</span>(
     <span class="ruby-ivar">@query</span>,

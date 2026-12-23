@@ -628,7 +628,7 @@
 <span class="ruby-keyword">def</span> <span class="ruby-identifier">initialize</span>(<span class="ruby-identifier">abstract_type</span>, <span class="ruby-identifier">object_type</span>, <span class="ruby-operator">**</span><span class="ruby-identifier">options</span>)
   <span class="ruby-ivar">@abstract_type</span> = <span class="ruby-identifier">abstract_type</span>
   <span class="ruby-ivar">@object_type</span> = <span class="ruby-identifier">object_type</span>
-  <span class="ruby-ivar">@options</span> = <span class="ruby-identifier">options</span>
+  <span class="ruby-ivar">@options</span> = <span class="ruby-identifier">options</span>.<span class="ruby-identifier">empty?</span> <span class="ruby-operator">?</span> <span class="ruby-constant">EmptyObjects</span><span class="ruby-operator">::</span><span class="ruby-constant">EMPTY_HASH</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">options</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
 
