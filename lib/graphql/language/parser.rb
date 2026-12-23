@@ -524,6 +524,7 @@ module GraphQL
       end
 
       def type
+        loc = pos
         parsed_type = case token_name
         when :IDENTIFIER
           parse_type_name
@@ -534,7 +535,7 @@ module GraphQL
         end
 
         if at?(:BANG) && parsed_type
-          parsed_type = Nodes::NonNullType.new(pos: pos, of_type: parsed_type, source: self)
+          parsed_type = Nodes::NonNullType.new(pos: loc, of_type: parsed_type, source: self)
           expect_token(:BANG)
         end
         parsed_type
@@ -754,8 +755,9 @@ module GraphQL
           advance_token
           false
         when :NULL
+          loc = pos
           advance_token
-          NullValue.new(pos: pos, name: "null", filename: @filename, source: self)
+          NullValue.new(pos: loc, name: "null", filename: @filename, source: self)
         when :IDENTIFIER
           Nodes::Enum.new(pos: pos, name: expect_token_value(:IDENTIFIER), filename: @filename, source: self)
         when :LBRACKET
@@ -784,53 +786,69 @@ module GraphQL
           advance_token
           VariableIdentifier.new(pos: loc, name: parse_name, filename: @filename, source: self)
         when :SCHEMA
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "schema", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "schema", filename: @filename, source: self)
         when :SCALAR
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "scalar", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "scalar", filename: @filename, source: self)
         when :IMPLEMENTS
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "implements", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "implements", filename: @filename, source: self)
         when :INTERFACE
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "interface", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "interface", filename: @filename, source: self)
         when :UNION
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "union", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "union", filename: @filename, source: self)
         when :ENUM
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "enum", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "enum", filename: @filename, source: self)
         when :INPUT
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "input", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "input", filename: @filename, source: self)
         when :DIRECTIVE
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "directive", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "directive", filename: @filename, source: self)
         when :TYPE
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "type", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "type", filename: @filename, source: self)
         when :QUERY
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "query", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "query", filename: @filename, source: self)
         when :MUTATION
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "mutation", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "mutation", filename: @filename, source: self)
         when :SUBSCRIPTION
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "subscription", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "subscription", filename: @filename, source: self)
         when :FRAGMENT
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "fragment", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "fragment", filename: @filename, source: self)
         when :REPEATABLE
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "repeatable", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "repeatable", filename: @filename, source: self)
         when :ON
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "on", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "on", filename: @filename, source: self)
         when :EXTEND
+          loc = pos
           advance_token
-          Nodes::Enum.new(pos: pos, name: "extend", filename: @filename, source: self)
+          Nodes::Enum.new(pos: loc, name: "extend", filename: @filename, source: self)
         else
           expect_token(:VALUE)
         end
