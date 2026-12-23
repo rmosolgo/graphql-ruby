@@ -12,10 +12,8 @@ module GraphQL
         str = value.to_s
         if str.encoding == Encoding::UTF_8 || str.ascii_only?
           str
-        elsif str.frozen?
-          str.encode(Encoding::UTF_8)
         else
-          str.encode!(Encoding::UTF_8)
+          str.encode(Encoding::UTF_8)
         end
       rescue EncodingError
         err = GraphQL::StringEncodingError.new(str, context: ctx)
