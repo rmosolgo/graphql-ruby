@@ -6,6 +6,11 @@ module GraphQL
   class Schema
     class Field
       class ScopeExtension < GraphQL::Schema::FieldExtension
+        #: (field: GraphQL::Schema::Field, options: Hash[Symbol, untyped]) -> void
+        def initialize(field:, options:)
+          super(field: field, options: options.empty? ? EmptyObjects::EMPTY_HASH : options)
+        end
+
         #: (object: untyped, arguments: Hash[Symbol, untyped], context: GraphQL::Query::Context, value: untyped, memo: untyped) -> untyped
         def after_resolve(object:, arguments:, context:, value:, memo:)
           if object.is_a?(GraphQL::Schema::Object)

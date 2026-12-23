@@ -410,7 +410,12 @@ module GraphQL
       # **Returns**
       #
       # - `Boolean` — Apply tracing to this field? (Default: skip scalars, this is the override value)
-      attr_reader :trace
+      #
+      # :call-seq:
+      #   trace() -> bool
+      def trace
+        uncommon_option(:trace, nil)
+      end
 
       # **Returns**
       #
@@ -419,9 +424,12 @@ module GraphQL
       # :call-seq:
       #   subscription_scope() -> String | nil
       def subscription_scope
-        @subscription_scope || (@resolver_class.respond_to?(:subscription_scope) ? @resolver_class.subscription_scope : nil)
+        uncommon_option(:subscription_scope, nil) || (@resolver_class.respond_to?(:subscription_scope) ? @resolver_class.subscription_scope : nil)
       end
-      attr_writer :subscription_scope
+
+      def subscription_scope=(new_scope)
+        set_uncommon_option(:subscription_scope, new_scope)
+      end
 
       # Can be set with `connection: true|false` or inferred from a type name ending in `*Connection`
       #
@@ -509,11 +517,22 @@ module GraphQL
       # **Returns**
       #
       # - `Object` — Boolean
-      attr_reader :relay_node_field
+      #
+      # :call-seq:
+      #   relay_node_field() -> Object
+      def relay_node_field
+        uncommon_option(:relay_node_field, false)
+      end
+
       # **Returns**
       #
       # - `Object` — Boolean
-      attr_reader :relay_nodes_field
+      #
+      # :call-seq:
+      #   relay_nodes_field() -> Object
+      def relay_nodes_field
+        uncommon_option(:relay_nodes_field, false)
+      end
 
       # **Returns**
       #
@@ -623,13 +642,22 @@ module GraphQL
             raise ArgumentError, "missing second `type` argument, keyword `type:`, or a block containing `type(...)`"
           end
         end
+        @uncommon_options = nil
+        set_uncommon_option(:comment, comment) if !NOT_CONFIGURED.equal?(comment)
+        set_uncommon_option(:dynamic_introspection, dynamic_introspection) if dynamic_introspection
+        set_uncommon_option(:broadcastable, broadcastable) if !NOT_CONFIGURED.equal?(broadcastable)
+        set_uncommon_option(:trace, trace) if !trace.nil?
+        set_uncommon_option(:relay_node_field, relay_node_field) if relay_node_field
+        set_uncommon_option(:relay_nodes_field, relay_nodes_field) if relay_nodes_field
+        set_uncommon_option(:ast_node, ast_node) if ast_node
+        set_uncommon_option(:fallback_value, fallback_value) if !NOT_CONFIGURED.equal?(fallback_value)
+        set_uncommon_option(:subscription_scope, subscription_scope) if subscription_scope
         @original_name = name
         name_s = -name.to_s
 
         @name = -(camelize ? Member::BuildType.camelize(name_s) : name_s)
         NameValidator.validate!(@name)
         @description = description
-        @comment = comment
         @type = @owner_type = @own_validators = @own_directives = @own_arguments = @arguments_statically_coercible = nil # these will be prepared later if necessary
 
         self.deprecation_reason = deprecation_reason
@@ -692,7 +720,6 @@ module GraphQL
         end
 
         @complexity = complexity
-        @dynamic_introspection = dynamic_introspection
         @return_type_expr = type
         @return_type_null = if !null.nil?
           null
@@ -706,15 +733,9 @@ module GraphQL
         @default_page_size = default_page_size
         @introspection = introspection
         @extras = extras
-        @broadcastable = broadcastable
         @resolver_class = resolver_class
         @scope = scope
-        @trace = trace
-        @relay_node_field = relay_node_field
-        @relay_nodes_field = relay_nodes_field
-        @ast_node = ast_node
         @method_conflict_warning = method_conflict_warning
-        @fallback_value = fallback_value
         @definition_block = definition_block
 
         arguments.each do |name, arg|
@@ -731,7 +752,6 @@ module GraphQL
         end
 
         @owner = owner
-        @subscription_scope = subscription_scope
 
         @extensions = EMPTY_ARRAY
         @call_after_define = false
@@ -784,7 +804,25 @@ module GraphQL
         self
       end
 
-      attr_accessor :dynamic_introspection
+      def dynamic_introspection
+        uncommon_option(:dynamic_introspection, false)
+      end
+
+      def dynamic_introspection=(new_value)
+        set_uncommon_option(:dynamic_introspection, new_value)
+      end
+
+      def ast_node(new_ast_node = nil)
+        if new_ast_node
+          set_uncommon_option(:ast_node, new_ast_node)
+        else
+          uncommon_option(:ast_node, nil)
+        end
+      end
+
+      def ast_node=(new_ast_node)
+        set_uncommon_option(:ast_node, new_ast_node)
+      end
 
       # If true, subscription updates with this field can be shared between viewers
       # See `GraphQL::Subscriptions::BroadcastAnalyzer`.
@@ -796,8 +834,9 @@ module GraphQL
       # :call-seq:
       #   broadcastable?() -> bool | nil
       def broadcastable?
-        if !NOT_CONFIGURED.equal?(@broadcastable)
-          @broadcastable
+        own_broadcastable = uncommon_option(:broadcastable, NOT_CONFIGURED)
+        if !NOT_CONFIGURED.equal?(own_broadcastable)
+          own_broadcastable
         elsif @resolver_class
           @resolver_class.broadcastable?
         else
@@ -839,9 +878,9 @@ module GraphQL
       #   comment(String text) -> String | nil
       def comment(text = nil)
         if text
-          @comment = text
-        elsif !NOT_CONFIGURED.equal?(@comment)
-          @comment
+          set_uncommon_option(:comment, text)
+        elsif !NOT_CONFIGURED.equal?(own_comment = uncommon_option(:comment, NOT_CONFIGURED))
+          own_comment
         elsif @resolver_class
           @resolver_class.comment
         else
@@ -1257,7 +1296,7 @@ module GraphQL
                 if hash_value == false
                   hash_value
                 else
-                  hash_value || (@fallback_value != NOT_CONFIGURED ? @fallback_value : nil)
+                  hash_value || uncommon_option(:fallback_value, nil)
                 end
               elsif obj.respond_to?(resolver_method)
                 method_to_call = resolver_method
@@ -1275,8 +1314,8 @@ module GraphQL
                   inner_object[@method_sym]
                 elsif inner_object.key?(@method_str) || !inner_object.default_proc.nil?
                   inner_object[@method_str]
-                elsif @fallback_value != NOT_CONFIGURED
-                  @fallback_value
+                elsif @uncommon_options&.key?(:fallback_value)
+                  @uncommon_options[:fallback_value]
                 else
                   nil
                 end
@@ -1288,8 +1327,8 @@ module GraphQL
                 else
                   inner_object.public_send(@method_sym)
                 end
-              elsif @fallback_value != NOT_CONFIGURED
-                @fallback_value
+              elsif @uncommon_options&.key?(:fallback_value)
+                @uncommon_options[:fallback_value]
               else
                 raise <<-ERR
               Failed to implement #{@owner.graphql_name}.#{@name}, tried:
@@ -1346,6 +1385,15 @@ module GraphQL
       end
 
       private
+
+      def uncommon_option(name, default)
+        @uncommon_options ? @uncommon_options.fetch(name, default) : default
+      end
+
+      def set_uncommon_option(name, value)
+        @uncommon_options = (@uncommon_options || EMPTY_HASH).merge(name => value).freeze
+        value
+      end
 
       def assert_satisfactory_implementation(receiver, method_name, ruby_kwargs)
         method_defn = receiver.method(method_name)
@@ -1512,13 +1560,13 @@ ERR
         # This should run before connection extension,
         # but should it run after the definition block?
         if scoped?
-          self.extension(ScopeExtension, call_after_define: false)
+          self.extension(ScopeExtension)
         end
 
         # The problem with putting this after the definition_block
         # is that it would override arguments
         if connection? && connection_extension
-          self.extension(connection_extension, call_after_define: false)
+          self.extension(connection_extension)
         end
       end
     end
