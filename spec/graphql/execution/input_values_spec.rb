@@ -169,6 +169,24 @@ describe GraphQL::Execution::InputValues do
     end
   end
 
+  describe "literal validation" do
+    it "validates nested input objects in linear time" do
+      schema = GraphQL::Schema.from_definition("input In { a: In, b: Int } type Query { f(i: In): Int }")
+      depth = 20
+      query = GraphQL::Query.new(schema, "{ f(i: #{"{a: " * depth}{b: 1}#{"}" * depth}) }")
+      validated = []
+      query.input_values.singleton_class.prepend(Module.new do
+        define_method(:value_from_ast) do |value_node, type, validate: false|
+          validated << value_node if validate && value_node.is_a?(GraphQL::Language::Nodes::InputObject)
+          super(value_node, type, validate: validate)
+        end
+      end)
+      assert query.valid?
+      # Each object is checked for its own argument, then found again by its parent object
+      assert_equal 2 * depth + 1, validated.size
+    end
+  end
+
   def assert_equal_input(expected_ruby_hash, graphql_input, path = [])
     if path.empty? && graphql_input.is_a?(Array) && graphql_input.last.nil? && expected_ruby_hash.is_a?(Hash)
       graphql_input = graphql_input.first # ignore the `nil` errors in the multiple return

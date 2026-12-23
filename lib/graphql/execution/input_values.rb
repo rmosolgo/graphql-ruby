@@ -13,6 +13,7 @@ module GraphQL
         @schema = query.schema
         @variable_values = nil
         @coerced_literals = nil
+        @validated_input_objects = nil
       end
 
       def variable_values
@@ -241,6 +242,11 @@ module GraphQL
               coerced_obj[arg_key] = value_from_ast(arg_value, arg.type, validate: validate)
             end
           elsif value_node.is_a?(Language::Nodes::InputObject)
+            if validate
+              # Validation checks each nested argument, so don't check this object again
+              validated = (@validated_input_objects ||= {}.compare_by_identity)[type] ||= {}.compare_by_identity
+              return coerced_obj if validated.key?(value_node)
+            end
             if validate && type.one_of?
               if value_node.arguments.size != 1 # rubocop:disable Development/ContextIsPassedCop
                 raise InvalidLiteralError, "`#{type.graphql_name}` is a OneOf type, so only one argument may be given (instead of #{value_node.arguments.size})" # rubocop:disable Development/ContextIsPassedCop
@@ -274,6 +280,7 @@ module GraphQL
                   raise InvalidLiteralError
                 end
               end
+              validated[value_node] = true
             end
           elsif validate
             raise InvalidLiteralError
