@@ -877,6 +877,12 @@ GRAPHQL
     assert_equal ["A", "B"], doc.definitions.first.types.map(&:name)
   end
 
+  it "parses directive definitions with leading pipes" do
+    doc = subject.parse("directive @a on\n  | FIELD\n  | QUERY")
+    assert_equal ["FIELD", "QUERY"], doc.definitions.first.locations.map(&:name)
+    assert_equal [[2, 5], [3, 5]], doc.definitions.first.locations.map(&:position)
+  end
+
   describe "parse errors" do
     it "preserves the query when parsing exceeds the stack limit" do
       query_string = "{ field }"
