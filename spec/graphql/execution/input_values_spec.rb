@@ -212,5 +212,73 @@ describe GraphQL::Execution::InputValues do
     end
   end
 
+  describe "prepare: methods on resolver arguments with loads:" do
+    class PrepareBeforeLoadsSchema < GraphQL::Schema
+      class Item < GraphQL::Schema::Object
+        field :name, String, hash_key: :name
+      end
 
+      class PickItems < GraphQL::Schema::RelayClassicMutation
+        argument :item_ids, [ID], loads: Item, required: false, prepare: :check_ids
+        argument :main_item_id, ID, loads: Item, required: false, prepare: :check_ids
+        field :names, [String], hash_key: :names
+
+        def self.check_ids(value, context)
+          context[:prepared] << value
+          if Array(value).include?("forbidden")
+            raise GraphQL::ExecutionError, "Forbidden ID"
+          end
+          value.is_a?(Array) ? value.uniq : value
+        end
+
+        def resolve(items: [], main_item: nil)
+          { names: [*items, main_item].compact.map { |item| item[:name] } }
+        end
+      end
+
+      class Mutation < GraphQL::Schema::Object
+        field :pick_items, mutation: PickItems
+      end
+
+      mutation(Mutation)
+      use GraphQL::Dataloader
+      use GraphQL::Execution::Next
+
+      def self.object_from_id(id, context)
+        context[:loaded] << id
+        { name: "Item #{id}" }
+      end
+
+      def self.resolve_type(type, object, context)
+        Item
+      end
+    end
+
+    def pick_items(input)
+      context = { prepared: [], loaded: [] }
+      query_str = "mutation($input: PickItemsInput!) { pickItems(input: $input) { names } }"
+      PrepareBeforeLoadsSchema.execute_next(query_str, variables: { "input" => input }, context: context)
+    end
+
+    it "calls them with the IDs and loads what they return" do
+      result = pick_items({ "itemIds" => ["a", "b", "a"] })
+      assert_equal [["a", "b", "a"]], result.context[:prepared]
+      assert_equal ["a", "b"], result.context[:loaded]
+      assert_equal ["Item a", "Item b"], result["data"]["pickItems"]["names"]
+    end
+
+    it "calls them when the argument isn't a list" do
+      result = pick_items({ "mainItemId" => "a" })
+      assert_equal ["a"], result.context[:prepared]
+      assert_equal ["Item a"], result["data"]["pickItems"]["names"]
+    end
+
+    it "doesn't load anything when they raise an error" do
+      [{ "itemIds" => ["a", "forbidden"] }, { "mainItemId" => "forbidden" }].each do |input|
+        result = pick_items(input)
+        assert_equal ["Forbidden ID"], result["errors"].map { |err| err["message"] }
+        assert_equal [], result.context[:loaded]
+      end
+    end
+  end
 end
