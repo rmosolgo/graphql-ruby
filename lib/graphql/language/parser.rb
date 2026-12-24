@@ -368,7 +368,7 @@ module GraphQL
             name = parse_name
             interfaces = parse_implements
             directives = parse_directives
-            fields_definition = parse_field_definitions
+            fields_definition = at?(:LCURLY) ? parse_field_definitions : EMPTY_ARRAY
             InterfaceTypeDefinition.new(pos: loc, definition_pos: defn_loc, description: desc, name: name, directives: directives, fields: fields_definition, interfaces: interfaces, filename: @filename, source: self)
           when :UNION
             advance_token
@@ -463,8 +463,11 @@ module GraphQL
           advance_token
           list = []
           while true
-            advance_token if at?(:AMP)
-            break unless at?(:IDENTIFIER)
+            if at?(:AMP)
+              advance_token
+            elsif !at?(:IDENTIFIER)
+              break
+            end
             list << parse_type_name
           end
           list
@@ -526,7 +529,7 @@ module GraphQL
       def type
         loc = pos
         parsed_type = case token_name
-        when :IDENTIFIER
+        when :IDENTIFIER, :SCHEMA, :SCALAR, :IMPLEMENTS, :INTERFACE, :UNION, :ENUM, :INPUT, :DIRECTIVE, :TYPE, :QUERY, :MUTATION, :SUBSCRIPTION, :TRUE, :FALSE, :FRAGMENT, :REPEATABLE, :NULL, :ON, :EXTEND
           parse_type_name
         when :LBRACKET
           list_type

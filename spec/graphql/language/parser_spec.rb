@@ -418,6 +418,23 @@ createRecord(data: {
     assert_instance_of GraphQL::Language::Nodes::Enum, doc.definitions.first.selections.first.arguments.first.value
   end
 
+  it "allows type references named with keywords" do
+    doc = subject.parse("query($a: on, $b: [query!]!) { a }")
+    assert_equal ["on", "[query!]!"], doc.definitions.first.variables.map { |v| v.type.to_query_string }
+
+    doc = subject.parse("type Q implements A & fragment & on { a(b: type = null): [input!]! }")
+    type_defn = doc.definitions.first
+    assert_equal ["A", "fragment", "on"], type_defn.interfaces.map(&:name)
+    assert_equal ["[input!]!", "type"], [type_defn.fields.first.type.to_query_string, type_defn.fields.first.arguments.first.type.to_query_string]
+  end
+
+  it "parses interface definitions without fields" do
+    doc = subject.parse("interface I @a
+  interface J implements I")
+    assert_equal [[], []], doc.definitions.map(&:fields)
+    assert_equal [[], ["I"]], doc.definitions.map { |d| d.interfaces.map(&:name) }
+  end
+
   it "handles invalid minus signs" do
     err = assert_raises GraphQL::ParseError do
       GraphQL.parse("{ a(b: -c) }")
