@@ -63,6 +63,36 @@ if RUBY_ENGINE == "ruby" && RUBY_VERSION >= "3.2.0"
       use GraphQL::Dataloader::AsyncDataloader
     end
 
+    class FiberStorageNotifications < GraphQL::Tracing::NotificationsTrace::Adapter
+      def instrument(_keyword, _payload)
+        yield
+      end
+
+      class Event < GraphQL::Tracing::NotificationsTrace::Adapter::Event
+        def start; end
+
+        def finish; end
+      end
+    end
+
+    module FiberStorageStatsd
+      def self.time(_name)
+        yield
+      end
+
+      def self.timing(*); end
+    end
+
+    class NotificationsFiberStorageSchema < FiberStorageSchema
+      use GraphQL::Dataloader
+      trace_with GraphQL::Tracing::NotificationsTrace, engine: FiberStorageNotifications
+    end
+
+    class MonitorFiberStorageSchema < FiberStorageSchema
+      use GraphQL::Dataloader
+      trace_with GraphQL::Tracing::StatsdTrace, statsd: FiberStorageStatsd
+    end
+
     def reachable_query?(root)
       seen = { Fiber.current => true }.compare_by_identity
       pending = [root]
@@ -77,7 +107,7 @@ if RUBY_ENGINE == "ruby" && RUBY_VERSION >= "3.2.0"
       false
     end
 
-    [FiberStorageSchema, AsyncFiberStorageSchema].each do |schema|
+    [FiberStorageSchema, AsyncFiberStorageSchema, NotificationsFiberStorageSchema, MonitorFiberStorageSchema].each do |schema|
       [:execute, :execute_next].each do |execute_method|
         ["fromField", "fromSource"].each do |field_name|
           it "doesn't retain the query with #{schema}.#{execute_method} and #{field_name}" do

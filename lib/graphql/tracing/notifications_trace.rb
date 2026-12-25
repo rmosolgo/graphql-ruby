@@ -135,12 +135,14 @@ module GraphQL
       end
 
       def dataloader_fiber_yield(source)
-        Fiber[PREVIOUS_EV_KEY] = finish_notifications_event
+        Fiber[PREVIOUS_EV_KEY] = Current::Reference.new(finish_notifications_event)
         super
       end
 
       def dataloader_fiber_resume(source)
-        prev_ev = Fiber[PREVIOUS_EV_KEY]
+        prev_ref = Fiber[PREVIOUS_EV_KEY]
+        prev_ev = prev_ref&.value
+        prev_ref&.clear
         if prev_ev
           begin_notifications_event(prev_ev.name, prev_ev.payload)
         end
@@ -183,12 +185,13 @@ module GraphQL
       private
 
       def begin_notifications_event(name, payload)
-        Fiber[CURRENT_EV_KEY] = @notifications.start_event(name, payload)
+        Fiber[CURRENT_EV_KEY] = Current::Reference.new(@notifications.start_event(name, payload))
       end
 
       def finish_notifications_event
-        if ev = Fiber[CURRENT_EV_KEY]
+        if (ref = Fiber[CURRENT_EV_KEY]) && (ev = ref.value)
           ev.finish
+          ref.clear
           # Use `false` to prevent grabbing an event from a parent fiber
           Fiber[CURRENT_EV_KEY] = false
           ev
