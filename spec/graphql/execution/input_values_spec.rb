@@ -212,5 +212,98 @@ describe GraphQL::Execution::InputValues do
     end
   end
 
+  describe "prepare: methods on resolver arguments with loads:" do
+    class PrepareBeforeLoadsSchema < GraphQL::Schema
+      class Item < GraphQL::Schema::Object
+        field :name, String, hash_key: :name
+      end
 
+      class PickItems < GraphQL::Schema::RelayClassicMutation
+        argument :item_ids, [ID], loads: Item, required: false, prepare: :check_ids
+        argument :main_item_id, ID, loads: Item, required: false, prepare: :check_ids
+        field :names, [String], hash_key: :names
+
+        def self.check_ids(value, context)
+          context[:prepared] << value
+          if Array(value).include?("forbidden")
+            raise GraphQL::ExecutionError, "Forbidden ID"
+          elsif Array(value).include?("malformed")
+            raise ArgumentError, "Malformed ID"
+          end
+          value.is_a?(Array) ? value.uniq : value
+        end
+
+        def resolve(items: [], main_item: nil)
+          { names: [*items, main_item].compact.map { |item| item[:name] } }
+        end
+      end
+
+      class Mutation < GraphQL::Schema::Object
+        field :pick_items, mutation: PickItems
+      end
+
+      mutation(Mutation)
+      use GraphQL::Dataloader
+      use GraphQL::Execution::Next
+
+      rescue_from(ArgumentError) do |err, _object, arguments, context, field|
+        context[:rescued] = [arguments, field.path]
+        context[:replace_errors] ? nil : raise(GraphQL::ExecutionError, err.message)
+      end
+
+      def self.object_from_id(id, context)
+        context[:loaded] << id
+        { name: "Item #{id}" }
+      end
+
+      def self.resolve_type(type, object, context)
+        Item
+      end
+    end
+
+    def pick_items(input, replace_errors: false)
+      context = { prepared: [], loaded: [], replace_errors: replace_errors }
+      query_str = "mutation($input: PickItemsInput!) { pickItems(input: $input) { names } }"
+      PrepareBeforeLoadsSchema.execute_next(query_str, variables: { "input" => input }, context: context)
+    end
+
+    it "calls them with the IDs and loads what they return" do
+      result = pick_items({ "itemIds" => ["a", "b", "a"] })
+      assert_equal [["a", "b", "a"]], result.context[:prepared]
+      assert_equal ["a", "b"], result.context[:loaded]
+      assert_equal ["Item a", "Item b"], result["data"]["pickItems"]["names"]
+    end
+
+    it "calls them when the argument isn't a list" do
+      result = pick_items({ "mainItemId" => "a" })
+      assert_equal ["a"], result.context[:prepared]
+      assert_equal ["Item a"], result["data"]["pickItems"]["names"]
+    end
+
+    it "doesn't load anything when they raise an error" do
+      [{ "itemIds" => ["a", "forbidden"] }, { "mainItemId" => "forbidden" }].each do |input|
+        result = pick_items(input)
+        assert_equal ["Forbidden ID"], result["errors"].map { |err| err["message"] }
+        assert_equal [], result.context[:loaded]
+      end
+    end
+
+    it "passes other errors to rescue_from" do
+      [
+        [{ "itemIds" => ["a", "malformed"] }, { items: ["a", "malformed"] }],
+        [{ "mainItemId" => "malformed" }, { main_item: "malformed" }],
+      ].each do |input, arguments|
+        result = pick_items(input)
+        assert_equal ["Malformed ID"], result["errors"].map { |err| err["message"] }
+        assert_equal [arguments, "Mutation.pickItems"], result.context[:rescued]
+        assert_equal [], result.context[:loaded]
+      end
+    end
+
+    it "doesn't load anything when rescue_from returns a replacement value" do
+      result = pick_items({ "mainItemId" => "malformed" }, replace_errors: true)
+      assert_equal({ "data" => { "pickItems" => { "names" => [] } } }, result.to_h)
+      assert_equal [], result.context[:loaded]
+    end
+  end
 end

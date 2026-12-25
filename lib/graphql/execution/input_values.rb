@@ -57,7 +57,7 @@ module GraphQL
 
       private
 
-      def argument_value(argument_values, argument_key, argument_definition, arg_value, override_type, field_resolve_step)
+      def argument_value(argument_values, argument_key, argument_definition, arg_value, override_type, field_resolve_step, load: true)
         if arg_value.is_a?(DeferredCoercion)
           # Raises CoercionError, which becomes a field error
           arg_value = arg_value.coerce(@query.context)
@@ -90,70 +90,96 @@ module GraphQL
         if arg_value && treat_as_type.kind.input_object?
           arg_defns = @query.types.arguments(treat_as_type)
           new_arg_value = {}
+          load_after_prepare = nil #: Array[Schema::Argument]?
           arg_defns.each do |inner_arg_defn|
             inner_arg_key = inner_arg_defn.keyword
+            # Resolver arguments are prepared before they're loaded, but `prepare:` methods aren't called until `InputObject#initialize`
+            load_now = !(inner_arg_defn.loads && inner_arg_defn.from_resolver?)
+            (load_after_prepare ||= []) << inner_arg_defn if !load_now
             if arg_value.is_a?(Hash)
               if arg_value.key?(inner_arg_key)
                 inner_arg_value = arg_value[inner_arg_key]
-                argument_value(new_arg_value, inner_arg_key, inner_arg_defn, inner_arg_value, nil, field_resolve_step)
+                argument_value(new_arg_value, inner_arg_key, inner_arg_defn, inner_arg_value, nil, field_resolve_step, load: load_now)
               end
             else
               inner_arg_name = inner_arg_defn.graphql_name
               inner_arg_value = arg_value.arguments.find { |a| a.name == inner_arg_name } # rubocop:disable Development/ContextIsPassedCop
               if inner_arg_value
-                argument_value(new_arg_value, inner_arg_key, inner_arg_defn, inner_arg_value, nil, field_resolve_step)
+                argument_value(new_arg_value, inner_arg_key, inner_arg_defn, inner_arg_value, nil, field_resolve_step, load: load_now)
               end
             end
           end
-          arg_value = treat_as_type.new(nil, ruby_kwargs: new_arg_value, context: @query.context, defaults_used: nil)
+          arg_value = begin
+            treat_as_type.new(nil, ruby_kwargs: new_arg_value, context: @query.context, defaults_used: nil)
+          rescue StandardError => err
+            load_after_prepare = nil
+            handle_prepare_error(err, new_arg_value, field_resolve_step)
+          end
+          if field_resolve_step
+            load_after_prepare&.each do |inner_arg_defn|
+              inner_arg_key = inner_arg_defn.keyword
+              if (prepared_value = new_arg_value[inner_arg_key])
+                load_argument_value(new_arg_value, inner_arg_key, inner_arg_defn, prepared_value, field_resolve_step)
+              end
+            end
+          end
         end
 
         if override_type.nil? # only on root arguments, not list elements
           arg_value = begin
             argument_definition.prepare_value(nil, arg_value, context: @query.context)
           rescue StandardError => err
-            handled_err = @schema.handle_or_reraise(@query.context, err, object: nil, arguments: argument_values, field: field_resolve_step&.field_definition)
-            raise handled_err if handled_err.is_a?(GraphQL::RuntimeError)
-            handled_err
+            handle_prepare_error(err, argument_values, field_resolve_step)
           end
         end
 
-        if field_resolve_step && arg_value && override_type.nil? && argument_definition.loads
-          field_defn = field_resolve_step.field_definition
-          load_receiver = if (r = field_defn.resolver)
-            r.new(field: field_defn, context: @query.context, object: nil)
-          else
-            field_defn
-          end
-          if argument_definition.type.list?
-            results = Array.new(arg_value.size, nil)
-            argument_values[argument_key] = results
-            arg_value.each_with_index do |inner_v, idx|
-              loads_step = LoadArgumentStep.new(
-                field_resolve_step: field_resolve_step,
-                load_receiver: load_receiver,
-                argument_value: inner_v,
-                argument_definition: argument_definition,
-                arguments: results,
-                argument_key: idx,
-              )
-              field_resolve_step.add_pending_step(loads_step)
-              field_resolve_step.runner.add_step(loads_step)
-            end
-          else
+        if load && field_resolve_step && arg_value && override_type.nil? && argument_definition.loads
+          load_argument_value(argument_values, argument_key, argument_definition, arg_value, field_resolve_step)
+        else
+          argument_values[argument_key] = arg_value
+        end
+        nil
+      end
+
+      def handle_prepare_error(err, arguments, field_resolve_step)
+        handled_err = @schema.handle_or_reraise(@query.context, err, object: nil, arguments: arguments, field: field_resolve_step&.field_definition)
+        raise handled_err if handled_err.is_a?(GraphQL::RuntimeError)
+        handled_err
+      end
+
+      def load_argument_value(argument_values, argument_key, argument_definition, arg_value, field_resolve_step)
+        field_defn = field_resolve_step.field_definition
+        load_receiver = if (r = field_defn.resolver)
+          r.new(field: field_defn, context: @query.context, object: nil)
+        else
+          field_defn
+        end
+        if argument_definition.type.list?
+          results = Array.new(arg_value.size, nil)
+          argument_values[argument_key] = results
+          arg_value.each_with_index do |inner_v, idx|
             loads_step = LoadArgumentStep.new(
               field_resolve_step: field_resolve_step,
               load_receiver: load_receiver,
-              argument_value: arg_value,
+              argument_value: inner_v,
               argument_definition: argument_definition,
-              arguments: argument_values,
-              argument_key: argument_key,
+              arguments: results,
+              argument_key: idx,
             )
             field_resolve_step.add_pending_step(loads_step)
             field_resolve_step.runner.add_step(loads_step)
           end
         else
-          argument_values[argument_key] = arg_value
+          loads_step = LoadArgumentStep.new(
+            field_resolve_step: field_resolve_step,
+            load_receiver: load_receiver,
+            argument_value: arg_value,
+            argument_definition: argument_definition,
+            arguments: argument_values,
+            argument_key: argument_key,
+          )
+          field_resolve_step.add_pending_step(loads_step)
+          field_resolve_step.runner.add_step(loads_step)
         end
         nil
       end
