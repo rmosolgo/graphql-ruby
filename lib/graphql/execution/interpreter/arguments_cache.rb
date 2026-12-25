@@ -11,10 +11,7 @@ module GraphQL
           @dataloader = query.context.dataloader
           @storage = Hash.new do |h, argument_owner|
             h[argument_owner] = if argument_owner.arguments_statically_coercible?
-              shared_values_cache = {}
-              Hash.new do |h2, ignored_parent_object|
-                h2[ignored_parent_object] = shared_values_cache
-              end.compare_by_identity
+              Hash.new({}).compare_by_identity
             else
               Hash.new do |h2, parent_object|
                 h2[parent_object] = {}.compare_by_identity
