@@ -336,6 +336,7 @@ module GraphQL
                   )
                   @dataloader.clear_cache
                 }
+                selections_result.release_child_result(result_name) if target_result.nil?
               else
                 @dataloader.append_job {
                   evaluate_selection(

@@ -118,6 +118,12 @@ module GraphQL
             value
           end
 
+          def release_child_result(key)
+            if @graphql_metadata&.key?(key)
+              @graphql_metadata[key] = @graphql_result_data[key]
+            end
+          end
+
           def delete(key)
             @graphql_metadata && @graphql_metadata.delete(key)
             @graphql_result_data.delete(key)
