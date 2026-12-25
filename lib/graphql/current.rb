@@ -27,6 +27,21 @@ module GraphQL
   # ]
   # ```
   module Current
+    class Reference # :nodoc:
+      #: (untyped value) -> void
+      def initialize(value)
+        @value = value
+      end
+
+      #: untyped
+      attr_reader :value
+
+      #: () -> void
+      def clear
+        @value = nil
+      end
+    end
+
     # **Returns**
     #
     # - `String, nil` — Comma-joined operation names for the currently-running `Execution::Multiplex`. `nil` if all operations are anonymous.
@@ -35,7 +50,7 @@ module GraphQL
     #   operation_name() -> String | nil
     #: () -> String?
     def self.operation_name
-      if (m = Fiber[:__graphql_current_multiplex])
+      if (m = Fiber[:__graphql_current_multiplex]&.value)
         m.context[:__graphql_current_operation_name] ||= begin
           names = m.queries.map { |q| q.selected_operation_name }
           if names.all?(&:nil?)
@@ -76,7 +91,7 @@ module GraphQL
     #   dataloader_source_class() -> Class | nil
     #: () -> singleton(GraphQL::Dataloader::Source)?
     def self.dataloader_source_class
-      Fiber[:__graphql_current_dataloader_source]&.class
+      dataloader_source&.class
     end
 
     # **Returns**
@@ -87,7 +102,7 @@ module GraphQL
     #   dataloader_source() -> GraphQL::Dataloader::Source | nil
     #: () -> GraphQL::Dataloader::Source?
     def self.dataloader_source
-      Fiber[:__graphql_current_dataloader_source]
+      Fiber[:__graphql_current_dataloader_source]&.value
     end
   end
 end

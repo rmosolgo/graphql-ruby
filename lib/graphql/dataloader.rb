@@ -166,8 +166,8 @@ module GraphQL
     #
     # :call-seq:
     #   yield(source:) -> void
-    def yield(source = Fiber[:__graphql_current_dataloader_source])
-      trace = Fiber[:__graphql_current_multiplex]&.current_trace
+    def yield(source = Fiber[:__graphql_current_dataloader_source]&.value)
+      trace = Fiber[:__graphql_current_multiplex]&.value&.current_trace
       trace&.dataloader_fiber_yield(source)
       Fiber.yield
       trace&.dataloader_fiber_resume(source)
@@ -249,7 +249,7 @@ module GraphQL
     # :call-seq:
     #   run(nil | Execution::Multiplex trace_query_lazy:)
     def run(trace_query_lazy: nil)
-      trace = Fiber[:__graphql_current_multiplex]&.current_trace
+      trace = Fiber[:__graphql_current_multiplex]&.value&.current_trace
       jobs_fiber_limit, total_fiber_limit = calculate_fiber_limit
       job_fibers = []
       next_job_fibers = []
@@ -310,6 +310,7 @@ module GraphQL
         yield
       ensure
         cleanup_fiber
+        Fiber[:__graphql_runtime_info]&.clear
       end
     end
 
@@ -438,15 +439,18 @@ module GraphQL
       if !@pending_sources.empty?
         spawn_fiber do
           trace&.dataloader_spawn_source_fiber(@pending_sources)
+          source_reference = nil #: Current::Reference?
           # This will find sources which were enqueued during `#fetch`:
           while (source = dequeue_pending_source)
             next if !source.pending?
-            Fiber[:__graphql_current_dataloader_source] = source
+            source_reference&.clear
+            Fiber[:__graphql_current_dataloader_source] = source_reference = Current::Reference.new(source)
             trace&.begin_dataloader_source(source)
             source.run_pending_keys
             trace&.end_dataloader_source(source)
           end
         ensure
+          source_reference&.clear
           trace&.dataloader_fiber_exit
         end
       end
