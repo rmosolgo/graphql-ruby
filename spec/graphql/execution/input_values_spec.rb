@@ -227,6 +227,8 @@ describe GraphQL::Execution::InputValues do
           context[:prepared] << value
           if Array(value).include?("forbidden")
             raise GraphQL::ExecutionError, "Forbidden ID"
+          elsif Array(value).include?("malformed")
+            raise ArgumentError, "Malformed ID"
           end
           value.is_a?(Array) ? value.uniq : value
         end
@@ -244,6 +246,11 @@ describe GraphQL::Execution::InputValues do
       use GraphQL::Dataloader
       use GraphQL::Execution::Next
 
+      rescue_from(ArgumentError) do |err, _object, arguments, context, field|
+        context[:rescued] = [arguments, field.path]
+        context[:replace_errors] ? nil : raise(GraphQL::ExecutionError, err.message)
+      end
+
       def self.object_from_id(id, context)
         context[:loaded] << id
         { name: "Item #{id}" }
@@ -254,8 +261,8 @@ describe GraphQL::Execution::InputValues do
       end
     end
 
-    def pick_items(input)
-      context = { prepared: [], loaded: [] }
+    def pick_items(input, replace_errors: false)
+      context = { prepared: [], loaded: [], replace_errors: replace_errors }
       query_str = "mutation($input: PickItemsInput!) { pickItems(input: $input) { names } }"
       PrepareBeforeLoadsSchema.execute_next(query_str, variables: { "input" => input }, context: context)
     end
@@ -279,6 +286,24 @@ describe GraphQL::Execution::InputValues do
         assert_equal ["Forbidden ID"], result["errors"].map { |err| err["message"] }
         assert_equal [], result.context[:loaded]
       end
+    end
+
+    it "passes other errors to rescue_from" do
+      [
+        [{ "itemIds" => ["a", "malformed"] }, { items: ["a", "malformed"] }],
+        [{ "mainItemId" => "malformed" }, { main_item: "malformed" }],
+      ].each do |input, arguments|
+        result = pick_items(input)
+        assert_equal ["Malformed ID"], result["errors"].map { |err| err["message"] }
+        assert_equal [arguments, "Mutation.pickItems"], result.context[:rescued]
+        assert_equal [], result.context[:loaded]
+      end
+    end
+
+    it "doesn't load anything when rescue_from returns a replacement value" do
+      result = pick_items({ "mainItemId" => "malformed" }, replace_errors: true)
+      assert_equal({ "data" => { "pickItems" => { "names" => [] } } }, result.to_h)
+      assert_equal [], result.context[:loaded]
     end
   end
 end

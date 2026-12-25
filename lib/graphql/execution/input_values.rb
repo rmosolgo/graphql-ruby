@@ -109,7 +109,12 @@ module GraphQL
               end
             end
           end
-          arg_value = treat_as_type.new(nil, ruby_kwargs: new_arg_value, context: @query.context, defaults_used: nil)
+          arg_value = begin
+            treat_as_type.new(nil, ruby_kwargs: new_arg_value, context: @query.context, defaults_used: nil)
+          rescue StandardError => err
+            load_after_prepare = nil
+            handle_prepare_error(err, new_arg_value, field_resolve_step)
+          end
           if field_resolve_step
             load_after_prepare&.each do |inner_arg_defn|
               inner_arg_key = inner_arg_defn.keyword
@@ -124,9 +129,7 @@ module GraphQL
           arg_value = begin
             argument_definition.prepare_value(nil, arg_value, context: @query.context)
           rescue StandardError => err
-            handled_err = @schema.handle_or_reraise(@query.context, err, object: nil, arguments: argument_values, field: field_resolve_step&.field_definition)
-            raise handled_err if handled_err.is_a?(GraphQL::RuntimeError)
-            handled_err
+            handle_prepare_error(err, argument_values, field_resolve_step)
           end
         end
 
@@ -136,6 +139,12 @@ module GraphQL
           argument_values[argument_key] = arg_value
         end
         nil
+      end
+
+      def handle_prepare_error(err, arguments, field_resolve_step)
+        handled_err = @schema.handle_or_reraise(@query.context, err, object: nil, arguments: arguments, field: field_resolve_step&.field_definition)
+        raise handled_err if handled_err.is_a?(GraphQL::RuntimeError)
+        handled_err
       end
 
       def load_argument_value(argument_values, argument_key, argument_definition, arg_value, field_resolve_step)
