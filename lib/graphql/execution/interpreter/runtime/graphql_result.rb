@@ -119,6 +119,7 @@ module GraphQL
           end
 
           def delete(key)
+            @graphql_merged_into&.delete(key)
             @graphql_metadata && @graphql_metadata.delete(key)
             @graphql_result_data.delete(key)
           end
