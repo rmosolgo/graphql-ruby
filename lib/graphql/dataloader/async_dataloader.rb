@@ -32,7 +32,7 @@ module GraphQL
         @pending_run = Run.new(self, total_fiber_limit, jobs_fiber_limit)
       end
 
-      def yield(source = Fiber[:__graphql_current_dataloader_source])
+      def yield(source = Fiber[:__graphql_current_dataloader_source]&.value)
         task = Async::Task.current
         run = task.graphql_async_dataloader_run
         trace = run.trace
@@ -242,7 +242,7 @@ module GraphQL
       end
 
       def run(trace_query_lazy: nil)
-        trace = Fiber[:__graphql_current_multiplex]&.current_trace
+        trace = Fiber[:__graphql_current_multiplex]&.value&.current_trace
         run = @pending_run || current_task_run || raise(GraphQL::Error, "No available Run, GraphQL-Ruby internal bug")
         @pending_run = nil
         run.trace = trace
@@ -344,6 +344,7 @@ module GraphQL
         trace = run.trace
         num_tasks.times do
           new_task = Async::Task.new(run.root_task) do |task|
+            source_reference = nil #: Current::Reference?
             task.graphql_async_dataloader_run = run
             task.graphql_async_dataloader_condition = condition
             set_fiber_variables(fiber_vars)
@@ -356,7 +357,8 @@ module GraphQL
             when :sources
               trace&.dataloader_spawn_source_fiber(pending_work)
               while (source = pending_work.shift)
-                Fiber[:__graphql_current_dataloader_source] = source
+                source_reference&.clear
+                Fiber[:__graphql_current_dataloader_source] = source_reference = Current::Reference.new(source)
                 trace&.begin_dataloader_source(source)
                 source.run_pending_keys
                 trace&.end_dataloader_source(source)
@@ -371,6 +373,8 @@ module GraphQL
             run.push_task_message(:finished_task, task)
           ensure
             cleanup_fiber
+            Fiber[:__graphql_runtime_info]&.clear
+            source_reference&.clear
             trace&.dataloader_fiber_exit
           end
           run.push_task_message(:started_task, new_task)

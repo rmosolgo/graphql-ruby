@@ -77,7 +77,7 @@ module GraphQL
 
       def execute
         previous_multiplex = Fiber[:__graphql_current_multiplex]
-        Fiber[:__graphql_current_multiplex] = @multiplex
+        Fiber[:__graphql_current_multiplex] = multiplex_reference = Current::Reference.new(@multiplex)
         isolated_steps = [[]]
         trace = @multiplex.current_trace
         queries = @multiplex.queries
@@ -176,6 +176,7 @@ module GraphQL
         end
       ensure
         Fiber[:__graphql_current_multiplex] = previous_multiplex
+        multiplex_reference&.clear
       end
 
       def gather_selections(type_defn, ast_selections, selections_step, query, all_selections, prototype_result, into:, inlined_fragments: nil)
