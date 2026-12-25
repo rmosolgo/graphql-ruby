@@ -14,7 +14,6 @@ module GraphQL
         @results = results
         @query = query
         @graphql_objects = nil
-        @all_selections = nil
         @killed = false
         @clobber = clobber
       end
@@ -30,14 +29,14 @@ module GraphQL
       end
 
       def call
-        @all_selections = [{}, (prototype_result = {})]
-        @runner.gather_selections(@parent_type, @selections, self, self.query, @all_selections, @all_selections[1], into: @all_selections[0])
+        all_selections = [{}, (prototype_result = {})]
+        @runner.gather_selections(@parent_type, @selections, self, self.query, all_selections, all_selections[1], into: all_selections[0])
         continue_selections = []
         i = 0
-        l = @all_selections.length
+        l = all_selections.length
         while i < l
-          grouped_selections = @all_selections[i]
-          selections_prototype_result = @all_selections[i + 1] #: as !nil
+          grouped_selections = all_selections[i]
+          selections_prototype_result = all_selections[i + 1] #: as !nil
           if (directives_owner = grouped_selections.delete(:__node))
             directives = directives_owner.directives
             continue_execution = true #: bool
