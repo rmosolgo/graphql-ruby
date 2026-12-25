@@ -2005,4 +2005,91 @@ describe GraphQL::Dataloader do
       assert_equal 2, dataloader_result["data"]["foo"]["dataloaderValue"]["id"]
     end
   end
+
+  describe "lazy object fields whose type authorizes lazily" do
+    class LazyObjectFieldAuthSchema < GraphQL::Schema
+      class AuthSource < GraphQL::Dataloader::Source
+        def fetch(ids)
+          ids.map { |id| id != 3 }
+        end
+      end
+
+      class Child < GraphQL::Schema::Object
+        field :id, Integer
+
+        def self.authorized?(obj, ctx)
+          request = ctx.dataloader.with(AuthSource).request(obj[:id])
+          GraphQL::Execution::Lazy.new { request.load }
+        end
+      end
+
+      class Parent < GraphQL::Schema::Object
+        field :id, Integer
+        field :child, Child
+        field :non_null_child, Child, null: false
+
+        def child
+          GraphQL::Execution::Lazy.new { { id: object[:id] } }
+        end
+
+        def non_null_child
+          child
+        end
+      end
+
+      class Query < GraphQL::Schema::Object
+        field :parents, [Parent, null: true] do
+          argument :count, Integer
+        end
+
+        def parents(count:)
+          (1..count).map { |id| { id: id } }
+        end
+      end
+
+      class Trace < GraphQL::Tracing::Trace
+        attr_reader :execution_fibers
+
+        def dataloader_spawn_execution_fiber(jobs)
+          @execution_fibers ||= 0
+          @execution_fibers += 1
+          super
+        end
+      end
+
+      query(Query)
+      use GraphQL::Dataloader
+    end
+
+    def execution_fibers_for(count)
+      trace = LazyObjectFieldAuthSchema::Trace.new
+      LazyObjectFieldAuthSchema.execute_legacy("{ parents(count: #{count}) { child { id } } }", context: { trace: trace })
+      trace.execution_fibers
+    end
+
+    it "spawns as many execution fibers for twenty objects as for one" do
+      assert_equal execution_fibers_for(1), execution_fibers_for(20)
+    end
+
+    it "returns nil for unauthorized objects" do
+      res = LazyObjectFieldAuthSchema.execute_legacy("{ parents(count: 4) { id child { id } } }")
+      expected_parents = [
+        { "id" => 1, "child" => { "id" => 1 } },
+        { "id" => 2, "child" => { "id" => 2 } },
+        { "id" => 3, "child" => nil },
+        { "id" => 4, "child" => { "id" => 4 } },
+      ]
+      assert_equal({ "data" => { "parents" => expected_parents } }, res.to_h)
+
+      res = LazyObjectFieldAuthSchema.execute_legacy("{ parents(count: 4) { id nonNullChild { id } } }")
+      expected_parents = [
+        { "id" => 1, "nonNullChild" => { "id" => 1 } },
+        { "id" => 2, "nonNullChild" => { "id" => 2 } },
+        nil,
+        { "id" => 4, "nonNullChild" => { "id" => 4 } },
+      ]
+      assert_equal expected_parents, res["data"]["parents"]
+      assert_equal [["parents", 2, "nonNullChild"]], res["errors"].map { |err| err["path"] }
+    end
+  end
 end
