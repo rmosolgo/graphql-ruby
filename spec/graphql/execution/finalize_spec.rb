@@ -828,6 +828,71 @@ class ExecutionFinalizeTest < Minitest::Test
     assert_equal expected, exec_test(schema, query, source)
   end
 
+  def test_reports_nested_errors_next_to_null_list_items
+    schema = "type Node { id: ID! } type Test { opt: Node } type Query { test: [Test] }"
+    source = { "test" => [{ "opt" => { "id" => nil } }, nil] }
+    expected = {
+      "data" => { "test" => [{ "opt" => nil }, nil] },
+      "errors" => [{
+        "message" => "Cannot return null for non-nullable field Node.id",
+        "path" => ["test", 0, "opt", "id"],
+        "locations" => [{ "line" => 1, "column" => 16 }],
+      }],
+    }
+
+    assert_equal expected, exec_test(schema, "{ test { opt { id } } }", source)
+  end
+
+  def test_ignores_selections_skipped_by_directives
+    schema = "type Query { reqField: [String]! }"
+    expected = {
+      "data" => nil,
+      "errors" => [{
+        "message" => "Cannot return null for non-nullable field Query.reqField",
+        "path" => ["reqField"],
+        "locations" => [{ "line" => 1, "column" => 28 }],
+      }],
+    }
+    assert_equal expected, exec_test(schema, "{ reqField @skip(if: true) reqField }", { "reqField" => nil })
+
+    schema = "type Test { req: String! } type Query { test: [Test!]! }"
+    source = { "test" => [{ "req" => GraphQL::ExecutionError.new("boom") }] }
+    expected = {
+      "data" => nil,
+      "errors" => [{
+        "message" => "boom",
+        "path" => ["test", 0, "req"],
+        "locations" => [{ "line" => 1, "column" => 50 }],
+      }],
+    }
+    assert_equal expected, exec_test(schema, "{ test @include(if: false) { __typename } test { req __typename } }", source)
+  end
+
+  def test_runs_finalizers_once_for_repeated_selections
+    schema = "type Test { req: [String!]! } type Query { test: Test reqField: [String!]! }"
+    source = {
+      "test" => { "req" => [nil] },
+      "reqField" => [nil, "b"],
+    }
+    expected = {
+      "data" => nil,
+      "errors" => [
+        {
+          "message" => "Cannot return null for non-nullable element of type 'String!' for Test.req",
+          "path" => ["test", "req", 0],
+          "locations" => [{ "line" => 1, "column" => 10 }, { "line" => 1, "column" => 14 }],
+        },
+        {
+          "message" => "Cannot return null for non-nullable element of type 'String!' for Query.reqField",
+          "path" => ["reqField", 0],
+          "locations" => [{ "line" => 1, "column" => 20 }],
+        },
+      ],
+    }
+
+    assert_equal expected, exec_test(schema, "{ test { req req } reqField }", source)
+  end
+
   def test_formats_errors_with_extensions
     schema = "type Query { test: String! }"
     source = {
