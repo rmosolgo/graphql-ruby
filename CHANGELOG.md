@@ -10,6 +10,35 @@
 
 ### Bug fixes
 
+### 2.6.17 (22 Dec 2026)
+
+### Bug fixes 
+
+- Sentry: properly finish child spans #5909
+- `Execution::Next`: lots of runtime fixes and performance improvements  #5924 #5906 #5925 #5934 #5935 #5938 #5949 #5951
+- Fix `#itself` usage #5923 
+- Fix tests #5941 #5974
+- Connections: memoize cursor encoder per connection: #5946 
+- Runtime: speed up lazy resolution check #5948 
+- Restore calls to `InputObject.validate_non_null_input` for variable values #5945 
+- Connections: skip redundant auth checks #5947 
+- SDL: preserve schema descriptions #5979
+- Parser: handle CR and tabs properly #5978
+- Parser: print float literals as out-of-range floats so that the resulting doc is re-parseable #5976 
+- Validation: properly compare input arguments across fields #5972 
+- SDL: correctly handle `"""` in descriptions 
+- Legacy execution: use `null` for missing variables in list arguments #5969 
+- `@oneOf`: reject null in variable default values #5970 
+- `.from_definition`: prevent `extend` from modifying built-in default scalars #5968 
+- Validation: improve field merge detection #5971 
+- `.from_definition`: reject duplicate non-repeatable directives #5966
+- `.from_definition`: validate callables in `ResolveMap` #5964
+- Printer: handle missing interfaces or union types #5962 
+- Parser: reject empty SDL extensions #5960
+- `.from_definition`: apply root types from `extend schema` #5956
+- `BlockString`: don't break long lines #5958
+- `Query.logger`: defer logger creation until first use #5939
+
 # 2.6.16 (17 Nov 2026)
 
 ## Security

@@ -2,5 +2,5 @@
 #--
 # typed: strict
 module GraphQL
-  VERSION = "2.6.16"
+  VERSION = "2.6.17"
 end

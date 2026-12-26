@@ -146,9 +146,7 @@ Marks an element of a GraphQL schema as no longer supported.
 """
 directive @deprecated(
   """
-  Explains why this element was deprecated, usually also including a suggestion
-  for how to access supported similar data. Formatted in
-  [Markdown](https://daringfireball.net/projects/markdown/).
+  Explains why this element was deprecated, usually also including a suggestion for how to access supported similar data. Formatted in [Markdown](https://daringfireball.net/projects/markdown/).
   """
   reason: String = "No longer supported"
 ) on ARGUMENT_DEFINITION | ENUM_VALUE | FIELD_DEFINITION | INPUT_FIELD_DEFINITION
@@ -191,15 +189,12 @@ directive @specifiedBy(
 """
 A Directive provides a way to describe alternate runtime execution and type validation behavior in a GraphQL document.
 
-In some cases, you need to provide options to alter GraphQL's execution behavior
-in ways field arguments will not suffice, such as conditionally including or
-skipping a field. Directives provide this by describing additional information
-to the executor.
+In some cases, you need to provide options to alter GraphQL's execution behavior in ways field arguments will not suffice, such as conditionally including or skipping a field. Directives provide this by describing additional information to the executor.
 """
 type __Directive {
   args(includeDeprecated: Boolean = false): [__InputValue!]!
   description: String
-  isRepeatable: Boolean
+  isRepeatable: Boolean!
   locations: [__DirectiveLocation!]!
   name: String!
   onField: Boolean! @deprecated(reason: "Use `locations`.")
@@ -208,8 +203,7 @@ type __Directive {
 }
 
 """
-A Directive can be adjacent to many parts of the GraphQL language, a
-__DirectiveLocation describes one such possible adjacencies.
+A Directive can be adjacent to many parts of the GraphQL language, a __DirectiveLocation describes one such possible adjacencies.
 """
 enum __DirectiveLocation {
   """
@@ -309,9 +303,7 @@ enum __DirectiveLocation {
 }
 
 """
-One possible value for a given Enum. Enum values are unique values, not a
-placeholder for a string or numeric value. However an Enum value is returned in
-a JSON response as a string.
+One possible value for a given Enum. Enum values are unique values, not a placeholder for a string or numeric value. However an Enum value is returned in a JSON response as a string.
 """
 type __EnumValue {
   deprecationReason: String
@@ -321,8 +313,7 @@ type __EnumValue {
 }
 
 """
-Object and Interface types are described by a list of Fields, each of which has
-a name, potentially a list of arguments, and a return type.
+Object and Interface types are described by a list of Fields, each of which has a name, potentially a list of arguments, and a return type.
 """
 type __Field {
   args(includeDeprecated: Boolean = false): [__InputValue!]!
@@ -334,9 +325,7 @@ type __Field {
 }
 
 """
-Arguments provided to Fields or Directives and the input fields of an
-InputObject are represented as Input Values which describe their type and
-optionally a default value.
+Arguments provided to Fields or Directives and the input fields of an InputObject are represented as Input Values which describe their type and optionally a default value.
 """
 type __InputValue {
   """
@@ -351,9 +340,7 @@ type __InputValue {
 }
 
 """
-A GraphQL Schema defines the capabilities of a GraphQL server. It exposes all
-available types and directives on the server, as well as the entry points for
-query, mutation, and subscription operations.
+A GraphQL Schema defines the capabilities of a GraphQL server. It exposes all available types and directives on the server, as well as the entry points for query, mutation, and subscription operations.
 """
 type __Schema {
   description: String
@@ -385,14 +372,9 @@ type __Schema {
 }
 
 """
-The fundamental unit of any GraphQL Schema is the type. There are many kinds of
-types in GraphQL as represented by the `__TypeKind` enum.
+The fundamental unit of any GraphQL Schema is the type. There are many kinds of types in GraphQL as represented by the `__TypeKind` enum.
 
-Depending on the kind of a type, certain fields describe information about that
-type. Scalar types provide no information beyond a name and description, while
-Enum types provide their values. Object and Interface types provide the fields
-they describe. Abstract types, Union and Interface, provide the Object types
-possible at runtime. List and NonNull types compose other types.
+Depending on the kind of a type, certain fields describe information about that type. Scalar types provide no information beyond a name and description, while Enum types provide their values. Object and Interface types provide the fields they describe. Abstract types, Union and Interface, provide the Object types possible at runtime. List and NonNull types compose other types.
 """
 type __Type {
   description: String
@@ -400,7 +382,7 @@ type __Type {
   fields(includeDeprecated: Boolean = false): [__Field!]
   inputFields(includeDeprecated: Boolean = false): [__InputValue!]
   interfaces: [__Type!]
-  isOneOf: Boolean!
+  isOneOf: Boolean
   kind: __TypeKind!
   name: String
   ofType: __Type
@@ -458,6 +440,26 @@ GRAPHQL
   end
 
   describe ".print_schema" do
+    it "doesn't add line breaks to long descriptions" do
+      # This line is long enough that it used to be wrapped by the printer,
+      # which turned the JSON string in this Markdown code block into invalid JSON:
+      json_line = %|{"message": "This is a long JSON string value that the schema printer used to wrap in the middle of the string, which made the JSON invalid", "count": 1}|
+      long_description = "Example request body:\n\n```json\n#{json_line}\n```"
+
+      query_type = Class.new(GraphQL::Schema::Object) do
+        graphql_name "LongDescriptionQuery"
+        description long_description
+        field :ok, GraphQL::Types::Boolean
+      end
+      schema = Class.new(GraphQL::Schema) { query(query_type) }
+
+      printed = GraphQL::Schema::Printer.print_schema(schema)
+      assert_includes printed, long_description
+
+      reparsed_description = GraphQL::Schema.from_definition(printed).types["LongDescriptionQuery"].description
+      assert_equal long_description, reparsed_description
+    end
+
     it "includes schema definition when query root name doesn't match convention" do
       custom_query = Class.new(PrinterTestSchema::Query) { graphql_name "MyQueryRoot" }
       custom_schema = Class.new(PrinterTestSchema) { query(custom_query) }
@@ -923,6 +925,38 @@ SCHEMA
 
       assert_includes GraphQL::Schema::Printer.new(schema).print_schema, expected
     end
+  end
+
+  it "escapes triple quotes in descriptions" do
+    query_type = Class.new(GraphQL::Schema::Object) do
+      graphql_name "Query"
+      description 'Python docstrings look like """this"""'
+      field :int, Integer do
+        argument :arg, Integer, required: false, description: 'An """argument"""'
+      end
+    end
+    schema = Class.new(GraphQL::Schema) { query(query_type) }
+
+    expected = <<SCHEMA
+"""
+Python docstrings look like \\"""this\\"""
+"""
+type Query {
+  int(
+    """
+    An \\"""argument\\"""
+    """
+    arg: Int
+  ): Int
+}
+SCHEMA
+
+    str = schema.to_definition
+    assert_equal expected, str
+
+    reparsed_schema = GraphQL::Schema.from_definition(str)
+    assert_equal 'Python docstrings look like """this"""', reparsed_schema.query.description
+    assert_equal str, reparsed_schema.to_definition
   end
 
   it "prints schemas from class" do

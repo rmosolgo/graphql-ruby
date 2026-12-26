@@ -333,6 +333,24 @@ type Query {
       refute_nil GraphQL::Schema.from_definition(schema)
     end
 
+    it 'supports schema descriptions' do
+      schema = <<-SCHEMA
+"""
+My API
+"""
+schema {
+  query: Query
+}
+
+type Query {
+  f1: Int
+}
+      SCHEMA
+
+      built_schema = assert_schema_and_compare_output(schema)
+      assert_equal "My API", built_schema.description
+    end
+
     it 'maintains built-in directives' do
       schema = <<-SCHEMA
 schema {
@@ -1116,6 +1134,37 @@ SCHEMA
       assert_equal 'Must provide only one schema definition.', err.message
     end
 
+    it 'Rejects non-repeatable directives applied twice to the same node' do
+      [
+        "scalar T @a @a\ntype Query { t:T }",
+        "scalar T\nextend scalar T @a @a\ntype Query { t:T }",
+        "type Query { t: Int @a @a }",
+        "type Query { t(x: Int @a @a): Int }",
+        "enum E { X @a @a }\ntype Query { e: E }",
+        "input I { x: Int @a @a }\ntype Query { t(i: I): Int }",
+      ].each do |type_definitions|
+        schema = "directive @a on SCALAR | OBJECT | FIELD_DEFINITION | ARGUMENT_DEFINITION | INPUT_FIELD_DEFINITION | ENUM_VALUE\n#{type_definitions}"
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError, type_definitions) do
+          GraphQL::Schema.from_definition(schema)
+        end
+        assert_includes err.message, "Directive @a is not repeatable, but it is applied"
+        assert_match(/\(at \d+:\d+ and \d+:\d+\)\.\z/, err.message)
+      end
+    end
+
+    it 'Allows repeatable directives applied twice to the same node' do
+      schema = <<-SCHEMA
+directive @a repeatable on FIELD_DEFINITION
+
+type Query {
+  t: Int @a @a
+}
+SCHEMA
+
+      built_schema = GraphQL::Schema.from_definition(schema)
+      assert_equal ["a", "a"], built_schema.get_type("Query").get_field("t").directives.map(&:graphql_name)
+    end
+
     it 'Requires a query type' do
       schema = <<-SCHEMA
 schema {
@@ -1354,6 +1403,33 @@ SCHEMA
       GRAPHQL
 
       assert_equal({ "str" => "abc", "int" => 123 }, result["data"])
+    end
+
+    it "rejects a non-callable resolver when building the schema" do
+      err = assert_raises(ArgumentError) {
+        GraphQL::Schema.from_definition(definition, default_resolve: { Query: { hello: "not callable" } })
+      }
+      assert_includes err.message, "Query.hello"
+      assert_includes err.message, '"not callable" (String)'
+    end
+
+    it "rejects a non-callable scalar coercion function when building the schema" do
+      err = assert_raises(ArgumentError) {
+        GraphQL::Schema.from_definition(definition, default_resolve: { "Date" => { "coerce_input" => 123 } })
+      }
+      assert_includes err.message, "Date.coerce_input"
+      assert_includes err.message, "123 (Integer)"
+    end
+
+    it "accepts resolvers that respond to `call` without being procs" do
+      callable_resolver = Class.new {
+        def call(obj, args, ctx)
+          Something.new
+        end
+      }.new
+      schema = GraphQL::Schema.from_definition(definition, default_resolve: { "Query" => { "hello" => callable_resolver } })
+      result = schema.execute("query { hello { capitalize(word: \"hello\") }}")
+      assert_equal(result.to_json,'{"data":{"hello":{"capitalize":"HELLO"}}}')
     end
 
     it "doesn't warn about method conflicts" do
@@ -1734,6 +1810,257 @@ type ReachableType implements Node {
     assert_equal schema_sdl, schema.to_definition
   end
 
+  describe "root operation types in `extend schema`" do
+    it "uses a query type declared in an extension when there is no `Query` type" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        extend schema {
+          query: CustomQuery
+        }
+
+        type CustomQuery {
+          something: Int
+        }
+      EOS
+
+      assert_equal "CustomQuery", schema.query.graphql_name
+      assert_nil schema.mutation
+      assert_nil schema.subscription
+      assert_equal({ "data" => { "something" => 1 } }, schema.execute("{ something }", root_value: OpenStruct.new(something: 1)))
+    end
+
+    it "uses mutation and subscription types declared in an extension" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        type MySubscription {
+          somethingHappened: Int
+        }
+
+        extend schema {
+          mutation: MyMutation
+          subscription: MySubscription
+        }
+      EOS
+
+      assert_equal "Query", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal "MySubscription", schema.subscription.graphql_name
+    end
+
+    it "prefers a type declared in an extension over a type with the default name" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        type Query {
+          something: Int
+        }
+
+        type Mutation {
+          unused: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        extend schema {
+          mutation: MyMutation
+        }
+      EOS
+
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal ["doSomething"], schema.mutation.fields.keys
+    end
+
+    it "combines a schema definition with extensions" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        schema {
+          query: MyQuery
+        }
+
+        extend schema {
+          mutation: MyMutation
+        }
+
+        extend schema {
+          subscription: MySubscription
+        }
+
+        type MyQuery {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+
+        type MySubscription {
+          somethingHappened: Int
+        }
+      EOS
+
+      assert_equal "MyQuery", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal "MySubscription", schema.subscription.graphql_name
+    end
+
+    it "uses extensions when the schema definition doesn't declare any root operation types" do
+      document = GraphQL::Language::Parser.parse(<<~EOS)
+        extend schema {
+          mutation: MyMutation
+        }
+
+        directive @customDirective on SCHEMA
+
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+      # The parser requires a `schema { ... }` block to contain a root operation type,
+      # so build the directives-only schema definition by hand:
+      schema_definition = GraphQL::Language::Nodes::SchemaDefinition.new(
+        directives: [GraphQL::Language::Nodes::Directive.new(name: "customDirective")]
+      )
+      document = GraphQL::Language::Nodes::Document.new(definitions: [schema_definition, *document.definitions])
+
+      schema = GraphQL::Schema::BuildFromDefinition.from_document(GraphQL::Schema, document, default_resolve: {})
+      assert_equal "Query", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_nil schema.subscription
+      assert_equal ["customDirective"], schema.schema_directives.map(&:graphql_name)
+    end
+
+    it "applies directives on an extension that declares root types" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        extend schema @customDirective {
+          mutation: MyMutation
+        }
+
+        directive @customDirective on SCHEMA
+
+        type Query {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+
+      assert_equal "MyMutation", schema.mutation.graphql_name
+      assert_equal ["customDirective"], schema.schema_directives.map(&:graphql_name)
+    end
+
+    it "raises when an extension names a type that isn't in the document" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type Query {
+            something: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+        EOS
+      end
+      assert_equal 'Specified mutation type "MyMutation" not found in document.', err.message
+    end
+
+    it "raises when a root operation type is declared twice with different names" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          schema {
+            query: MyQuery
+          }
+
+          extend schema {
+            query: OtherQuery
+          }
+
+          type MyQuery {
+            something: Int
+          }
+
+          type OtherQuery {
+            somethingElse: Int
+          }
+        EOS
+      end
+      assert_equal 'Must provide only one query type in schema definition or extensions, found "MyQuery" and "OtherQuery".', err.message
+
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type Query {
+            something: Int
+          }
+
+          type MyMutation {
+            doSomething: Int
+          }
+
+          type OtherMutation {
+            doSomethingElse: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+
+          extend schema {
+            mutation: OtherMutation
+          }
+        EOS
+      end
+      assert_equal 'Must provide only one mutation type in schema definition or extensions, found "MyMutation" and "OtherMutation".', err.message
+    end
+
+    it "allows a root operation type to be repeated with the same name" do
+      schema = GraphQL::Schema.from_definition(<<~EOS)
+        schema {
+          query: MyQuery
+        }
+
+        extend schema {
+          query: MyQuery
+          mutation: MyMutation
+        }
+
+        type MyQuery {
+          something: Int
+        }
+
+        type MyMutation {
+          doSomething: Int
+        }
+      EOS
+
+      assert_equal "MyQuery", schema.query.graphql_name
+      assert_equal "MyMutation", schema.mutation.graphql_name
+    end
+
+    it "still requires a query type" do
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+        GraphQL::Schema.from_definition(<<~EOS)
+          type MyMutation {
+            doSomething: Int
+          }
+
+          extend schema {
+            mutation: MyMutation
+          }
+        EOS
+      end
+      assert_equal 'Must provide schema definition with query type or a type named Query.', err.message
+    end
+  end
 
   it "supports extending schemas with directives" do
     schema_sdl = <<~EOS
@@ -2012,6 +2339,22 @@ type ReachableType implements Node {
       assert_equal ["a", "b"], schema.get_type("T").directives.map(&:graphql_name).sort
     end
 
+    it "Doesn't extend built-in scalars, which are shared with other schemas" do
+      GraphQL::Schema::BUILT_IN_TYPES.each do |name, built_in_type|
+        directives_before = built_in_type.directives
+        sdl = %|
+          directive @a(b: String) on SCALAR
+          extend scalar #{name} @a(b: "c")
+          type Query { t: #{name} }
+        |
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError) do
+          GraphQL::Schema.from_definition(sdl)
+        end
+        assert_equal "Built-in scalar \"#{name}\" can't be extended.", err.message
+        assert_equal directives_before, built_in_type.directives
+      end
+    end
+
     it "Extends enum types with values and directives" do
       sdl = %|
         directive @a on ENUM
@@ -2051,6 +2394,82 @@ type ReachableType implements Node {
       schema = GraphQL::Schema.from_definition(sdl)
       assert_equal ["A", "B"], schema.possible_types(schema.get_type("T")).map(&:graphql_name).sort
       assert_equal ["a", "b"], schema.get_type("T").directives.map(&:graphql_name).sort
+    end
+
+    it "Keeps repeatable directives on a type definition and its extension" do
+      sdl = %|
+        directive @a repeatable on SCALAR
+        scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      schema = GraphQL::Schema.from_definition(sdl)
+      assert_equal ["a", "a"], schema.get_type("T").directives.map(&:graphql_name)
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension" do
+      sdl = %|
+        directive @a on SCALAR
+        scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+      assert_match(/\(at \d+:\d+ and \d+:\d+\)\.\z/, err.message)
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension, for each kind of type" do
+      {
+        "SCALAR" => ["scalar T @a", "extend scalar T @a", "type Query { t:T }"],
+        "OBJECT" => ["type T @a { a:Int }", "extend type T @a { b:Int }", "type Query { t:T }"],
+        "INTERFACE" => ["interface T @a { a:Int }", "extend interface T @a { b:Int }", "type Q implements T { a:Int b:Int }", "type Query { t:Q }"],
+        "UNION" => ["union T @a = A", "extend union T @a = A", "type A { a:Int }", "type Query { t:T }"],
+        "ENUM" => ["enum T @a { YES }", "extend enum T @a { NO }", "type Query { t:T }"],
+        "INPUT_OBJECT" => ["input T @a { a:Int }", "extend input T @a { b:Int }", "type Query { t(i:T):Int }"],
+      }.each do |location, lines|
+        definition, extension, *other_definitions = lines
+        sdl = (["directive @a on #{location}", definition, extension] + other_definitions).join("\n")
+        err = assert_raises(GraphQL::Schema::InvalidDocumentError, "#{location} definition and extension") do
+          GraphQL::Schema.from_definition(sdl)
+        end
+        kind = definition.split(" ").first
+        assert_includes err.message, "Directive @a is not repeatable, but it is applied to #{kind} T more than once"
+      end
+    end
+
+    it "Rejects non-repeatable directives on a type definition and its extension, when the extension comes first" do
+      sdl = %|
+        directive @a on SCALAR
+        extend scalar T @a
+        scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+    end
+
+    it "Rejects non-repeatable directives on two extensions of a type" do
+      sdl = %|
+        directive @a on SCALAR
+        scalar T
+        extend scalar T @a
+        extend scalar T @a
+        type Query { t:T }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to scalar T more than once"
+    end
+
+    it "Rejects non-repeatable directives on the schema definition and its extension" do
+      sdl = %|
+        directive @a on SCHEMA
+        schema @a { query: Query }
+        extend schema @a
+        type Query { t:Int }
+      |
+      err = assert_raises(GraphQL::Schema::InvalidDocumentError) { GraphQL::Schema.from_definition(sdl) }
+      assert_includes err.message, "Directive @a is not repeatable, but it is applied to the schema more than once"
     end
   end
 

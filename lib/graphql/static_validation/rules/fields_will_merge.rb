@@ -455,7 +455,7 @@ module GraphQL
         if args.empty?
           [node.name, defn.object_id]
         else
-          [node.name, defn.object_id, args.map { |a| [a.name, serialize_arg(a.value)] }]
+          [node.name, defn.object_id, args.map { |a| [a.name, comparable_arg(a.value)] }]
         end
       end
 
@@ -586,14 +586,15 @@ module GraphQL
         # Prevent infinite recursion from cyclic fragments
         return if node1.equal?(node2)
 
-        inner = @compared_sub_selections[node1]
-        if inner
-          return if inner.key?(node2)
-          inner[node2] = true
+        # Like `field_groups_already_compared?`, a mutually exclusive comparison doesn't cover a non-exclusive one
+        inner = (@compared_sub_selections[node1] ||= {}.compare_by_identity)
+        comparison_state = inner[node2]
+        if mutually_exclusive
+          return if comparison_state
+          inner[node2] = EXCLUSIVE_COMPARISON
         else
-          inner = {}.compare_by_identity
-          inner[node2] = true
-          @compared_sub_selections[node1] = inner
+          return if comparison_state == NONEXCLUSIVE_COMPARISON
+          inner[node2] = NONEXCLUSIVE_COMPARISON
         end
 
         return_type1 = field1.unwrapped_return_type
@@ -681,7 +682,19 @@ module GraphQL
           argument2 = arguments2.find { |argument| argument.name == argument1.name }
           return false if argument2.nil?
 
-          serialize_arg(argument1.value) == serialize_arg(argument2.value)
+          comparable_arg(argument1.value) == comparable_arg(argument2.value)
+        end
+      end
+
+      # Like `serialize_arg`, but with input object fields in a fixed order, because their order doesn't change the value
+      def comparable_arg(arg_value)
+        case arg_value
+        when GraphQL::Language::Nodes::InputObject
+          "{#{arg_value.arguments.sort_by(&:name).map { |a| "#{a.name}: #{comparable_arg(a.value)}" }.join(", ")}}"
+        when Array
+          "[#{arg_value.map { |a| comparable_arg(a) }.join(", ")}]"
+        else
+          serialize_arg(arg_value)
         end
       end
 

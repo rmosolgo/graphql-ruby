@@ -40,7 +40,7 @@ module GraphQL
       attr_reader :owner
 
       def initialize(graphql_name, desc = nil, owner:, ast_node: nil, directives: nil, description: nil, comment: nil, value: NOT_CONFIGURED, deprecation_reason: nil, &block)
-        @graphql_name = graphql_name.to_s
+        @graphql_name = -graphql_name.to_s
         GraphQL::NameValidator.validate!(@graphql_name)
         @description = desc || description
         @comment = comment

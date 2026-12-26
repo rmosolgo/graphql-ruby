@@ -31,11 +31,14 @@ module GraphQL
 
       field :specifiedByURL, String, resolve_each: :resolve_specified_by_url, resolver_method: :specified_by_url
 
-      field :is_one_of, Boolean, null: false, resolve_each: :resolve_is_one_of
+      field :is_one_of, Boolean, resolve_each: :resolve_is_one_of
 
       def self.resolve_is_one_of(object, _ctx)
-        object.kind.input_object? &&
+        if object.kind.input_object?
           object.directives.any? { |d| d.graphql_name == "oneOf" }
+        else
+          nil
+        end
       end
 
       def is_one_of

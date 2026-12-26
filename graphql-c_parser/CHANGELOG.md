@@ -1,5 +1,9 @@
 # GraphQL::CParser
 
+## 1.2.3
+
+- Properly raise a parse error for out-of-range unicode escapes #5973
+
 ## 1.2.2
 
 - Position: Treat CRLF as a single newline #5888
