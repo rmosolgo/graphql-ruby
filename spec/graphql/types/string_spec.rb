@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require "spec_helper"
+require "open3"
 
 describe GraphQL::Types::String do
   let(:string_type) { GraphQL::Types::String }
@@ -12,6 +13,7 @@ describe GraphQL::Types::String do
     let(:utf_8_str) { "foobar" }
     let(:ascii_str) { "foobar".encode(Encoding::ASCII_8BIT) }
     let(:binary_str) { "\0\0\0foo\255\255\255".dup.force_encoding("BINARY") }
+    let(:invalid_utf_8_str) { "\xFF".dup.force_encoding(Encoding::UTF_8) }
 
     describe "encoding" do
       subject { string_type.coerce_isolated_result(string) }
@@ -29,6 +31,52 @@ describe GraphQL::Types::String do
 
         it "returns the string transcoded to UTF-8" do
           assert_equal subject, string.encode(Encoding::UTF_8)
+        end
+      end
+
+      it "leaves UTF-8 validation to the caller by default" do
+        assert_same invalid_utf_8_str, string_type.coerce_isolated_result(invalid_utf_8_str)
+      end
+
+      it "checks UTF-8 before serialization when validation is enabled" do
+        # The opt-in applies to the entire process.
+        output, status = Open3.capture2e(RbConfig.ruby, "-Ilib", "-e", <<~'SCRIPT')
+          require "graphql/testing/validate_string_encoding"
+
+          class Query < GraphQL::Schema::Object
+            field :name, String, hash_key: :name
+          end
+
+          class Schema < GraphQL::Schema
+            query(Query)
+            use GraphQL::Execution::Next
+          end
+
+          [:execute, :execute_next].each do |method|
+            invalid = "\xFF".dup.force_encoding(Encoding::UTF_8)
+            begin
+              Schema.public_send(method, "{ name }", root_value: { name: invalid }).to_h
+              raise "Expected a string encoding error"
+            rescue GraphQL::StringEncodingError => err
+              raise unless err.string.equal?(invalid)
+            end
+          end
+        SCRIPT
+        assert status.success?, output
+      end
+
+      it "transcodes strings without modifying the original" do
+        [false, true].each do |frozen|
+          string = "café".encode(Encoding::ISO_8859_1)
+          original_bytes = string.bytes
+          string.freeze if frozen
+
+          result = string_type.coerce_isolated_result(string)
+
+          assert_equal "café", result
+          assert_equal Encoding::UTF_8, result.encoding
+          assert_equal Encoding::ISO_8859_1, string.encoding
+          assert_equal original_bytes, string.bytes
         end
       end
 
