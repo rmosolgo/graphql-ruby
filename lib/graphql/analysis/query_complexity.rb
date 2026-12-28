@@ -13,6 +13,9 @@ module GraphQL
         @complexities_on_type_by_query = {}
         @intersect_cache = Hash.new { |h, k| h[k] = {}.compare_by_identity }.compare_by_identity
         @possible_types_cache = {}.compare_by_identity
+        @fragment_caches_by_query = {}.compare_by_identity
+        @fragment_contexts_by_query = {}.compare_by_identity
+        @merged_complexity_caches_by_query = {}.compare_by_identity
       end
 
       # Override this method to use the complexity result
@@ -75,6 +78,11 @@ module GraphQL
           @nodes = []
         end
 
+        def initialize_copy(other)
+          super
+          @nodes = @nodes.dup
+        end
+
         # **Returns**
         #
         # - `Array<GraphQL::Language::Nodes::Field>`
@@ -99,10 +107,24 @@ module GraphQL
         field_key = node.alias || node.name
 
         # Find or create a complexity scope stack for this query.
-        scopes_stack = @complexities_on_type_by_query[visitor.query] ||= [ScopedTypeComplexity.new(nil, nil, query, visitor.response_path)]
+        scopes_stack = complexity_scopes_stack(visitor.query, visitor.response_path)
 
         # Find or create the complexity costing node for this field.
-        scope = scopes_stack.last[parent_type][field_key] ||= ScopedTypeComplexity.new(parent_type, visitor.field_definition, visitor.query, visitor.response_path)
+        scopes_on_type = scopes_stack.last[parent_type]
+        if scopes_on_type.frozen?
+          scopes_on_type = scopes_on_type.dup
+          scopes_stack.last[parent_type] = scopes_on_type
+        end
+
+        scope = scopes_on_type[field_key]
+        if scope
+          if scope.frozen?
+            scope = scope.dup
+            scopes_on_type[field_key] = scope
+          end
+        else
+          scope = scopes_on_type[field_key] = ScopedTypeComplexity.new(parent_type, visitor.field_definition, visitor.query, visitor.response_path)
+        end
         scope.nodes.push(node)
         scopes_stack.push(scope)
       end
@@ -117,6 +139,51 @@ module GraphQL
         scopes_stack.pop
       end
 
+      def on_enter_fragment_spread(node, parent, visitor)
+        return unless cache_fragment_spreads?
+
+        query = visitor.query
+        contexts = @fragment_contexts_by_query[query] ||= []
+        if visitor.skipping?
+          contexts << nil
+          return SKIP_FRAGMENT_SPREAD_CHILDREN
+        end
+
+        fragment = query.fragments[node.name]
+        scopes_stack = complexity_scopes_stack(query, visitor.response_path)
+        current_scope = scopes_stack.last
+        fragment_cache = @fragment_caches_by_query[query] ||= {}.compare_by_identity
+
+        if fragment_cache.key?(fragment) && attach_fragment_scope(current_scope, fragment_cache[fragment])
+          contexts << nil
+          return SKIP_FRAGMENT_SPREAD_CHILDREN
+        elsif current_scope.empty? && fragment.selections.all? { |selection| selection.is_a?(Language::Nodes::Field) }
+          # Same-level spreads must still be inlined by the visitor for deduplication with siblings.
+          fragment_scope = ScopedTypeComplexity.new(nil, nil, query, visitor.response_path)
+          scopes_stack << fragment_scope
+          contexts << [fragment, fragment_scope]
+        else
+          contexts << nil
+        end
+
+        nil
+      end
+
+      def on_leave_fragment_spread(node, parent, visitor)
+        return unless cache_fragment_spreads?
+
+        query = visitor.query
+        context = @fragment_contexts_by_query[query].pop
+        if context
+          fragment, fragment_scope = context
+          scopes_stack = @complexities_on_type_by_query[query]
+          scopes_stack.pop
+          freeze_scope(fragment_scope)
+          (@fragment_caches_by_query[query] ||= {}.compare_by_identity)[fragment] = fragment_scope
+          attach_fragment_scope(scopes_stack.last, fragment_scope)
+        end
+      end
+
       private
 
       # **Returns**
@@ -129,6 +196,51 @@ module GraphQL
         @complexities_on_type_by_query.reduce(0) do |total, (query, scopes_stack)|
           total + merged_max_complexity_for_scopes(query, [scopes_stack.first], mode)
         end
+      end
+
+      def cache_fragment_spreads?
+        self.class == QueryComplexity
+      end
+
+      def complexity_scopes_stack(query, response_path)
+        @complexities_on_type_by_query[query] ||= [ScopedTypeComplexity.new(nil, nil, query, response_path)]
+      end
+
+      def attach_fragment_scope(target, fragment_scope)
+        has_collision = fragment_scope.any? do |type, fragment_fields|
+          if target.key?(type)
+            target_fields = target[type]
+            fragment_fields.any? { |field_key, _| target_fields.key?(field_key) }
+          else
+            false
+          end
+        end
+        return false if has_collision
+
+        fragment_scope.each do |type, fragment_fields|
+          if target.key?(type)
+            target_fields = target[type]
+            if target_fields.frozen?
+              target_fields = target_fields.dup
+              target[type] = target_fields
+            end
+            target_fields.update(fragment_fields)
+          else
+            target[type] = fragment_fields
+          end
+        end
+        true
+      end
+
+      def freeze_scope(scope)
+        return if scope.frozen?
+
+        scope.nodes.freeze
+        scope.each_value do |fields|
+          fields.each_value { |field_scope| freeze_scope(field_scope) }
+          fields.freeze
+        end
+        scope.freeze
       end
 
       # **Parameters**
@@ -161,7 +273,12 @@ module GraphQL
           possible_scope_types.delete(possible_scope_type)
         end
 
-        complexities_by_selections = {}
+        complexities_by_selections = if @fragment_caches_by_query[query]&.any?
+          query_cache = @merged_complexity_caches_by_query[query] ||= {}
+          query_cache[mode] ||= {}
+        else
+          {}
+        end
 
         # Aggregate the lexical selections that may apply to each possible type,
         # and then return the maximum cost among possible typed selections.
