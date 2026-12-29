@@ -111,6 +111,21 @@ describe GraphQL::Schema::Scalar do
       res = Jazz::Schema.execute(query_str)
       assert_includes(res["errors"][0]["message"], "Argument 'input' on Field 'echoJson' has an invalid value")
     end
+
+    it "cannot be JSON with a variable inside nested objects" do
+      {
+        "{ matches: { name: $var } }" => "{matches: {name: $var}}",
+        "{ in: { id: [$var] } }" => "{in: {id: [$var]}}",
+      }.each do |input, printed_input|
+        expected_messages = ["Argument 'input' on Field 'echoJson' has an invalid value (#{printed_input}). Expected type 'JSON!'."]
+
+        res = Jazz::Schema.execute("query($var: JSON!) { echoJson(input: #{input}) }", variables: { "var" => "x" })
+        assert_equal expected_messages, res["errors"].map { |err| err["message"] }
+
+        res = Jazz::Schema.execute("query($var: JSON!) { ...F } fragment F on Query { echoJson(input: #{input}) }", variables: { "var" => "x" })
+        assert_equal expected_messages, res["errors"].map { |err| err["message"] }
+      end
+    end
   end
 
   describe "raising CoercionError" do
