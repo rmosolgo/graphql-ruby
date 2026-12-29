@@ -86,8 +86,8 @@ module GraphQL
           when GraphQL::Language::Nodes::Directive
             context.directive_definition
           when GraphQL::Language::Nodes::InputObject
-            arg_type = context.argument_definition.type.unwrap
-            if arg_type.kind.input_object?
+            arg_type = context.argument_definition&.type&.unwrap
+            if arg_type && arg_type.kind.input_object?
               arg_type
             else
               # This is some kind of error
