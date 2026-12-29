@@ -243,4 +243,24 @@ describe GraphQL::Schema::List do
       end
     end
   end
+
+  describe "with a single value as a list default" do
+    let(:schema_string) do
+      <<~GRAPHQL
+        type Query {
+          f(a: [Int] = 1, b: [[Int]] = 2, c: [In] = {x: null}): Int
+        }
+
+        input In {
+          x: Int
+        }
+      GRAPHQL
+    end
+
+    it "loads and prints the schema" do
+      definition = GraphQL::Schema.from_definition(schema_string).to_definition
+
+      assert_includes definition, "f(a: [Int] = [1], b: [[Int]] = [[2]], c: [In] = [{x: null}]): Int"
+    end
+  end
 end
