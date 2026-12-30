@@ -49,7 +49,7 @@ module GraphQL
       end
 
       def coerce_result(value, ctx)
-        value.map { |i| i.nil? ? nil : of_type.coerce_result(i, ctx) }
+        list_value(value).map { |i| i.nil? ? nil : of_type.coerce_result(i, ctx) }
       end
 
       def coerce_input(value, ctx)
@@ -82,6 +82,12 @@ module GraphQL
       end
 
       private
+
+      # A single value is valid where a list is expected, e.g. `a: [Int] = 1`.
+      # Unlike `ensure_array`, this keeps other enumerables as they are.
+      def list_value(value)
+        value.is_a?(Hash) || !value.respond_to?(:map) ? [value] : value
+      end
 
       def ensure_array(value)
         # `Array({ a: 1 })` makes `[[:a, 1]]`, so do it manually

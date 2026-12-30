@@ -223,7 +223,9 @@ module GraphQL
         when "NON_NULL"
           build_default_value(default_value, type.of_type)
         when "LIST"
-          default_value.to_a.map { |v| build_default_value(v, type.of_type) }
+          # A single value is valid where a list is expected, e.g. `a: [Int] = 1`
+          values = default_value.is_a?(Hash) || !default_value.respond_to?(:to_a) ? [default_value] : default_value.to_a
+          values.map { |v| build_default_value(v, type.of_type) }
         else
           raise GraphQL::RequiredImplementationMissingError, "Unexpected default value type #{type.inspect}"
         end
