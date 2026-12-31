@@ -99,7 +99,7 @@
     "test": "tsc && jest"
   },
   "dependencies": {
-    "glob": "^14.0.2",
+    "glob": "^15.0.14",
     "minimist": "^1.2.0"
   },
   "peerDependencies": {
